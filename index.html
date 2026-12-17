@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mios Obstladen V19</title>
+<title>Mios Obstladen V20</title>
 <meta name="claude:search" content="Ein Mathe-Lernspiel im Pixel-Look für die 3. Klasse: Im Garten gießt man Obstbäume durch Rechenaufgaben, erntet das Obst und verkauft es im Laden in Iso-Ansicht. Kunden bestellen, man rechnet Preise, Summen und Rückgeld auf einem Kassenzettel aus. Ähnlich wie ein Kaufladen-Spiel mit Fuchs Mio als Helfer.">
 <meta name="theme-color" content="#A8345A">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -31,6 +31,14 @@ header h1 small{font-size:12px;opacity:.85;margin-left:4px}
 @media(max-width:385px){header h1{font-size:16px}header h1 small{font-size:11px}.hb{padding:0 5px;font-size:14px}.coins{font-size:14px}}
 #sceneWrap{position:relative}
 html,body,button,.sheet,.sheet *{touch-action:manipulation}
+.say{flex:none;align-self:center;width:40px;height:40px;border:2px solid #8B5A33;border-radius:4px;background:#F1DCC0;font-size:19px;line-height:1;padding:0}
+.task .say{width:36px;height:36px;font-size:17px}
+.estb{display:flex;gap:6px;margin-left:auto}.estb button{font-family:var(--num);font-weight:800;font-size:15px;padding:7px 10px;border:2px solid #8B5A33;border-radius:4px;background:#F1DCC0}
+.estv{margin-left:auto;font-family:var(--num);font-weight:800;font-size:17px;padding:6px 10px;border-radius:4px;border:3px solid #3E8E3A;background:#EEF7E6}.estv.sh{border-color:#C9962A;background:#FFF6DC}
+.st{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 10px}.st td{padding:5px 4px;border-bottom:1px solid #E5D6BE;vertical-align:middle}.st td.n{text-align:right;font-family:var(--num);font-weight:800;white-space:nowrap}
+.pbar{height:10px;background:#EADBC3;border-radius:5px;overflow:hidden;min-width:60px}.pbar i{display:block;height:100%;border-radius:5px}
+.bk textarea{width:100%;height:70px;font-size:12px;border:2px solid #8B5A33;border-radius:4px;padding:6px;box-sizing:border-box;font-family:monospace}
+.bk .row2{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.bk .row2 button{font-weight:800;padding:8px 10px;border:2px solid #8B5A33;border-radius:4px;background:#F1DCC0}
 .revbar{display:flex;align-items:center;gap:8px;margin:2px 0 4px}
 .revbar button{flex:none;font-family:var(--num);font-weight:800;font-size:14px;padding:6px 10px;border:2px solid #8B5A33;border-radius:4px;background:#F1DCC0;color:#3A2A1A}
 .revbar button.on{background:var(--green);color:#fff;border-color:var(--greend)}
@@ -143,7 +151,7 @@ h3.sec{font-family:var(--px);font-size:16px;margin:12px 0 6px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="sd"></defs></svg>
 <div id="app">
   <header id="hdr">
-    <h1 id="title">Obstladen<small>V19</small></h1>
+    <h1 id="title">Obstladen<small>V20</small></h1>
     <div class="hbtns">
       <div class="coins"><svg width="18" height="18" aria-hidden="true"><use href="#coin"/></svg><span id="coins">0 €</span></div>
       <button class="hb" id="navBtn" type="button">Garten</button>
@@ -163,7 +171,7 @@ h3.sec{font-family:var(--px);font-size:16px;margin:12px 0 6px}
 <div class="fx" id="fx"></div>
 <script>
 'use strict';
-const VERSION='V19';
+const VERSION='V20';
 const KEY='mios_obstladen_state';
 /* ---------------- Sprites ---------------- */
 const DIMS={};
@@ -181,6 +189,7 @@ const KATER=[".o........o.", ".oo......oo.", ".oooooooooo.", ".oOoOOOOoOo.", ".o
 const PINGU=["....kkkk....","...kkkkkk...","..kkwwwwkk..","..kwkwwkwk..","..kwwoowwk..","..kwwwwwwk..",".kkwwwwwwkk.","kkkwwwwwwkkk","kk.wwwwww.kk","k..wwwwww..k","..kwwwwwwk..","..kwwwwwwk..","...kwwwwk...","...oo..oo..."];
 const APPLE=["...Gg..","..G....",".rrrrr.","rrhrrrr","rrrrrrr","rrrrrrr",".rrrrr."];
 const CHERRY=["....GG.","...G.G.","..G..G.",".G...G.","rrr.rrr","rhr.rhr","rrr.rrr"];
+const STRAW=["..g.g..",".ggggg.","rrrrrrr","ryrrryr","rrrryrr",".ryrrr.","..rrr.."];
 const ORANGE=["...g...",".ooooo.","oohoooo","ooooooo","ooooooo","ooooooo",".ooooo."];
 const MELON=[".mMmMmMm.","mMmMmMmMm","mMmMmMmMm","mMmMmMmMm",".mMmMmMm."];
 const TREE=[".....LLLLLL.....","...LLllllllLL...","..LllfllllllfL..",".Llllllllllllll.",".LlllflllllllfL.",".Lfllllllflllll.","..LllllllllllL..","...LLlllllfLL...",".....LLLLLL.....",".......tt.......",".......tt.......","......tttt......"];
@@ -199,7 +208,7 @@ symbol('oma',OMA,{g:'#D9D6E3',s:'#F1C7A0',K:'#3B3350',r:'#C0504A',p:'#8E5BB5',d:
 symbol('kroko',KROKO,{c:'#4FA04A',C:'#2E6B2C',w:'#FFFFFF',k:'#1B1B1B',y:'#D7E89A',r:'#E0484A'}),
 symbol('pingu',PINGU,{k:'#1F2A44',w:'#FFFFFF',o:'#F2A23A'}),symbol('panda',PANDA,{k:'#22232A',w:'#FFFFFF',r:'#E07A8A'}),symbol('eule',EULE,{k:'#2B2B3A',t:'#E8B83A',b:'#9A6A3E',B:'#6B4526',g:'#2B2B2B',w:'#FFFFFF',y:'#F0A030',l:'#E9D2A8'}),symbol('hase',HASE,{g:'#CDB79A',p:'#F2A0B0',k:'#2B1D14',w:'#FFFFFF',v:'#5C8FD6'}),symbol('baer',BAER,{b:'#8B5A33',B:'#5E3A1E',k:'#1B1B1B',m:'#D9B27C',r:'#C0504A'}),symbol('kater',KATER,{o:'#F09A3E',O:'#B8642A',g:'#5FB84A',k:'#1B1B1B',w:'#FFFFFF',p:'#E07A8A',b:'#4E6FB0'}),
 symbol('apple',APPLE,FP),symbol('cherry',CHERRY,Object.assign({},FP,{r:'#A3142B',h:'#F07A8A'})),
-symbol('orange',ORANGE,Object.assign({},FP,{h:'#FFC36B'})),symbol('melon',MELON,FP),
+symbol('orange',ORANGE,Object.assign({},FP,{h:'#FFC36B'})),symbol('melon',MELON,FP),symbol('straw',STRAW,Object.assign({},FP,{y:'#FFE08A'})),
 symbol('t_apple',TREE,treePal('#D93A2F')),symbol('t_cherry',TREE,treePal('#A3142B')),symbol('t_orange',TREE,treePal('#F08A1C')),
 symbol('t_green',noF,treePal()),symbol('t_thirsty',noF,treePal(null,true)),
 symbol('m_ripe',MPLANT,{l:'#4E9A3A',m:'#6CBF4A',M:'#2F7A2A'}),symbol('m_green',vine,{l:'#4E9A3A',m:'#6CBF4A',M:'#2F7A2A'}),symbol('m_thirsty',vine,{l:'#A3A955',m:'#B9C26A',M:'#8A9040'}),
@@ -214,7 +223,9 @@ const iso=(x,y,oy,z=0)=>[OX+(x-y)*TW/2,oy+(x+y)*TH/2-z];
 const P=(pts,fill,ex='')=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${fill}" ${ex}/>`;
 function box(x,y,w,d,h,oy,top,l,r,z=0){return P([iso(x,y+d,oy,z),iso(x+w,y+d,oy,z),iso(x+w,y+d,oy,z+h),iso(x,y+d,oy,z+h)],l)+P([iso(x+w,y,oy,z),iso(x+w,y+d,oy,z),iso(x+w,y+d,oy,z+h),iso(x+w,y,oy,z+h)],r)+P([iso(x,y,oy,z+h),iso(x+w,y,oy,z+h),iso(x+w,y+d,oy,z+h),iso(x,y+d,oy,z+h)],top)}
 /* ---------------- Data ---------------- */
-const FR={apple:{n:'Apfel',pl:'Äpfel',price:.5},cherry:{n:'Kirsche',pl:'Kirschen',price:1.5},orange:{n:'Orange',pl:'Orangen',price:1.2}};
+const FR={apple:{n:'Apfel',pl:'Äpfel',price:.5},cherry:{n:'Kirsche',pl:'Kirschen',price:1.5},orange:{n:'Orange',pl:'Orangen',price:1.2},straw:{n:'Schale Erdbeeren',pl:'Schalen Erdbeeren',price:2.4}};
+const FRL=()=>['apple','cherry','orange','melon'].concat(S.deco&&S.deco.regal?['straw']:[]);
+const pad=n=>String(n).padStart(2,'0');
 const MELON_KG=6;
 const PEOPLE={oma:{name:'Oma Gerda',spr:'oma',passend:true,joy:['Huhuu, danke schön, mein Schatz!','Wie lieb von dir, vielen Dank!','Das gibt einen feinen Obstkuchen!','Du rechnest ja schneller als mein Taschenrechner!']},
  kroko:{name:'Herr Kroko',spr:'kroko',joy:['Schnapp-schnapp, danke schön!','Krokostark gerechnet!','Das gibt ein Festmahl im Sumpf!','Zähne zeigen heißt bei mir: Ich freu mich!']},
@@ -238,7 +249,8 @@ const MARKT=[
  {id:'blumen',name:'Blumenkübel',desc:'Bunte Blumen vor dem Laden (draußen).',price:6},
  {id:'markise',name:'Markise',desc:'Gestreifte Markise über dem Schaufenster (draußen).',price:10},
  {id:'lichter',name:'Lichterkette',desc:'Leuchtet an der Hauswand (draußen).',price:15},
- {id:'schild',name:'Ladenschild',desc:'„Mios Laden“ über der Ladentür (draußen).',price:20}];
+ {id:'schild',name:'Ladenschild',desc:'„Mios Laden“ über der Ladentür (draußen).',price:20},
+ {id:'regal',name:'Erdbeer-Regal (großes Sparziel)',desc:'Ein neues Regal im Laden. Danach gibt es bei Herrn Dachs Erdbeeren. Sie kommen zu einer bestimmten Uhrzeit, und die Kunden kaufen sie für 2,40 € pro Schale.',price:40}];
 /* ---------------- State ---------------- */
 const today=()=>{const d=new Date(Date.now()+((typeof S!=='undefined'&&S&&S.dayOff)||0)*864e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function fresh(){return{v:2,coins:15,stock:{apple:0,cherry:0,orange:0,melonG:0},plants:{apple:{s:'leer',y:0,p:false},cherry:{s:'leer',y:0,p:false},orange:{s:'leer',y:0,p:false},melon:{s:'leer',y:0,p:false}},saps:{},whole:null,dayOff:0,customers:[],served:0,deco:{},fert:0,test:false,pricesAlways:false,day:today()}}
@@ -246,6 +258,7 @@ let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
 let MIGR=false;if(!S.v||S.v<2){for(const k in S.plants)S.plants[k].p=true;S.v=2;S.coins=Math.round(((S.coins||0)+15)*100)/100;MIGR=true}
 S=Object.assign(fresh(),S);
+function fixState(){S.stock=Object.assign({apple:0,cherry:0,orange:0,melonG:0,straw:0},S.stock||{});S.deco=S.deco||{}}fixState();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const ui={screen:'shop',mio:null,dlg:null,input:''};
 /* ---------------- Utils ---------------- */
@@ -256,7 +269,7 @@ function eur(x){x=r2(x);return (Number.isInteger(x)?String(x):x.toFixed(2).repla
 function eur2(x){return r2(x).toFixed(2).replace('.',',')+' €'}
 function revActive(){const d=ui.dlg;if(!S.rev||!d)return false;let st=null;if(d.type==='sale'&&!d.mel)st=d.steps&&d.steps[d.idx];else if(d.type==='trade'&&d.phase==='bill')st=d.steps&&d.steps[d.idx];return !!st&&(st.kind==='sum'||st.kind==='change')}
 function fmtRev(g){const p=g.padStart(3,'_');return p.slice(0,-2)+','+p.slice(-2)}
-function dispInp(){return ui.input?(revActive()?fmtRev(ui.input):ui.input)+' €':'\u00a0'}
+function dispInp(){if(ui.dlg&&ui.dlg.phase==='time')return ui.input?ui.input+' Min.':'\u00a0';return ui.input?(revActive()?fmtRev(ui.input):ui.input)+' €':'\u00a0'}
 function inVal(){return revActive()?Number(ui.input)/100:parseNum(ui.input)}
 function REVBAR(){return `<div class="revbar"><button type="button" class="${S.rev?'on':''}" data-act="rev">Von hinten: ${S.rev?'AN':'AUS'}</button><span>Bei „Zusammen“ und „${ui.dlg&&ui.dlg.type==='trade'?'Wechselgeld':'Rückgeld'}“ tippst du erst die Cent, dann die Euro – wie beim schriftlichen Rechnen.</span></div>`}
 function parseNum(s){if(!s)return NaN;return Number(s.replace(',','.'))}
@@ -266,8 +279,8 @@ function toast(t){const el=$('toast');el.textContent=t;el.classList.remove('show
 function checkDay(){const t=today();if(S.day!==t){S.day=t;let got=0;for(const k in S.plants){const pl=S.plants[k];if(!pl.p)continue;if(pl.s==='reif'&&pl.y>0){if(k==='melon')S.stock.melonG+=pl.y*1000;else S.stock[PLANTS[k].fruit]+=pl.y;got+=pl.y;pl.y=0}if(pl.s==='reif'||pl.s==='waechst')pl.s='durstig'}save();toast(got?'Neuer Tag: Mio hat über Nacht geerntet, die Bäume sind durstig':'Neuer Tag: Herr Dachs hat neue Preise')}}
 function srand(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
 const BUYOPT={apple:[.2,.25,.3,.35,.4,.45],cherry:[.9,1,1.1,1.2,1.3],orange:[.5,.6,.7,.8,.9],melon:[3.5,4,4.5,5]};
-function dayPrices(){const r=srand('dachs'+today()),p={};for(const k in BUYOPT)p[k]=BUYOPT[k][Math.floor(r()*BUYOPT[k].length)];const ks=Object.keys(BUYOPT),deal=ks[Math.floor(r()*ks.length)];p[deal]=BUYOPT[deal][0];return{p,deal}}
-function wholeLeft(){if(!S.whole||S.whole.day!==today()){const r=srand('menge'+today()),n=(a,b)=>a+Math.floor(r()*(b-a+1));S.whole={day:today(),left:{apple:n(6,14),cherry:n(5,12),orange:n(6,14),melon:n(1,3)},prof:{}}};S.whole.prof=S.whole.prof||{};return S.whole.left}
+function dayPrices(){const r=srand('dachs'+today()),p={};for(const k in BUYOPT)p[k]=BUYOPT[k][Math.floor(r()*BUYOPT[k].length)];const ks=Object.keys(BUYOPT),deal=ks[Math.floor(r()*ks.length)];p[deal]=BUYOPT[deal][0];{const r2_=srand('erdbeer'+today());p.straw=[1.4,1.6,1.8,2][Math.floor(r2_()*4)]}return{p,deal}}
+function wholeLeft(){if(!S.whole||S.whole.day!==today()){const r=srand('menge'+today()),n=(a,b)=>a+Math.floor(r()*(b-a+1));S.whole={day:today(),left:{apple:n(6,14),cherry:n(5,12),orange:n(6,14),melon:n(1,3)},prof:{}}};S.whole.prof=S.whole.prof||{};if(S.whole.left.straw==null){const r=srand('erdbeermenge'+today());S.whole.left.straw=4+Math.floor(r()*7)}return S.whole.left}
 const sellPrice=f=>f==='melon'?MELON_KG:FR[f].price;
 /* ---------------- Customers ---------------- */
 const plantedKeys=()=>Object.keys(PLANTS).filter(k=>S.plants[k].p);
@@ -275,8 +288,16 @@ const wateredToday=()=>plantedKeys().filter(k=>S.plants[k].w===today()).length;
 const shopOpen=()=>wateredToday()===plantedKeys().length;
 const missing=()=>['apple','cherry','orange'].filter(f=>S.stock[f]<=0).map(f=>FR[f].pl).concat(S.stock.melonG<200?['Melone']:[]);
 const stocked=()=>missing().length===0;
-function level(){return S.served<5?1:S.served<15?2:3}
-function reserved(){const r={apple:0,cherry:0,orange:0,melonG:0};for(const c of S.customers)for(const it of c.items){if(it.f==='melon')r.melonG+=it.g;else r[it.f]+=it.q}return r}
+const CATS={w_apple:'Einmaleins (Apfelbaum)',w_cherry:'Mal und Geteilt (Kirschbaum)',w_orange:'Rechnen bis 1000 (Orangenbaum)',w_melon:'Gewicht g/kg (Melonenpflanze)',item:'Menge × Preis',sum:'Zusammenrechnen',change:'Rückgeld / Wechselgeld',melon:'Melone schneiden',est:'Überschlagen',profit:'Verdienst bei Herrn Dachs',time:'Uhrzeit / Zeitspannen'};
+const SHOPCATS=['item','sum','change','melon','est'];
+function rec(cat,ok,q,a,v){S.stats=S.stats||{};const c=S.stats[cat]=S.stats[cat]||{t:0,ok:0};c.t++;if(ok)c.ok++;
+ S.days=S.days||{};const dd=today(),D=S.days[dd]=S.days[dd]||{n:0,ok:0};D.n++;if(ok)D.ok++;const ks=Object.keys(S.days);if(ks.length>40)for(const k of ks.slice(0,ks.length-40))delete S.days[k];
+ if(SHOPCATS.includes(cat)){S.hist=(S.hist||[]).concat(ok?1:0).slice(-30)}
+ if(!ok){S.errs=[{d:dd,c:cat,q:String(q),a:String(a),v:String(v)}].concat(S.errs||[]).slice(0,20)}}
+function histAcc(){const h=S.hist||[];return h.length>=10?h.reduce((x,y)=>x+y,0)/h.length:null}
+function level(){let L=S.served<5?1:S.served<15?2:3;const a=histAcc();if(a!=null&&a<.7)L=Math.max(1,L-1);return L}
+const fmtA=x=>typeof x==='number'?String(r2(x)).replace('.',','):String(x);
+function reserved(){const r={apple:0,cherry:0,orange:0,melonG:0,straw:0};for(const c of S.customers)for(const it of c.items){if(it.f==='melon')r.melonG+=it.g;else r[it.f]+=it.q}return r}
 function makeCustomer(){
  const used=S.customers.map(c=>c.who),freeSlots=[0,1,2].filter(i=>!S.customers.some(c=>c.slot===i));if(!freeSlots.length)return null;
  const rec=S.recent||[];let whoList=Object.keys(PEOPLE).filter(w=>!used.includes(w)&&!rec.includes(w));if(!whoList.length)whoList=Object.keys(PEOPLE).filter(w=>!used.includes(w));if(!whoList.length)return null;
@@ -284,7 +305,7 @@ function makeCustomer(){
  const L=level();const fruits=Object.keys(FR).filter(f=>av[f]>0);
  const items=[];const maxPos=L===1?2:3;let nPos=rnd(L===3?2:1,maxPos);
  const shuffled=fruits.sort(()=>Math.random()-.5);
- for(const f of shuffled){if(items.length>=nPos)break;{const hi=Math.min(av[f],L===1?4:6),lo=Math.random()<.12?1:Math.min(2,hi);items.push({f,q:rnd(lo,hi)})}}
+ for(const f of shuffled){if(items.length>=nPos)break;{const hi=Math.min(av[f],f==='straw'?3:L===1?4:6),lo=Math.random()<.12?1:Math.min(2,hi);items.push({f,q:rnd(lo,hi)})}}
  const pcs=[250,500,200].concat(L>=2?[100]:[]).concat(L>=3?[125]:[]),mo=[];for(const pc of pcs){const n=1000/pc;for(let k=1;k<=Math.min(n-1,L===1?3:4);k++)if(k*pc<=av.melonG)mo.push({g:k*pc,p:pc})}if(L>=2&&av.melonG>=1000&&Math.random()<.15)mo.length&&mo.push({g:1000,p:1000});
  if(mo.length&&(items.length===0||Math.random()<(L===1?.3:.45))&&items.length<3){const ps=[...new Set(mo.map(o=>o.p))];let pc=pick(ps);if(pc===500&&ps.length>1&&Math.random()<.6)pc=pick(ps.filter(x=>x!==500));const o=pick(mo.filter(x=>x.p===pc));items.push({f:'melon',g:o.g,p:o.p})}
  if(!items.length)return null;
@@ -309,6 +330,8 @@ function shopScene(){const OY=118,o=[];
  for(const[f,cx0,pr]of crates){const has=f==='melon'?S.stock.melonG>0:S.stock[f]>0;o.push(box(cx0,.15,1,.8,26,OY,has?'#C98A52':'#8B5A33','#A0663A','#8B5A33'));
   const t=iso(cx0+.5,.55,OY,26);const low=f==='melon'?S.stock.melonG<200:!has;if(low)o.push(`<rect x="${(t[0]-17).toFixed(0)}" y="${(t[1]-20).toFixed(0)}" width="34" height="16" rx="3" fill="#B33A2A" stroke="#5E1A12" stroke-width="1.5"/><text x="${t[0].toFixed(0)}" y="${(t[1]-8).toFixed(0)}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="11" font-weight="800" fill="#fff">leer</text>`);if(has&&!low){o.push(useAt(f,t[0]-10,t[1]+4,2),useAt(f,t[0]+10,t[1]+4,2),useAt(f,t[0],t[1]-2,2))}
   const fr=iso(cx0+.5,.95,OY,12);o.push(`<rect x="${(fr[0]-19).toFixed(0)}" y="${(fr[1]-7).toFixed(0)}" width="38" height="14" rx="2" fill="#fff" stroke="#3A2416" stroke-width="2"/><text x="${fr[0].toFixed(0)}" y="${(fr[1]+4).toFixed(0)}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="10.5" font-weight="800" fill="#3A2416">${pr}</text>`)}
+ if(S.deco.regal){const has=S.stock.straw>0;o.push(box(6.0,1.5,.9,.9,24,OY,has?'#E9A0A8':'#8B5A33','#C9707A','#B05A64'));const t=iso(6.45,1.95,OY,24);if(has)o.push(useAt('straw',t[0]-9,t[1]+4,2),useAt('straw',t[0]+9,t[1]+4,2),useAt('straw',t[0],t[1]-3,2));else o.push(`<rect x="${(t[0]-17).toFixed(0)}" y="${(t[1]-14).toFixed(0)}" width="34" height="16" rx="3" fill="#B33A2A"/><text x="${t[0].toFixed(0)}" y="${(t[1]-2).toFixed(0)}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="11" font-weight="800" fill="#fff">leer</text>`);
+  const fr=iso(6.45,2.4,OY,10);o.push(`<rect x="${(fr[0]-19).toFixed(0)}" y="${(fr[1]-7).toFixed(0)}" width="38" height="14" rx="2" fill="#fff" stroke="#3A2416" stroke-width="2"/><text x="${fr[0].toFixed(0)}" y="${(fr[1]+4).toFixed(0)}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="10.5" font-weight="800" fill="#3A2416">${eur2(FR.straw.price)}</text>`)}
  o.push(box(.6,2.9,2.6,.9,34,OY,'#D39A5E','#B57A45','#9A6236'),box(.8,3,.7,.55,18,OY,'#6E7C8C','#4C5866','#3C4652',34),box(2.2,3.05,.7,.6,8,OY,'#F2C84B','#C9962A','#B8872A',34));
  const cs=(shopOpen()?S.customers:[]).slice().sort((a,b)=>(SLOTS[a.slot][0]+SLOTS[a.slot][1])-(SLOTS[b.slot][0]+SLOTS[b.slot][1]));
  for(const c of cs){const[sx,sy]=SLOTS[c.slot],p=iso(sx,sy,OY),spr=PEOPLE[c.who].spr;const[w,h]=DIMS[spr];
@@ -362,17 +385,20 @@ function render(){checkDay();$('coins').textContent=eur(S.coins);const shop=ui.s
  $('hdr').className=shop?'':street?'s':'g';$('title').innerHTML=(shop?'Obstladen':street?'Draußen':'Garten')+'<small>'+VERSION+'</small>'+(S.test?'<small style="display:inline-block;margin-left:6px;background:#F7D54A;color:#3A2416;padding:1px 5px;border-radius:3px;opacity:1">TEST</small>':'');$('navBtn').textContent=shop?'Garten':'Laden';
  if(shop&&shopOpen()&&stocked())fillCustomers();
  $('scene').setAttribute('viewBox',shop?'0 0 390 360':street?'0 0 390 340':'0 0 390 330');$('lay').innerHTML=shop?shopScene():street?streetScene():gardenScene();
- const st=`<div class="bar"><div class="it">${ic('apple',3)}${S.stock.apple}</div><div class="it">${ic('cherry',3)}${S.stock.cherry}</div><div class="it">${ic('orange',3)}${S.stock.orange}</div><div class="it">${ic('melon',3)}${S.stock.melonG} g</div></div>`;
- if(street){const{p,deal}=dayPrices(),L=wholeLeft();$('below').innerHTML=st+`<p class="hint">Tippe auf Herrn Dachs, um einzukaufen. Die Tür führt zurück in den Laden.</p><div class="tafel" style="margin:8px 12px 0" aria-label="Einkaufspreise heute"><span>${ic('apple',2)}${eur(p.apple)}</span><span>${ic('cherry',2)}${eur(p.cherry)}</span><span>${ic('orange',2)}${eur(p.orange)}</span><span>${ic('melon',2)}${eur(p.melon)}</span></div><p class="hint small">Heutige Einkaufspreise bei Herrn Dachs. Angebot des Tages: ${deal==='melon'?'Melone':FR[deal].pl}!</p>`}
- else if(shop){const empty=!S.customers.length;const wt=wateredToday(),np=plantedKeys().length;$('below').innerHTML=st+`<p class="hint">${!shopOpen()?`Der Laden ist noch geschlossen. Er öffnet, sobald heute alle gepflanzten Kübel gegossen sind (${wt} von ${np}).`:!stocked()?`Im Regal fehlt etwas: ${missing().join(', ')}. Neue Kunden kommen erst, wenn alle Sorten da sind. Kaufe bei Herrn Dachs ein (Tür „Anlieferung“) oder ernte im Garten.`:empty?'Gleich kommt der nächste Kunde.':'Tippe auf einen Kunden, dann läuft Mio zu ihm.'} Tür hinten: Garten · Tür links: Anlieferung.</p><p class="hint small">Bedient: ${S.served} Kunden${S.fert?' · Dünger bereit: '+S.fert:''}</p>`}
+ const st=`<div class="bar"><div class="it">${ic('apple',3)}${S.stock.apple}</div><div class="it">${ic('cherry',3)}${S.stock.cherry}</div><div class="it">${ic('orange',3)}${S.stock.orange}</div><div class="it">${ic('melon',3)}${S.stock.melonG} g</div>${S.deco.regal?`<div class="it">${ic('straw',3)}${S.stock.straw}</div>`:''}</div>`;
+ if(street){const{p,deal}=dayPrices(),L=wholeLeft();$('below').innerHTML=st+`<p class="hint">Tippe auf Herrn Dachs, um einzukaufen. Die Tür führt zurück in den Laden.</p><div class="tafel" style="margin:8px 12px 0" aria-label="Einkaufspreise heute"><span>${ic('apple',2)}${eur(p.apple)}</span><span>${ic('cherry',2)}${eur(p.cherry)}</span><span>${ic('orange',2)}${eur(p.orange)}</span><span>${ic('melon',2)}${eur(p.melon)}</span>${S.deco.regal?`<span>${ic('straw',2)}${eur(p.straw)}</span>`:''}</div><p class="hint small">Heutige Einkaufspreise bei Herrn Dachs. Angebot des Tages: ${deal==='melon'?'Melone':FR[deal].pl}!</p>`}
+ else if(shop){const empty=!S.customers.length;const wt=wateredToday(),np=plantedKeys().length;const ripe=plantedKeys().some(k=>S.plants[k].s==='reif'&&S.plants[k].y>0);$('below').innerHTML=st+`<p class="hint todo"><b>Heute zu tun:</b> ${!shopOpen()?`Gieße noch ${np-wt} Kübel im Garten (Tür hinten). Dann öffnet der Laden.`:!stocked()?`Fülle das Regal auf, es fehlen: ${missing().join(', ')}. Kaufe bei Herrn Dachs (Tür links)${ripe?' oder ernte im Garten':''}.`:empty?'Gleich kommt der nächste Kunde.':'Bediene die Kunden: Tippe auf einen Kunden.'}${ripe&&shopOpen()&&stocked()?' Im Garten wartet Obst zum Ernten.':''}</p><p class="hint small">Tür hinten: Garten · Tür links: Anlieferung</p><p class="hint small">Bedient: ${S.served} Kunden${S.fert?' · Dünger bereit: '+S.fert:''}</p>`}
  else{$('below').innerHTML=st+(S.test?'<p class="hint" style="color:#8A5A00">Testmodus ist an: Bäume sind nach dem Ernten sofort wieder durstig. Ausschalten im Zahnrad-Menü.</p>':'')+(S.fert?`<p class="hint" style="display:flex;align-items:center;gap:6px">${ic('sack',3)}Gartensack: ${S.fert} Dünger. Beim Gießen kannst du ihn einsetzen.</p>`:'')+(!plantedKeys().length?'<p class="hint">Noch ist nichts gepflanzt. Bäumchen gibt es bei Herrn Dachs vor dem Laden. Sie tragen jeden Tag gratis Früchte!</p>':shopOpen()?'<p class="hint">Alle gepflanzten Kübel sind heute gegossen, der Laden hat geöffnet!</p>':`<p class="hint">Gieße heute alle gepflanzten Kübel, dann öffnet der Laden (${wateredToday()} von ${plantedKeys().length}).</p>`)+'<div class="cards">'+Object.keys(PLANTS).map(k=>{const s=S.plants[k].s;if(!S.plants[k].p){return `<button type="button" class="card" data-plant="${k}">${ic('sprout',4)}<div><b>Leerer Kübel</b><span>${PLANTS[k].topic}</span><span class="st-leer">${S.saps[k]?SAPS[k].n+' bereit: antippen':SAPS[k].n+' bei Herrn Dachs'}</span></div></button>`}const lab=(s==='durstig'?'durstig: gießen':s==='reif'?'reif: ernten':'wächst bis morgen')+(S.plants[k].w===today()?' · heute gegossen ✓':'');
   return `<button type="button" class="card" data-plant="${k}">${ic(PLANTS[k].fruit,3)}<div><b>${PLANTS[k].name}</b><span>${PLANTS[k].topic}</span><span class="st-${s}">${lab}</span></div></button>`}).join('')+'</div>'}
  if(!ui.mio)mioPlace(HOME[ui.screen],false)}
 /* ---------------- Sheet ---------------- */
 function openSheet(html,kp,stay){const sh=$('sheet'),old=sh.querySelector('.sbody'),keep=kp&&old&&sh.classList.contains('kpm')?old.scrollTop:0,top0=stay&&!sh.classList.contains('kpm')?sh.scrollTop:0;
- sh.innerHTML=html;sh.classList.toggle('kpm',!!kp);sh.classList.add('on');$('bd').classList.add('on');
+ sh.innerHTML=html;addSay(sh);sh.classList.toggle('kpm',!!kp);sh.classList.add('on');$('bd').classList.add('on');
  if(kp){const b=sh.querySelector('.sbody');if(b){b.scrollTop=keep;const i=$('inp');if(i){const br=b.getBoundingClientRect(),ir=i.getBoundingClientRect();if(ir.bottom>br.bottom)b.scrollTop+=ir.bottom-br.bottom+12;else if(ir.top<br.top)b.scrollTop-=br.top-ir.top+12}}}else sh.scrollTop=top0}
-function closeSheet(){$('sheet').classList.remove('on');$('bd').classList.remove('on');ui.dlg=null;ui.input='';mioPlace(HOME[ui.screen],true);render()}
+function sayTxt(t){return t.replace(/□/g,' wie viel ').replace(/·/g,' mal ').replace(/ : /g,' geteilt durch ').replace(/−/g,' minus ').replace(/=/g,' gleich ').replace(/\?\s*€/g,' wie viel Euro')}
+function sayEl(el){if(!('speechSynthesis' in window))return;const c=el.cloneNode(true);c.querySelectorAll('.say,#inp,.val').forEach(x=>x.remove());const t=sayTxt(c.textContent.replace(/\s+/g,' ').trim());try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.92;const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function addSay(sh){if(!('speechSynthesis' in window))return;sh.querySelectorAll('.speech,.task').forEach(el=>{if(el.querySelector('.say'))return;const b=document.createElement('button');b.type='button';b.className='say';b.setAttribute('aria-label','Vorlesen');b.textContent='🔊';el.appendChild(b)})}
+function closeSheet(){try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}$('sheet').classList.remove('on');$('bd').classList.remove('on');ui.dlg=null;ui.input='';mioPlace(HOME[ui.screen],true);render()}
 const KP=`<div class="kp">${['1','2','3','⌫','4','5','6',',','7','8','9','0'].map(k=>`<button type="button" data-k="${k}" ${k==='⌫'?'aria-label="Löschen"':''}>${k}</button>`).join('')}</div><button type="button" class="big g" data-k="OK">OK</button>`;
 /* ---------------- Celebrate ---------------- */
 function celebrate(big){const fx=$('fx');const cols=['#E2483D','#F7D54A','#4AA3DF','#6CBF4A','#F28AB2','#8E5BB5','#F08A1C'];
@@ -405,6 +431,7 @@ function renderWater(){const d=ui.dlg,t=d.queue[0];const dots=Array.from({length
  const box=`<span class="val active" id="inp">${ui.input||'&nbsp;'}</span>`;const txt=t.t.includes('□')?t.t.replace('□',box):t.t+' '+box;
  openSheet(`<div class="sbody"><div class="shead"><h2>${PLANTS[d.k].name} gießen · ${PLANTS[d.k].topic}</h2><button type="button" class="x" data-act="close" aria-label="Schließen">✕</button></div><div class="dots">${dots}</div><div class="task">${txt}</div>${S.fert>0?`<button type="button" class="fert ${d.fert?'on':''}" data-act="fert">${ic('sack',3)}<span>${d.fert?`Dünger wird eingesetzt: +${d.k==='melon'?'1 Melone':'3 '+FR[PLANTS[d.k].fruit].pl} ✓`:`Dünger einsetzen? (+${d.k==='melon'?'1 Melone':'3 Früchte'}, noch ${S.fert})`}</span></button>`:''}</div><div class="sfoot"><p class="fb ${d.fbc}" id="fb">${d.fb||'&nbsp;'}</p>${KP}</div>`,true)}
 function answerWater(){const d=ui.dlg,t=d.queue[0],v=parseNum(ui.input);if(!ui.input)return;
+ if(t.first&&!t.rec){t.rec=1;rec('w_'+d.k,Math.abs(v-t.a)<1e-9,t.t.includes('□')?t.t:t.t+' □',t.a,ui.input)}
  if(Math.abs(v-t.a)<1e-9){d.queue.shift();d.done++;if(t.first)d.firstOk++;d.fb=pick(['Richtig!','Super!','Genau!','Klasse!']);d.fbc='ok'}
  else{const shown=t.t.includes('□')?t.t.replace('□',t.a):t.t+' '+t.a;d.fb=`Nicht ganz: ${shown}. Die Aufgabe kommt gleich nochmal.`;d.fbc='no';t.first=false;d.queue.push(d.queue.shift())}
  ui.input='';if(d.done>=8)finishWater();else renderWater()}
@@ -415,11 +442,12 @@ function harvest(k,el){const pl=S.plants[k];const n=pl.y;if(k==='melon')S.stock.
 /* ---------------- Kassenzettel ---------------- */
 function startSale(who){const c=S.customers.find(x=>x.who===who);if(!c)return;const steps=[];
  for(const it of c.items){if(it.f==='melon')steps.push({kind:'melon',it,a:r2(it.g/1000*MELON_KG)});else steps.push({kind:'item',it,a:r2(it.q*FR[it.f].price)})}
- if(steps.length>1)steps.push({kind:'sum',a:c.total});if(c.pay>c.total)steps.push({kind:'change',a:r2(c.pay-c.total)});
+ if(steps.length>1){if(level()>=2&&Math.random()<.4){const T=c.total;let xs=[];for(let x=Math.max(1,Math.round(T)-3);x<=Math.round(T)+3;x++)if(Math.abs(x-T)>=.5)xs.push(x);const x=pick(xs);steps.push({kind:'est',x,more:T>x,rnd:steps.map(t=>Math.round(t.a))})}steps.push({kind:'sum',a:c.total})}if(c.pay>c.total)steps.push({kind:'change',a:r2(c.pay-c.total)});
  steps.forEach(s=>{s.tries=0;s.val=null;s.state='idle'});ui.dlg={type:'sale',c,steps,idx:0,fb:'',fbc:''};ui.input='';renderSale()}
 const showPrices=()=>S.pricesAlways||level()===1;
-const TAFEL=()=>`<div class="tafel" aria-label="Preistafel"><span>${ic('apple',2)}${eur2(FR.apple.price)}</span><span>${ic('cherry',2)}${eur2(FR.cherry.price)}</span><span>${ic('orange',2)}${eur2(FR.orange.price)}</span><span>${ic('melon',2)}1 kg ${eur2(MELON_KG)}</span></div>`;
-function rowHTML(s,i,d){const active=i===d.idx;const cls=s.state==='done'?'done':s.state==='shown'?'shown':active?'active':'';
+const TAFEL=()=>`<div class="tafel" aria-label="Preistafel"><span>${ic('apple',2)}${eur2(FR.apple.price)}</span><span>${ic('cherry',2)}${eur2(FR.cherry.price)}</span><span>${ic('orange',2)}${eur2(FR.orange.price)}</span><span>${ic('melon',2)}1 kg ${eur2(MELON_KG)}</span>${S.deco.regal?`<span>${ic('straw',2)}${eur2(FR.straw.price)}</span>`:''}</div>`;
+function rowHTML(s,i,d){if(s.kind==='est'){const act=i===d.idx;return `<div class="row" style="flex-wrap:wrap;row-gap:6px"><span class="lab" style="font-size:15px">Überschlage: mehr oder weniger als ${eur(s.x)}?</span>${act?'<span class="estb"><button type="button" data-est="1">mehr</button><button type="button" data-est="0">weniger</button></span>':s.val?`<span class="estv ${s.state==='shown'?'sh':''}">${s.val}${s.state==='done'?' ✓':''}</span>`:''}</div>`}
+ const active=i===d.idx;const cls=s.state==='done'?'done':s.state==='shown'?'shown':active?'active':'';
  const v=s.val!=null?eur2(s.val)+(s.state==='done'?' ✓':''):active?(ui.input?dispInp():'&nbsp;'):'&nbsp;';const val=`<span class="val ${cls}" ${active?'id="inp"':''}>${v}</span>`;
  if(s.kind==='item')return `<div class="row">${ic(s.it.f,3)}<span class="lab">${s.it.q} ×</span>${showPrices()?`<span class="chip">${eur2(FR[s.it.f].price)}</span>`:`<span class="chip q">? €</span>`}<span class="lab">=</span>${val}</div>`;
  if(s.kind==='melon')return `<div class="row">${ic('melon',3)}<span class="lab">${s.it.g} g =</span>${active?`<button type="button" class="cut" data-act="melon">Schneiden</button>`:''}${val}</div>`;
@@ -430,19 +458,23 @@ function renderSale(){const d=ui.dlg,c=d.c,p=PEOPLE[c.who];
 function hintFor(s,d){if(s.kind==='item'){const pr=eur(FR[s.it.f].price);if(!showPrices()&&s.tries===1)return `Schau auf die Preistafel: 1 ${FR[s.it.f].n} kostet ${pr}.`;return `Tipp: ${Array(s.it.q).fill(pr).join(' + ')}`}
  if(s.kind==='melon')return 'Tipp: Tippe auf „Schneiden“, dann hilft dir die Waage.';if(s.kind==='sum')return 'Tipp: Zähle alle Preise auf dem Zettel zusammen.';
  return `Tipp: Rechne von ${eur(d.c.total)} hoch bis ${eur(d.c.pay)}.`}
-function answerSale(){const d=ui.dlg,s=d.steps[d.idx];if(!ui.input)return;const v=inVal();
+function answerSale(){const d=ui.dlg,s=d.steps[d.idx];if(!ui.input||s.kind==='est')return;const v=inVal();
+ if(s.tries===0)rec(s.kind,Math.abs(v-s.a)<.001,stepQ(s,d),fmtA(s.a)+' €',fmtA(v)+' €');
  if(Math.abs(v-s.a)<.001){s.val=s.a;s.state='done';d.fb=pick(['Richtig!','Super!','Stimmt genau!']);d.fbc='ok';nextStep()}
  else{s.tries++;if(s.tries>=3){s.val=s.a;s.state='shown';d.fb=`Das wären ${eur(s.a)}. Weiter geht's!`;d.fbc='no';nextStep()}else{d.fb=s.tries===1&&(showPrices()||s.kind!=='item')?'Hmm, rechne nochmal nach.':hintFor(s,d);d.fbc='no';ui.input='';renderSale();const el=$('inp');if(el)el.classList.add('shake')}}}
+function stepQ(s,d){if(s.kind==='item')return `${s.it.q} × ${eur2(FR[s.it.f].price)} =`;if(s.kind==='sum')return 'Zusammen: '+d.steps.filter(x=>x.kind==='item'||x.kind==='melon'||x.kind==='buy').map(x=>eur2(x.a)).join(' + ');if(s.kind==='change')return d.c?`${eur2(d.c.pay)} − ${eur2(d.c.total)} =`:`${eur2(s.pay)} − ${eur2(s.total)} =`;if(s.kind==='buy')return `${qf(s.q)} × ${eur2(s.price)} =`;return s.kind}
+function answerEst(more){const d=ui.dlg,s=d.steps[d.idx];if(!s||s.kind!=='est')return;const ok=more===s.more;rec('est',ok,`Mehr oder weniger als ${eur(s.x)}?`,s.more?'mehr':'weniger',more?'mehr':'weniger');
+ s.val=s.more?'mehr':'weniger';if(ok){s.state='done';d.fb=pick(['Gut überschlagen!','Richtig geschätzt!','Genau!'])+' Jetzt rechne genau.';d.fbc='ok'}else{s.state='shown';d.fb=`Gerundet: ${s.rnd.map(x=>x+' €').join(' + ')} = ${s.rnd.reduce((a,b)=>a+b,0)} €, also ${s.more?'mehr':'weniger'} als ${eur(s.x)}.`;d.fbc='no'}nextStep()}
 function nextStep(){const d=ui.dlg;ui.input='';d.idx++;if(d.idx>=d.steps.length)finishSale();else renderSale()}
 function finishSale(){const d=ui.dlg,c=d.c;for(const it of c.items){if(it.f==='melon')S.stock.melonG-=it.g;else S.stock[it.f]-=it.q}
- S.coins=r2(S.coins+c.total);S.served++;S.customers=S.customers.filter(x=>x!==c);S.recent=[c.who].concat((S.recent||[]).filter(w=>w!==c.who)).slice(0,4);save();celebrate(true);
- openSheet(`<div class="done-msg"><div style="display:flex;justify-content:center">${ic(PEOPLE[c.who].spr,5)}</div><h2 style="font-family:var(--px);font-size:24px;margin:8px 0">${pick(PEOPLE[c.who].joy.concat(JOY))}</h2>${c.pay>c.total?`<p style="font-weight:800;margin:0 0 6px">Und das Rückgeld stimmt auch!</p>`:''}<div class="plus">+ ${eur(c.total)}</div><p class="small">${PEOPLE[c.who].name} geht glücklich nach Hause.</p>${S.served===5&&!S.pricesAlways?'<p style="font-weight:800">Neu: Ab jetzt liest du die Preise selbst von der Preistafel ab!</p>':''}</div><button type="button" class="big g" data-act="close">Weiter</button>`);ui.dlg={type:'info'}}
+ const L0=level();S.coins=r2(S.coins+c.total);S.served++;S.customers=S.customers.filter(x=>x!==c);S.recent=[c.who].concat((S.recent||[]).filter(w=>w!==c.who)).slice(0,4);save();celebrate(true);
+ openSheet(`<div class="done-msg"><div style="display:flex;justify-content:center">${ic(PEOPLE[c.who].spr,5)}</div><h2 style="font-family:var(--px);font-size:24px;margin:8px 0">${pick(PEOPLE[c.who].joy.concat(JOY))}</h2>${c.pay>c.total?`<p style="font-weight:800;margin:0 0 6px">Und das Rückgeld stimmt auch!</p>`:''}<div class="plus">+ ${eur(c.total)}</div><p class="small">${PEOPLE[c.who].name} geht glücklich nach Hause.</p>${L0===1&&level()===2&&!S.pricesAlways?'<p style="font-weight:800">Neu: Ab jetzt liest du die Preise selbst von der Preistafel ab!</p>':''}</div><button type="button" class="big g" data-act="close">Weiter</button>`);ui.dlg={type:'info'}}
 /* ---------------- Melone ---------------- */
 function startMelon(){const d=ui.dlg,s=d.steps[d.idx],g=s.it.g;const piece=s.it.p?s.it.p:1000%g===0?g:(g%250===0?250:(g%200===0?200:100));const n=1000/piece,k=g/piece,pp=r2(MELON_KG/n);
  let h;if(n===1)h=[{t:'1 kg kostet',a:MELON_KG,u:'€',hint:['Schau auf die Preistafel.',`Die ganze Melone kostet ${eur(MELON_KG)}.`]}];
  else{h=[{t:`1000 g : ${piece} g =`,a:n,u:'Stücke',hint:[`Wie oft passen ${piece} g in 1000 g?`,`Tipp: Zähle ${piece} g, ${piece*2} g, ${piece*3} g … bis 1000 g.`]},
-  {t:`${MELON_KG} € : ${n} =`,a:pp,u:'€ pro Stück',hint:['Teile den Preis durch die Anzahl der Stücke.',`Tipp: ${n} Stücke müssen zusammen ${eur(MELON_KG)} ergeben.`]}];
-  if(k>1)h.push({t:`${k} × ${eur(pp)} =`,a:r2(k*pp),u:'€',hint:['Nimm den Stückpreis mal die Anzahl der Stücke.',`Tipp: ${Array(k).fill(eur(pp)).join(' + ')}`]})}
+  {t:`${MELON_KG} € : ${n} =`,a:pp,u:'€ pro Stück',hint:[`Tipp: Rechne in Cent: ${MELON_KG*100} ct : ${n} = ? ct`,`Tipp: ${n} Stücke müssen zusammen ${eur(MELON_KG)} ergeben.`]}];
+  if(k>1)h.push({t:`${k} × ${eur(pp)} =`,a:r2(k*pp),u:'€',hint:[`Tipp: Rechne in Cent: ${k} × ${Math.round(pp*100)} ct`,`Tipp: ${Array(k).fill(eur(pp)).join(' + ')}`]})}
  d.mel={g,piece,n,k,h,i:0,tries:0};d.mfb='';d.mfbc='';ui.input='';renderMelon()}
 function wholeMelon(){return `<div role="img" aria-label="Ganze Melone, noch nicht geschnitten" style="width:160px;height:160px;display:flex;align-items:center;justify-content:center">${ic('melon',16)}</div>`}
 function melonPie(n,k){const cx=80,cy=80,R=74,r=62,o=[`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#3F8F3A"/><circle cx="${cx}" cy="${cy}" r="${R-6}" fill="#C8E6A0"/>`];
@@ -459,6 +491,7 @@ function renderMelon(){const m=ui.dlg.mel;const cut=m.n===1||m.i>0;
  <div class="melonbox"><div style="text-align:center"><div style="display:flex;justify-content:center;margin-bottom:-4px">${ic(cut?'slice':'melon',cut?5:6)}</div>${ic('scale',6)}<span class="readout">${cut?m.g:1000} g</span></div>${cut?melonPie(m.n,m.k):wholeMelon()}</div>
  <div class="zettel">${rows}</div></div><div class="sfoot"><p class="fb ${ui.dlg.mfbc||''}" id="fb">${ui.dlg.mfb||'&nbsp;'}</p>${KP}</div>`,true)}
 function answerMelon(){const d=ui.dlg,m=d.mel,h=m.h[m.i];if(!ui.input)return;const v=parseNum(ui.input);
+ if(m.tries===0)rec('melon',Math.abs(v-h.a)<.001,h.t,fmtA(h.a)+' '+h.u,ui.input+' '+h.u);
  if(Math.abs(v-h.a)<.001){m.i++;m.tries=0;d.mfb=m.i===1&&m.n>1?'Richtig! Mio schneidet die Melone.':'Richtig!';d.mfbc='ok'}
  else{m.tries++;if(m.tries>=3){m.i++;m.tries=0;d.mfb=`Das wäre ${String(h.a).replace('.',',')}.`;d.mfbc='no'}else{d.mfb=h.hint[m.tries-1];d.mfbc='no'}}
  ui.input='';if(m.i>=m.h.length){const s=d.steps[d.idx];s.val=s.a;s.state='done';d.mel=null;d.mfb='';d.fb='Melonenpreis eingetragen!';d.fbc='ok';nextStep()}else renderMelon()}
@@ -469,36 +502,37 @@ const qf=q=>String(q).replace('.',',');
 function reserveNeed(cart,trees){const miss=[],{p}=dayPrices();let cost=0;cart=cart||{};trees=trees||{};
  for(const f of ['apple','cherry','orange','melon']){const has=(f==='melon'?S.stock.melonG>=200:S.stock[f]>0)||(cart[f]||0)>0||S.plants[f].p||S.saps[f]||trees[f];if(!has){miss.push(f==='melon'?'eine halbe Melone':FR[f].pl);cost+=f==='melon'?p.melon/2:p[f]}}return{miss,cost:r2(cost)}}
 function reserveMsg(n){return `Denk dran: Du brauchst noch Geld für ${n.miss.length>1?n.miss.slice(0,-1).join(', ')+' und '+n.miss[n.miss.length-1]:n.miss[0]}!`}
-function openWhole(){wholeLeft();ui.dlg={type:'trade',phase:'pick',cart:{apple:0,cherry:0,orange:0,melon:0},trees:{}};ui.input='';renderPick()}
-const BACKD={apple:.05,cherry:.1,orange:.1,melon:.5};
+function openWhole(){wholeLeft();ui.dlg={type:'trade',phase:'pick',cart:{apple:0,cherry:0,orange:0,melon:0,straw:0},trees:{}};ui.input='';renderPick()}
+const BACKD={apple:.05,cherry:.1,orange:.1,melon:.5,straw:.2};
 function backPrice(f){return r2(dayPrices().p[f]-BACKD[f])}
 function sellMax(f){return f==='melon'?Math.floor(S.stock.melonG/500)*.5:S.stock[f]}
-function openSellBack(){const d=ui.dlg;d.mode='sell';d.phase='spick';d.sell={apple:0,cherry:0,orange:0,melon:0};d.warn='';d.okmsg='';ui.input='';renderSellPick()}
+function openSellBack(){const d=ui.dlg;d.mode='sell';d.phase='spick';d.sell={apple:0,cherry:0,orange:0,melon:0,straw:0};d.warn='';d.okmsg='';ui.input='';renderSellPick()}
 function sellEmpty(){return !Object.values(ui.dlg.sell).some(v=>v>0)}
 function renderSellPick(){const d=ui.dlg,{p}=dayPrices();
- const rows=['apple','cherry','orange','melon'].map(f=>{const nm=f==='melon'?'Melone (auch halbe)':FR[f].pl,step=f==='melon'?.5:1,mx=sellMax(f);
-  return `<div class="qrow">${ic(f,3)}<div class="nm"><b>${nm}</b><span>Herr Dachs zahlt ${f==='melon'?'pro ganze Melone':'pro Stück'}:</span><span class="pr">${eur(backPrice(f))}</span><span>Du hast ${f==='melon'?S.stock.melonG+' g':mx}.</span></div><div class="qctl"><div class="qr"><button type="button" class="qbtn" data-s="${f}:-${step}" aria-label="weniger">−</button><span class="qn">${qf(d.sell[f])}</span><button type="button" class="qbtn ${mx>0?'':'lock'}" data-s="${f}:${step}" aria-label="mehr">+</button></div><span class="gain">&nbsp;</span></div></div>`}).join('');
+ const rows=FRL().map(f=>{const nm=f==='melon'?'Melone (auch halbe)':f==='straw'?'Erdbeeren (Schalen)':FR[f].pl,step=f==='melon'?.5:1,mx=sellMax(f);
+  return `<div class="qrow">${ic(f,3)}<div class="nm"><b>${nm}</b><span>Herr Dachs zahlt ${f==='melon'?'pro ganze Melone':f==='straw'?'pro Schale':'pro Stück'}:</span><span class="pr">${eur(backPrice(f))}</span><span>Du hast ${f==='melon'?S.stock.melonG+' g':mx}.</span></div><div class="qctl"><div class="qr"><button type="button" class="qbtn" data-s="${f}:-${step}" aria-label="weniger">−</button><span class="qn">${qf(d.sell[f])}</span><button type="button" class="qbtn ${mx>0?'':'lock'}" data-s="${f}:${step}" aria-label="mehr">+</button></div><span class="gain">&nbsp;</span></div></div>`}).join('');
  openSheet(`<div class="shead"><h2>An Herrn Dachs verkaufen</h2><button type="button" class="x" data-act="tbuy" aria-label="Zurück zum Einkauf">‹</button></div><div class="speech">${ic('dachs',3)}<p>Du hast zu viel von etwas? Ich kaufe es dir ab, aber etwas billiger, als ich es selbst verkaufe.</p></div><p style="margin:0 0 4px;font-family:var(--num);font-weight:800;font-size:17px">Du hast ${eur(S.coins)}.</p><p class="fb ${d.warn?'no':'ok'}" id="pickfb" style="margin:0 0 6px">${d.warn||'&nbsp;'}</p>${rows}<button type="button" class="big g" data-act="sbill" ${sellEmpty()?'disabled':''}>Zur Abrechnung</button><button type="button" class="big" data-act="tbuy" style="margin-top:8px">Zurück zum Einkauf</button>`,false,true);if(d.ps!=null){$('sheet').scrollTop=d.ps;d.ps=null}}
 function cartCost(c,t){const{p}=dayPrices();let x=0;for(const f in c)x+=c[f]*p[f];for(const k in t)x+=SAPS[k].price;return r2(x)}
 function tooMuch(){ui.dlg.okmsg='';ui.dlg.warn=`Ohh, das wird zu teuer! Du hast nur ${eur(S.coins)}.`;renderPick();const el=$('pickfb');if(el)el.classList.add('shake')}
 function cartEmpty(){const d=ui.dlg;return !Object.values(d.cart).some(v=>v>0)&&!Object.keys(d.trees).length}
 function renderPick(){const d=ui.dlg,{p,deal}=dayPrices(),L=wholeLeft();
- const rows=['apple','cherry','orange','melon'].map(f=>{const nm=f==='melon'?'Melone (1 kg, auch halbe)':FR[f].pl,step=f==='melon'?.5:1;
+ const rows=FRL().map(f=>{const nm=f==='melon'?'Melone (1 kg, auch halbe)':f==='straw'?'Erdbeeren (Schalen)':FR[f].pl,step=f==='melon'?.5:1;
   const pf=S.whole.prof[f],unit=f==='melon'?' (1 kg)':'';
-  return `<div class="qrow ${f===deal?'deal':''}">${ic(f,3)}<div class="nm"><b>${nm}${f===deal?' · Angebot!':''}</b><div class="pp"><span class="l">Laden</span><span class="pr">${eur(sellPrice(f))}</span><span class="l">Dachs</span><span class="pr">${eur(p[f])}</span></div>${pf?`<span class="okv">Verdienst: ${eur(r2(sellPrice(f)-p[f]))} ${f==='melon'?'pro ganze Melone':'pro Stück'} ✓</span>`:`<button type="button" class="calc" data-prof="${f}">Verdienst ausrechnen</button>`}<span>noch ${qf(L[f]-d.cart[f])} da</span></div><div class="qctl"><div class="qr"><button type="button" class="qbtn" data-q="${f}:-${step}" aria-label="weniger">−</button><span class="qn">${qf(d.cart[f])}</span><button type="button" class="qbtn ${pf?'':'lock'}" data-q="${f}:${step}" aria-label="mehr">+</button></div><span class="gain">${pf&&d.cart[f]>0?'Gewinn = '+eur(r2(d.cart[f]*(sellPrice(f)-p[f]))):'&nbsp;'}</span></div></div>`}).join('');
+  return `<div class="qrow ${f===deal?'deal':''}">${ic(f,3)}<div class="nm"><b>${nm}${f===deal?' · Angebot!':''}</b><div class="pp"><span class="l">Laden</span><span class="pr">${eur(sellPrice(f))}</span><span class="l">Dachs</span><span class="pr">${eur(p[f])}</span></div>${pf?`<span class="okv">Verdienst: ${eur(r2(sellPrice(f)-p[f]))} ${f==='melon'?'pro ganze Melone':f==='straw'?'pro Schale':'pro Stück'} ✓</span>`:`<button type="button" class="calc" data-prof="${f}">Verdienst ausrechnen</button>`}<span>noch ${qf(L[f]-d.cart[f])} da</span></div><div class="qctl"><div class="qr"><button type="button" class="qbtn" data-q="${f}:-${step}" aria-label="weniger">−</button><span class="qn">${qf(d.cart[f])}</span><button type="button" class="qbtn ${pf?'':'lock'}" data-q="${f}:${step}" aria-label="mehr">+</button></div><span class="gain">${pf&&d.cart[f]>0?'Gewinn = '+eur(r2(d.cart[f]*(sellPrice(f)-p[f]))):'&nbsp;'}</span></div></div>`}).join('');
  const avail=Object.keys(SAPS).filter(k=>!S.plants[k].p&&!S.saps[k]);
  const trees=avail.length?`<h3 class="sec">Bäumchen für deinen Garten</h3><p class="small" style="margin:0 0 6px">Ein Bäumchen trägt jeden Tag gratis Früchte, wenn du es gießt.</p>`+`<p class="small" style="margin:0 0 6px">Ein Bäumchen kannst du kaufen, wenn dir danach noch mindestens ${RESERVE} € für Obst bleiben.</p>`+avail.map(k=>{const need=SAPS[k].price+RESERVE,can=d.trees[k]||S.coins-treeSum(d.trees)-SAPS[k].price>=RESERVE-1e-9;return `<div class="qrow">${ic('sprout',4)}<div class="nm"><b>${SAPS[k].n}</b><span class="pr">${eur(SAPS[k].price)}</span><span>Gießen übt: ${PLANTS[k].topic}</span>${can?'':`<span style="color:#B33A2A">Ab ${eur(need)} Guthaben</span>`}</div><button type="button" class="tb ${d.trees[k]?'on':''} ${can?'':'lock'}" data-tree="${k}" style="${can?'':'opacity:.5'}">${d.trees[k]?'im Korb ✓':'in den Korb'}</button></div>`}).join(''):'';
  const say=!plantedKeys().length&&!Object.keys(S.saps).length?'Guten Tag! Ich habe frisches Obst und Bäumchen. Ein Bäumchen trägt jeden Tag gratis Früchte!':`Guten Tag! Heute besonders günstig: ${deal==='melon'?'Melonen':FR[deal].pl} für ${eur(p[deal])}!`;
  openSheet(`<div class="shead"><h2>Herr Dachs · Großhandel</h2><button type="button" class="x" data-act="close" aria-label="Schließen">✕</button></div><div class="speech">${ic('dachs',3)}<p>${say}</p></div>${(()=>{const n=reserveNeed();return n.miss.length?`<p class="fb no" style="margin:0 0 6px">Im Regal fehlen noch: ${n.miss.join(', ')}.</p>`:''})()}<p class="info">Meine Preise ändern sich jeden Tag. Ist etwas besonders günstig, lohnt es sich, gleich mehr auf Vorrat zu kaufen!</p><p style="margin:0 0 4px;font-family:var(--num);font-weight:800;font-size:17px">Du hast ${eur(S.coins)}.</p><p class="fb ${d.warn?'no':'ok'}" id="pickfb" style="margin:0 0 6px">${d.warn||d.okmsg||'&nbsp;'}</p>${rows}${trees}<button type="button" class="big g" data-act="tbill" ${cartEmpty()?'disabled':''}>Zur Rechnung</button><button type="button" class="big" data-act="tsell" style="margin-top:8px">Obst an Herrn Dachs verkaufen</button>`,false,true);if(d.ps!=null){$('sheet').scrollTop=d.ps;d.ps=null}}
 function startProfit(f){const d=ui.dlg;d.ps=$('sheet').scrollTop;d.phase='profit';d.pf=f;d.ptries=0;d.pfb='';d.pfbc='';ui.input='';renderProfit()}
-function renderProfit(){const d=ui.dlg,f=d.pf,{p}=dayPrices(),one=f==='melon'?'einer Melone':f==='apple'?'einem Apfel':f==='cherry'?'einer Kirsche':'einer Orange';
+function renderProfit(){const d=ui.dlg,f=d.pf,{p}=dayPrices(),one=f==='melon'?'einer Melone':f==='straw'?'einer Schale Erdbeeren':f==='apple'?'einem Apfel':f==='cherry'?'einer Kirsche':'einer Orange';
  openSheet(`<div class="sbody"><div class="shead"><h2>Was verdienst du?</h2><button type="button" class="x" data-act="tpick" aria-label="Zurück zur Auswahl">‹</button></div><div class="speech">${ic(f,5)}<p>Du kaufst bei Herrn Dachs und verkaufst im Laden. Wie viel verdienst du an ${one}?</p></div>
  <div class="zettel"><div class="row"><span class="lab">Laden-Preis</span><span class="val done" style="margin-left:auto">${eur(sellPrice(f))}</span></div><div class="row"><span class="lab">− Dachs-Preis</span><span class="val done" style="margin-left:auto">${eur(p[f])}</span></div><div class="row sum"><span class="lab">Verdienst =</span><span class="val active" id="inp">${ui.input?ui.input+' €':'&nbsp;'}</span></div></div></div>
  <div class="sfoot"><p class="fb ${d.pfbc}" id="fb">${d.pfb||'&nbsp;'}</p>${KP}</div>`,true)}
 function answerProfit(){const d=ui.dlg,f=d.pf,{p}=dayPrices(),a=r2(sellPrice(f)-p[f]);if(!ui.input)return;const v=parseNum(ui.input);
+ if(d.ptries===0)rec('profit',Math.abs(v-a)<.001,`${eur2(sellPrice(f))} − ${eur2(p[f])} =`,fmtA(a)+' €',ui.input+' €');
  if(Math.abs(v-a)<.001||d.ptries>=2){const ok=Math.abs(v-a)<.001;S.whole.prof[f]=true;save();d.phase='pick';ui.input='';d.warn='';d.okmsg=(ok?'Richtig! ':'')+`An ${f==='melon'?'jeder Melone':'jedem Stück'} verdienst du ${eur(a)}.`;renderPick();return}
  d.ptries++;d.pfb=d.ptries===1?'Rechne Laden-Preis minus Dachs-Preis.':`Tipp: Rechne von ${eur(p[f])} hoch bis ${eur(sellPrice(f))}.`;d.pfbc='no';ui.input='';renderProfit();const el=$('inp');if(el)el.classList.add('shake')}
-function startBill(){const d=ui.dlg,{p}=dayPrices(),steps=[],sell=d.mode==='sell',src=sell?d.sell:d.cart;for(const f of ['apple','cherry','orange','melon'])if(src[f]>0){const pr=sell?backPrice(f):p[f];steps.push({kind:'buy',f,q:src[f],price:pr,a:r2(src[f]*pr)})}
+function startBill(){const d=ui.dlg,{p}=dayPrices(),steps=[],sell=d.mode==='sell',src=sell?d.sell:d.cart;for(const f of FRL())if(src[f]>0){const pr=sell?backPrice(f):p[f];steps.push({kind:'buy',f,q:src[f],price:pr,a:r2(src[f]*pr)})}
  if(!sell)for(const k in d.trees)steps.push({kind:'tree',k,a:SAPS[k].price,val:SAPS[k].price,state:'done'});
  const total=r2(steps.reduce((x,s)=>x+s.a,0));if(steps.length>1)steps.push({kind:'sum',a:total});
  if(sell){const notes=[5,10,20,50,100].filter(n=>n>total+1e-9);let pay=notes[0];if(notes.length>1&&pay-total<1&&Math.random()<.5&&S.coins+1e-9>=notes[1]-total)pay=notes[1];if(S.coins+1e-9>=pay-total){steps.push({kind:'change',pay,total,a:r2(pay-total)});d.pay=pay}else d.pay=null}
@@ -511,19 +545,34 @@ function billRow(s,i,d){const active=i===d.idx;const cls=s.state==='done'?'done'
  return `<div class="row sum"><span class="lab">Zusammen =</span>${val}</div>`}
 function renderBill(){const d=ui.dlg;openSheet(`<div class="sbody"><div class="shead"><h2>${d.mode==='sell'?'Herr Dachs bezahlt dich':'Rechnung von Herrn Dachs'}</h2><button type="button" class="x" data-act="tpick" aria-label="Zurück zur Auswahl">‹</button></div><div class="speech">${ic('dachs',3)}<p>${d.mode==='sell'?(d.pay?`Rechne aus, wie viel Geld du von mir bekommst. Ich bezahle mit ${eur(d.pay)}, du gibst mir das Wechselgeld zurück.`:'Rechne aus, wie viel Geld du von mir bekommst. Du hast gerade kaum Kleingeld, darum zahle ich dir den Betrag passend.'):'Rechne bitte aus, was alles zusammen kostet.'}</p></div><div class="zettel">${d.steps.map((s,i)=>billRow(s,i,d)).join('')}</div></div><div class="sfoot">${REVBAR()}<p class="fb ${d.fbc}" id="fb">${d.fb||'&nbsp;'}</p>${KP}</div>`,true)}
 function answerTrade(){const d=ui.dlg,s=d.steps[d.idx];if(!ui.input)return;const v=inVal();
+ if(s.tries===0)rec(s.kind==='buy'?'item':s.kind,Math.abs(v-s.a)<.001,stepQ(s,d),fmtA(s.a)+' €',fmtA(v)+' €');
  if(Math.abs(v-s.a)<.001){s.val=s.a;s.state='done';d.fb=pick(['Richtig!','Super!','Stimmt genau!']);d.fbc='ok'}
  else{s.tries++;if(s.tries>=3){s.val=s.a;s.state='shown';d.fb=`Das wären ${eur(s.a)}.`;d.fbc='no'}else{d.fb=s.tries===1?'Hmm, rechne nochmal nach.':(s.kind==='change'?`Tipp: Rechne von ${eur(s.total)} hoch bis ${eur(s.pay)}.`:s.kind==='buy'?(Number.isInteger(s.q)?`Tipp: ${Array(s.q).fill(eur(s.price)).join(' + ')}`:`Tipp: Eine halbe Melone kostet die Hälfte von ${eur(s.price)}.`):'Tipp: Zähle alle Beträge auf der Rechnung zusammen.');d.fbc='no';ui.input='';renderBill();const el=$('inp');if(el)el.classList.add('shake');return}}
  ui.input='';d.idx=d.steps.findIndex((x,i)=>i>d.idx&&x.state!=='done');if(d.idx<0)finishBill();else renderBill()}
 function finishBill(){const d=ui.dlg,total=d.total;
- if(d.mode==='sell'){const L=wholeLeft();for(const f of ['apple','cherry','orange']){S.stock[f]-=d.sell[f];L[f]+=d.sell[f]}S.stock.melonG=Math.max(0,S.stock.melonG-d.sell.melon*1000);L.melon+=d.sell.melon;S.coins=r2(S.coins+total);save();celebrate(false);
+ if(d.mode==='sell'){const L=wholeLeft();for(const f of ['apple','cherry','orange','straw']){S.stock[f]-=d.sell[f];L[f]+=d.sell[f]}S.stock.melonG=Math.max(0,S.stock.melonG-d.sell.melon*1000);L.melon+=d.sell.melon;S.coins=r2(S.coins+total);save();celebrate(false);
   openSheet(`<div class="done-msg">${ic('dachs',5)}<h2 style="font-family:var(--px);margin:8px 0">Danke, das nehme ich gern!</h2><p style="font-weight:800;margin:0 0 6px">${d.pay?`Ich gebe dir ${eur(d.pay)}, du gibst mir ${eur(r2(d.pay-total))} zurück.`:'Ich zahle dir den Betrag passend.'}</p><div class="plus">+ ${eur(total)}</div><p style="font-weight:800">Jetzt hast du ${eur(S.coins)}.</p></div><button type="button" class="big g" data-act="close">Weiter</button>`);ui.dlg={type:'info'};return}
  if(total>S.coins+1e-9){openSheet(`<div class="done-msg">${ic('dachs',5)}<h2 style="font-family:var(--px);margin:8px 0">Das reicht leider nicht</h2><p style="font-weight:800">Alles kostet ${eur(total)}, du hast aber nur ${eur(S.coins)}. Nimm etwas weniger.</p></div><button type="button" class="big" data-act="tpick">Zurück zur Auswahl</button>`);d.phase='nomoney';return}
- const L=wholeLeft();S.coins=r2(S.coins-total);for(const f of ['apple','cherry','orange']){S.stock[f]+=d.cart[f];L[f]-=d.cart[f]}S.stock.melonG+=d.cart.melon*1000;L.melon-=d.cart.melon;for(const k in d.trees)S.saps[k]=true;save();celebrate(false);
- const nT=Object.keys(d.trees).length;openSheet(`<div class="done-msg">${ic('dachs',5)}<h2 style="font-family:var(--px);margin:8px 0">Danke für deinen Einkauf!</h2><div class="plus" style="color:#B33A2A">− ${eur(total)}</div><p style="font-weight:800">${nT?'Das Bäumchen wartet im Garten. Tippe dort auf den Kübel zum Pflanzen. ':''}Das Obst liegt schon im Regal.</p></div><button type="button" class="big g" data-act="close">Weiter</button>`);ui.dlg={type:'info'}}
+ const L=wholeLeft();S.coins=r2(S.coins-total);for(const f of ['apple','cherry','orange','straw']){S.stock[f]+=d.cart[f]||0;L[f]-=d.cart[f]||0}S.stock.melonG+=d.cart.melon*1000;L.melon-=d.cart.melon;for(const k in d.trees)S.saps[k]=true;save();celebrate(false);
+ const nT=Object.keys(d.trees).length;if(d.cart.straw>0){startTime(total,nT,d.cart.straw);return}dachsThanks(total,nT)}
+function dachsThanks(total,nT,extra){openSheet(`<div class="done-msg">${ic('dachs',5)}<h2 style="font-family:var(--px);margin:8px 0">${extra||'Danke für deinen Einkauf!'}</h2><div class="plus" style="color:#B33A2A">− ${eur(total)}</div><p style="font-weight:800">${nT?'Das Bäumchen wartet im Garten. Tippe dort auf den Kübel zum Pflanzen. ':''}Das Obst liegt schon im Regal.</p></div><button type="button" class="big g" data-act="close">Weiter</button>`);ui.dlg={type:'info'}}
+function clockSVG(h,m){const o=['<svg width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="Uhr"><circle cx="66" cy="66" r="62" fill="#FFFDF6" stroke="#3A2416" stroke-width="5"/>'];
+ for(let i=0;i<60;i++){const a=i*Math.PI/30,big=i%5===0,r1=big?50:55;o.push(`<line x1="${(66+r1*Math.sin(a)).toFixed(1)}" y1="${(66-r1*Math.cos(a)).toFixed(1)}" x2="${(66+58*Math.sin(a)).toFixed(1)}" y2="${(66-58*Math.cos(a)).toFixed(1)}" stroke="#3A2416" stroke-width="${big?3:1.2}"/>`)}
+ for(let i=1;i<=12;i++){const a=i*Math.PI/6;o.push(`<text x="${(66+40*Math.sin(a)).toFixed(1)}" y="${(66-40*Math.cos(a)+5).toFixed(1)}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="14" font-weight="800" fill="#3A2416">${i}</text>`)}
+ const ha=((h%12)+m/60)*Math.PI/6,ma=m*Math.PI/30;o.push(`<line x1="66" y1="66" x2="${(66+28*Math.sin(ha)).toFixed(1)}" y2="${(66-28*Math.cos(ha)).toFixed(1)}" stroke="#3A2416" stroke-width="6" stroke-linecap="round"/><line x1="66" y1="66" x2="${(66+46*Math.sin(ma)).toFixed(1)}" y2="${(66-46*Math.cos(ma)).toFixed(1)}" stroke="#C0504A" stroke-width="4" stroke-linecap="round"/><circle cx="66" cy="66" r="5" fill="#3A2416"/></svg>`);return o.join('')}
+function makeTime(){const L=level(),step=L===1?15:5,h=rnd(9,15),m=step*rnd(0,60/step-1);
+ if(L>=2&&Math.random()<.3){const H=rnd(1,2),M=pick([10,15,20,30,40,45,50]);return{kind:'conv',t:`Die Erdbeeren sind ${H} Stunde${H>1?'n':''} und ${M} Minuten unterwegs. Wie viele Minuten sind das?`,a:H*60+M,hint:['1 Stunde hat 60 Minuten.',`Tipp: ${Array(H).fill('60').join(' + ')} + ${M}`]}}
+ const dur=pick(L===1?[15,30,45,60]:[10,15,20,25,35,40,45,50,55,70,75,90]),tot=h*60+m+dur,H2=Math.floor(tot/60),M2=tot%60;
+ return{kind:'span',h,m,t:`Die Uhr zeigt, wie spät es jetzt ist. Die Erdbeeren kommen um ${H2}:${pad(M2)} Uhr. Wie viele Minuten musst du warten?`,a:dur,hint:[`Auf der Uhr ist es jetzt ${h}:${pad(m)} Uhr.`,`Tipp: Rechne von ${h}:${pad(m)} bis zur nächsten vollen Stunde, dann weiter bis ${H2}:${pad(M2)} Uhr.`]}}
+function startTime(total,nT,q){const d=ui.dlg;d.phase='time';d.tm=makeTime();d.tm.tries=0;d.tm.total=total;d.tm.nT=nT;d.tm.q=q;d.fb='';d.fbc='';ui.input='';renderTime()}
+function renderTime(){const d=ui.dlg,t=d.tm;openSheet(`<div class="sbody"><div class="shead"><h2>Erdbeer-Lieferung</h2></div><div class="speech">${ic('dachs',3)}<p>${t.t}</p></div>${t.kind==='span'?`<div style="display:flex;justify-content:center;margin:4px 0 8px">${clockSVG(t.h,t.m)}</div>`:''}<div class="zettel"><div class="row sum"><span class="lab">${t.kind==='span'?'Wartezeit =':'Minuten ='}</span><span class="val active" id="inp">${ui.input?ui.input+' Min.':'&nbsp;'}</span></div></div></div><div class="sfoot"><p class="fb ${d.fbc}" id="fb">${d.fb||'&nbsp;'}</p>${KP}</div>`,true)}
+function answerTime(){const d=ui.dlg,t=d.tm;if(!ui.input)return;const v=parseNum(ui.input),ok=v===t.a;if(t.tries===0)rec('time',ok,t.kind==='span'?`Jetzt ${t.h}:${pad(t.m)} Uhr, Lieferung: ${t.t.match(/um ([0-9:]+)/)[1]} Uhr`:t.t,t.a+' Min.',ui.input+' Min.');
+ if(ok||t.tries>=2){celebrate(false);dachsThanks(t.total,t.nT,ok?`Richtig! Die Erdbeeren sind da.`:`Es waren ${t.a} Minuten. Die Erdbeeren sind da.`);return}
+ d.fb=t.hint[t.tries];d.fbc='no';t.tries++;ui.input='';renderTime();const el=$('inp');if(el)el.classList.add('shake')}
 /* ---------------- Markt & Einstellungen ---------------- */
 function openMarkt(warn){ui.dlg={type:'markt'};openSheet(`<div class="shead"><h2>Mios Markt</h2><button type="button" class="x" data-act="close" aria-label="Schließen">✕</button></div><p class="small" style="margin-top:0">Du hast ${eur(S.coins)}.</p>${warn?`<p class="fb no shake" style="margin:0 0 8px">${warn}</p>`:''}`+MARKT.map(m=>{const own=!m.cons&&S.deco[m.id];
- return `<div class="mk"><div><b>${m.name}${m.cons&&S.fert?' ('+S.fert+' da)':''}</b><span>${m.desc}</span></div><button type="button" data-buy="${m.id}" ${own||S.coins<m.price?'disabled':''}>${own?'gekauft':eur(m.price)}</button></div>`}).join(''))}
-function buy(id){const m=MARKT.find(x=>x.id===id);if(!m||S.coins<m.price)return;{const need=reserveNeed();if(S.coins-m.price+1e-9<need.cost){openMarkt(reserveMsg(need));return}}S.coins=r2(S.coins-m.price);if(m.cons)S.fert++;else{S.deco[id]=true;toast('Schau es dir draußen vor dem Laden an!')}save();celebrate(false);render();openMarkt()}
+ return `<div class="mk"><div style="flex:1"><b>${m.name}${m.cons&&S.fert?' ('+S.fert+' da)':''}</b><span>${m.desc}</span>${m.id==='regal'&&!own?`<span style="font-weight:800;margin-top:4px">Gespart: ${eur(Math.min(S.coins,m.price))} von ${eur(m.price)}</span><div class="pbar" style="margin-top:3px"><i style="width:${Math.min(100,S.coins/m.price*100)}%;background:#E05A6A"></i></div>`:''}</div><button type="button" data-buy="${m.id}" ${own||S.coins<m.price?'disabled':''}>${own?'gekauft':eur(m.price)}</button></div>`}).join(''))}
+function buy(id){const m=MARKT.find(x=>x.id===id);if(!m||S.coins<m.price)return;{const need=reserveNeed();if(S.coins-m.price+1e-9<need.cost){openMarkt(reserveMsg(need));return}}S.coins=r2(S.coins-m.price);if(m.cons)S.fert++;else{S.deco[id]=true;toast(id==='regal'?'Das Erdbeer-Regal steht im Laden! Erdbeeren gibt es bei Herrn Dachs.':'Schau es dir draußen vor dem Laden an!')}save();celebrate(false);render();openMarkt()}
 const PWH='kgrcbhdzm0';
 function chk(str){let h1=0xdeadbeef^7,h2=0x41c6ce57^7;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
 function openSettings(conf){ui.dlg={type:'set'};
@@ -541,21 +590,42 @@ function openSettings(conf){ui.dlg={type:'set'};
  ${off?`<div class="mk"><div><b>Echtes Datum</b><span>Simulierte Tage zurücksetzen.</span></div><button type="button" data-act="realday">Zurück</button></div>`:''}
  <div class="mk"><div><b>Alle Kübel bepflanzen</b><span>Pflanzt alle vier Bäume sofort.</span></div><button type="button" data-act="plantall">Pflanzen</button></div>
  <div class="mk"><div><b>Obst auffüllen</b><span>+10 Äpfel, Kirschen, Orangen und 1 Melone.</span></div><button type="button" data-act="fillstock">Auffüllen</button></div>
- <p class="small">Der Spielstand bleibt nur auf diesem Gerät. Es gibt kein Konto und es werden keine Daten gesendet.</p>
+ ${statsHTML()}
+ <h3 class="sec">Spielstand sichern</h3><div class="bk"><p class="small" style="margin-top:0">Der Spielstand liegt nur auf diesem Gerät. Mit dem Sicherungscode kannst du ihn aufheben oder auf ein anderes Gerät übertragen.</p>
+ <div class="row2"><button type="button" data-act="bkshow">Code anzeigen</button><button type="button" data-act="bkfile">Als Datei speichern</button></div>
+ ${ui.bk?`<textarea id="bkout" readonly>${bkCode()}</textarea><div class="row2"><button type="button" data-act="bkcopy">Code kopieren</button></div>`:''}
+ <p class="small" style="margin:6px 0 4px">Spielstand laden (ersetzt den aktuellen Stand):</p><textarea id="bkin" placeholder="Sicherungscode hier einfügen"></textarea>
+ <div class="row2"><button type="button" data-act="${ui.bkc?'bkload2':'bkload1'}">${ui.bkc?'Wirklich ersetzen?':'Code laden'}</button><label style="font-weight:800;padding:8px 10px;border:2px solid #8B5A33;border-radius:4px;background:#F1DCC0">Datei laden<input type="file" id="bkf" accept=".txt,text/plain" style="display:none"></label></div><p class="fb" id="bkfb">${ui.bkmsg||'&nbsp;'}</p></div>
+ <p class="small">Es gibt kein Konto und es werden keine Daten gesendet.</p>
  <button type="button" class="danger" data-act="${conf?'reset2':'reset1'}">${conf?'Wirklich alles löschen?':'Spielstand zurücksetzen'}</button><p class="small">Version ${VERSION}</p>`)}
+function statsHTML(){const st=S.stats||{},ks=Object.keys(CATS).filter(k=>st[k]&&st[k].t);const a=histAcc();
+ const rows=ks.map(k=>{const c=st[k],p=Math.round(c.ok/c.t*100),col=p>=80?'#3E8E3A':p>=60?'#E0A82E':'#C0504A';return `<tr><td>${CATS[k]}</td><td class="n">${c.t}</td><td style="width:70px"><div class="pbar"><i style="width:${p}%;background:${col}"></i></div></td><td class="n">${p} %</td></tr>`}).join('');
+ const days=[];for(let i=6;i>=0;i--){const dt=new Date(Date.now()+((S.dayOff||0)-i)*864e5),k=dt.getFullYear()+'-'+(dt.getMonth()+1)+'-'+dt.getDate(),D=(S.days||{})[k];days.push({l:['So','Mo','Di','Mi','Do','Fr','Sa'][dt.getDay()]+' '+dt.getDate()+'.',n:D?D.n:0,ok:D?D.ok:0})}
+ const mx=Math.max(10,...days.map(x=>x.n));
+ const dh=days.map(x=>`<tr><td style="width:56px">${x.l}</td><td><div class="pbar"><i style="width:${x.n/mx*100}%;background:#4AA3DF"></i></div></td><td class="n">${x.n} Aufg.${x.n?` · ${Math.round(x.ok/x.n*100)} %`:''}</td></tr>`).join('');
+ const er=(S.errs||[]).slice(0,10).map(e=>`<tr><td>${e.q.replace('□','?')}<br><span class="small">${CATS[e.c]||e.c}</span></td><td class="n">richtig: ${e.a}<br><span style="color:#B33A2A">getippt: ${e.v}</span></td></tr>`).join('');
+ return `<h3 class="sec">Lernübersicht</h3><p class="small" style="margin-top:0">Gezählt wird, ob die erste Eingabe einer Aufgabe richtig war. Stufe im Laden: ${level()}${a!=null?` (zuletzt ${Math.round(a*100)} % sofort richtig; unter 70 % bleibt es eine Stufe leichter)`:''}.</p>
+ ${rows?`<table class="st"><tr><td class="small">Aufgabenart</td><td class="small n">Anzahl</td><td></td><td class="small n">sofort richtig</td></tr>${rows}</table>`:'<p class="small">Noch keine Aufgaben gerechnet.</p>'}
+ <p style="font-weight:800;margin:4px 0">Die letzten 7 Tage</p><table class="st">${dh}</table>
+ ${er?`<p style="font-weight:800;margin:4px 0">Letzte Fehler</p><table class="st">${er}</table>`:''}
+ <div class="row2 bk"><button type="button" data-act="${ui.stc?'streset2':'streset1'}">${ui.stc?'Übersicht wirklich löschen?':'Übersicht zurücksetzen'}</button></div>`}
+function bkCode(){return btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
+function bkLoad(code){try{const o=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));if(!o||typeof o.coins!=='number'||!o.plants||!o.stock)throw 0;S=Object.assign(fresh(),o);fixState();save();ui.bkc=false;ui.bkmsg='Spielstand geladen!';render();openSettings(false);toast('Spielstand geladen')}catch(e){ui.bkc=false;ui.bkmsg='Der Code ist ungültig.';openSettings(false)}}
 function testAct(a){if(a==='money10')S.coins=r2(S.coins+10);else if(a==='money50')S.coins=r2(S.coins+50);
  else if(a==='nextday'){S.dayOff=(S.dayOff||0)+1}else if(a==='realday'){S.dayOff=0}
  else if(a==='plantall'){for(const k in S.plants)if(!S.plants[k].p)S.plants[k]={s:'durstig',y:0,p:true};S.saps={}}
- else if(a==='fillstock'){S.stock.apple+=10;S.stock.cherry+=10;S.stock.orange+=10;S.stock.melonG+=1000}
+ else if(a==='fillstock'){S.stock.apple+=10;S.stock.cherry+=10;S.stock.orange+=10;S.stock.melonG+=1000;if(S.deco.regal)S.stock.straw+=5}
  save();render();openSettings(false);if(a==='nextday'||a==='realday')toast('Simulierter Tag: '+today())}
 $('sheet').addEventListener('submit',e=>{if(e.target.id!=='pwf')return;e.preventDefault();const v=$('pw').value;if(chk(v)===PWH){ui.unlocked=true;openSettings(false)}else{$('pwfb').textContent='Falsches Passwort.';$('pw').value=''}});
 /* ---------------- Input ---------------- */
-function key(k){const d=ui.dlg;if(!d||!['water','sale','trade'].includes(d.type))return;if(d.type==='trade'&&d.phase!=='bill'&&d.phase!=='profit')return;
- if(k==='OK'){if(d.type==='water')answerWater();else if(d.type==='trade'){if(d.phase==='profit')answerProfit();else answerTrade()}else if(d.mel)answerMelon();else answerSale();return}
+function key(k){const d=ui.dlg;if(!d||!['water','sale','trade'].includes(d.type))return;if(d.type==='trade'&&d.phase!=='bill'&&d.phase!=='profit'&&d.phase!=='time')return;if(d.type==='sale'&&!d.mel&&d.steps[d.idx]&&d.steps[d.idx].kind==='est')return;
+ if(k==='OK'){if(d.type==='water')answerWater();else if(d.type==='trade'){if(d.phase==='profit')answerProfit();else if(d.phase==='time')answerTime();else answerTrade()}else if(d.mel)answerMelon();else answerSale();return}
  if(revActive()){if(k==='⌫')ui.input=ui.input.slice(1);else if(k!==','&&ui.input.length<5)ui.input=k+ui.input;const el=$('inp');if(el)el.textContent=dispInp();return}
- if(k==='⌫')ui.input=ui.input.slice(0,-1);else if(k===','){if((d.type==='sale'||d.type==='trade')&&!ui.input.includes(','))ui.input=(ui.input||'0')+','}else if(ui.input.length<7){const dec=ui.input.split(',')[1];if(dec&&dec.length>=2)return;ui.input+=k}
+ if(k==='⌫')ui.input=ui.input.slice(0,-1);else if(k===','){if((d.type==='sale'||(d.type==='trade'&&d.phase!=='time'))&&!ui.input.includes(','))ui.input=(ui.input||'0')+','}else if(ui.input.length<7){const dec=ui.input.split(',')[1];if(dec&&dec.length>=2)return;ui.input+=k}
  const el=$('inp');if(el){if((d.type==='sale'&&!d.mel)||d.type==='trade')el.textContent=dispInp();else el.textContent=ui.input||'\u00a0'}}
 $('sheet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){key(b.dataset.k);return}
+ if(b.dataset.est&&ui.dlg&&ui.dlg.type==='sale'){answerEst(b.dataset.est==='1');return}
+ if(b.classList.contains('say')){sayEl(b.parentElement);return}
  if(b.dataset.act==='rev'&&ui.dlg){S.rev=!S.rev;save();ui.input='';if(ui.dlg.type==='sale')renderSale();else if(ui.dlg.type==='trade')renderBill();return}
  if(b.dataset.prof&&ui.dlg&&ui.dlg.type==='trade'){startProfit(b.dataset.prof);return}
  if(b.dataset.q&&ui.dlg&&ui.dlg.type==='trade'&&Number(b.dataset.q.split(':')[1])>0&&!S.whole.prof[b.dataset.q.split(':')[0]]){ui.dlg.warn='Rechne erst aus, was du daran verdienst.';ui.dlg.okmsg='';renderPick();return}
@@ -568,11 +638,16 @@ $('sheet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(b.dataset.act==='sbill'&&ui.dlg&&ui.dlg.type==='trade'){if(!sellEmpty())startBill();return}
  if(b.dataset.s&&ui.dlg&&ui.dlg.type==='trade'){const[f,dd]=b.dataset.s.split(':'),d=ui.dlg,nv=r2(Math.max(0,Math.min(sellMax(f),d.sell[f]+Number(dd))));d.warn=Number(dd)>0&&nv===d.sell[f]?(sellMax(f)>0?`Mehr ${f==='melon'?'Melone':FR[f].pl} hast du nicht.`:`Du hast keine ${f==='melon'?'halbe Melone':FR[f].pl}.`):'';d.sell[f]=nv;d.ps=$('sheet').scrollTop;renderSellPick();return}
  const a=b.dataset.act;if(a==='fert'&&ui.dlg&&ui.dlg.type==='water'){ui.dlg.fert=!ui.dlg.fert;renderWater();return}if(a==='close')closeSheet();else if(a==='melon'){const d=ui.dlg;const s=d.steps[d.idx];if(s&&s.kind==='melon')startMelon()}
- else if(a==='back'){ui.dlg.mel=null;ui.dlg.mfb='';ui.input='';renderSale()}else if(['money10','money50','nextday','realday','plantall','fillstock'].includes(a))testAct(a);else if(a==='reset1')openSettings(true);else if(a==='reset2'){S=fresh();save();closeSheet();ui.mio=null;render();toast('Neuer Laden, neues Glück!')}
+ else if(a==='back'){ui.dlg.mel=null;ui.dlg.mfb='';ui.input='';renderSale()}else if(['money10','money50','nextday','realday','plantall','fillstock'].includes(a))testAct(a);
+ else if(a==='bkshow'){ui.bk=!ui.bk;openSettings(false)}else if(a==='bkcopy'){const t=$('bkout');if(t){t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('Code kopiert'),()=>{document.execCommand('copy');toast('Code kopiert')})}catch(e){document.execCommand('copy');toast('Code kopiert')}}}
+ else if(a==='bkfile'){const bl=new Blob([bkCode()],{type:'text/plain'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download='obstladen_spielstand_'+today()+'.txt';document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},500)}
+ else if(a==='bkload1'){const t=$('bkin');if(!t||!t.value.trim()){ui.bkmsg='Bitte zuerst einen Code einfügen.';openSettings(false);return}ui.bkpend=t.value;ui.bkc=true;ui.bkmsg='';openSettings(false);const t2=$('bkin');if(t2)t2.value=ui.bkpend}
+ else if(a==='bkload2'){const t=$('bkin');bkLoad((t&&t.value)||ui.bkpend||'')}
+ else if(a==='streset1'){ui.stc=true;openSettings(false)}else if(a==='streset2'){ui.stc=false;S.stats={};S.days={};S.errs=[];S.hist=[];save();openSettings(false)}else if(a==='reset1')openSettings(true);else if(a==='reset2'){S=fresh();save();closeSheet();ui.mio=null;render();toast('Neuer Laden, neues Glück!')}
  else if(b.dataset.buy)buy(b.dataset.buy)});
-$('sheet').addEventListener('change',e=>{if(e.target.id==='priceT'){S.pricesAlways=e.target.checked;save();return}if(e.target.id==='testT'){S.test=e.target.checked;if(S.test)for(const k in S.plants)if(S.plants[k].s==='waechst')S.plants[k].s='durstig';save();render()}});
+$('sheet').addEventListener('change',e=>{if(e.target.id==='bkf'&&e.target.files&&e.target.files[0]){const fr=new FileReader();fr.onload=()=>{const t=$('bkin');if(t)t.value=String(fr.result);ui.bkpend=String(fr.result);ui.bkc=true;ui.bkmsg='Datei gelesen. Zum Laden bestätigen.';openSettings(false);const t2=$('bkin');if(t2)t2.value=ui.bkpend};fr.readAsText(e.target.files[0]);return}if(e.target.id==='priceT'){S.pricesAlways=e.target.checked;save();return}if(e.target.id==='testT'){S.test=e.target.checked;if(S.test)for(const k in S.plants)if(S.plants[k].s==='waechst')S.plants[k].s='durstig';save();render()}});
 $('bd').addEventListener('click',()=>{if(ui.dlg&&['markt','set','info'].includes(ui.dlg.type))closeSheet()});
-document.addEventListener('keydown',e=>{if(!ui.dlg||e.target.tagName==='INPUT')return;if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key===','||e.key==='.')key(',');else if(e.key==='Backspace'){e.preventDefault();key('⌫')}else if(e.key==='Enter')key('OK');else if(e.key==='Escape')closeSheet()});
+document.addEventListener('keydown',e=>{if(!ui.dlg||(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key===','||e.key==='.')key(',');else if(e.key==='Backspace'){e.preventDefault();key('⌫')}else if(e.key==='Enter')key('OK');else if(e.key==='Escape')closeSheet()});
 const DOOR={shop:{garden:[5.8,.5],street:[.5,5.35]},garden:{shop:[.4,3.5]},street:{shop:[3.1,1.7]}};
 function goTo(scr,from){ui.screen=scr;ui.mio=null;render();mioPlace((DOOR[scr]&&DOOR[scr][from])||HOME[scr],false);ui.dlg={type:'walk'};mioPlace(HOME[scr],true).then(()=>{if(ui.dlg&&ui.dlg.type==='walk')ui.dlg=null})}
 function onSceneTap(e){if(ui.dlg)return;const dr=e.target.closest('[data-door]');if(dr){const to=dr.dataset.door,from=ui.screen;ui.dlg={type:'walk'};mioPlace(DOOR[from][to],true).then(()=>{ui.dlg=null;goTo(to,from)});return}
