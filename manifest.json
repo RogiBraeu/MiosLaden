@@ -1,6 +1,6 @@
 {
-  "name": "Mios Obstladen",
-  "short_name": "Obstladen",
+  "name": "Mios Hofladen",
+  "short_name": "Hofladen",
   "description": "Mathe-Lernspiel für die 3. Klasse: Obst gießen, ernten und verkaufen.",
   "start_url": "./",
   "scope": "./",

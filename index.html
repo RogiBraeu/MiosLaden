@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mios Obstladen V20</title>
+<title>Mios Hofladen V35</title>
 <meta name="claude:search" content="Ein Mathe-Lernspiel im Pixel-Look für die 3. Klasse: Im Garten gießt man Obstbäume durch Rechenaufgaben, erntet das Obst und verkauft es im Laden in Iso-Ansicht. Kunden bestellen, man rechnet Preise, Summen und Rückgeld auf einem Kassenzettel aus. Ähnlich wie ein Kaufladen-Spiel mit Fuchs Mio als Helfer.">
 <meta name="theme-color" content="#A8345A">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -145,22 +145,60 @@ h3.sec{font-family:var(--px);font-size:16px;margin:12px 0 6px}
 .toggle input{width:26px;height:26px}
 .danger{min-height:44px;padding:0 12px;background:#fff;color:#B33A2A;border:3px solid #B33A2A;border-radius:4px;font-weight:800}
 .small{font-size:13px;font-weight:700;color:#6B4A32;line-height:1.4}
+.bar.b9{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 6px;font-size:15px;padding:6px 8px}
+.bar.b9 .it{gap:3px}
+.tafel.t9{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 8px}
+.task.long{font-size:24px}
+.kp span{display:block}
+.korb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.korb span{display:flex;align-items:center;gap:6px;background:#fff;border:3px solid #D9BF9A;border-radius:4px;padding:6px 10px;font-weight:800;font-family:var(--num)}
+.star{position:absolute;font-size:30px;line-height:1;animation:starUp 1.3s ease-out forwards;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+@keyframes starUp{0%{transform:translateY(0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translateY(-34vh) scale(1.3) rotate(160deg);opacity:0}}
+.spark{position:absolute;width:7px;height:7px;border-radius:50%;animation:spark 1.1s ease-out forwards;opacity:0}
+@keyframes spark{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.heart{position:fixed;z-index:31;pointer-events:none;animation:heartUp 1.5s ease-out forwards;opacity:0}
+@keyframes heartUp{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-100px) scale(1.25);opacity:0}}
+
+.pile{animation:bob 1.4s ease-in-out infinite;transform-box:fill-box}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.pile{animation:none}}
+
+.fly2{position:fixed;z-index:31;pointer-events:none;animation:fly2 .75s cubic-bezier(.45,0,.6,1) forwards}
+@keyframes fly2{0%{transform:translate(0,0) scale(1)}35%{transform:translate(calc(var(--dx)*.25),calc(var(--dy)*.25 - 60px)) scale(1.25)}100%{transform:translate(var(--dx),var(--dy)) scale(.75)}}
+.bar .it.pop{animation:pop .28s ease-out}
+@keyframes pop{45%{transform:scale(1.4)}}
+.bar .it span{font-family:var(--num);font-weight:800}
+
+.coins.pop{animation:pop .28s ease-out}
+
+.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;margin:6px 0 10px}
+.skin{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:3px solid #D9BF9A;border-radius:4px;padding:8px 4px}
+.skin.on{border-color:#3E8E3A;background:#EEF7E6}
+.skin b{font-size:14px}.skin .worn{font-size:12px;font-weight:800;color:#2E6B2C}
+.skin button{font-family:var(--num);font-weight:800;font-size:14px;padding:5px 10px;border:2px solid #8B5A33;border-radius:4px;background:#F1DCC0}
+.skin button:disabled{opacity:.5}
+.hairs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 8px;padding:8px;background:#fff;border:3px solid #D9BF9A;border-radius:4px}
+.hairs b{font-size:14px;margin-right:2px}
+.hs{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #8B5A33;padding:0}
+.hs.on{box-shadow:0 0 0 3px #3E8E3A}
+.hs.std{width:auto;border-radius:15px;padding:0 10px;font-weight:800;font-size:13px;background:#F1DCC0;border:0}
+.finfo{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:8px;border-radius:50%;border:3px solid #2B5A8A;background:#fff;color:#2B5A8A;font-family:Georgia,serif;font-weight:700;font-size:17px;vertical-align:middle;padding:0}
+.fb.info{color:#2B5A8A;background:#E8F1FA;border-radius:4px;padding:6px 8px;font-size:15px;line-height:1.3}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="sd"></defs></svg>
 <div id="app">
   <header id="hdr">
-    <h1 id="title">Obstladen<small>V20</small></h1>
+    <h1 id="title">Hofladen<small>V35</small></h1>
     <div class="hbtns">
-      <div class="coins"><svg width="18" height="18" aria-hidden="true"><use href="#coin"/></svg><span id="coins">0 €</span></div>
-      <button class="hb" id="navBtn" type="button">Garten</button>
+      <div class="coins"><svg width="18" height="18" aria-hidden="true"><use href="#coin"/></svg><span id="coins">0</span></div>
+      <button class="hb" id="navBtn" type="button">Hof</button>
       <button class="hb" id="mktBtn" type="button" aria-label="Markt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3A2416" stroke-width="2.4" aria-hidden="true"><path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></button>
       <button class="hb" id="setBtn" type="button" aria-label="Einstellungen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3A2416" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
     </div>
   </header>
   <div id="sceneWrap">
-    <svg id="scene" viewBox="0 0 390 360" role="img" aria-label="Spielszene"><g id="lay"></g><g id="mioG"><g id="mioFlip"><ellipse cx="0" cy="0" rx="18" ry="7" fill="#000" opacity=".15"/><use href="#fox" x="-21" y="-49" width="42" height="51"/></g></g><g id="top"></g></svg>
+    <svg id="scene" viewBox="0 0 390 360" role="img" aria-label="Spielszene"><g id="lay"></g><g id="mioG"><g id="mioFlip"><ellipse cx="0" cy="0" rx="18" ry="7" fill="#000" opacity=".15"/><use id="mioUse" href="#fox" x="-21" y="-49" width="42" height="51"/></g></g><g id="top"></g></svg>
     <div id="toast"></div>
   </div>
   <div id="below"></div>
@@ -171,7 +209,7 @@ h3.sec{font-family:var(--px);font-size:16px;margin:12px 0 6px}
 <div class="fx" id="fx"></div>
 <script>
 'use strict';
-const VERSION='V20';
+const VERSION='V35';
 const KEY='mios_obstladen_state';
 /* ---------------- Sprites ---------------- */
 const DIMS={};
@@ -212,7 +250,7 @@ symbol('orange',ORANGE,Object.assign({},FP,{h:'#FFC36B'})),symbol('melon',MELON,
 symbol('t_apple',TREE,treePal('#D93A2F')),symbol('t_cherry',TREE,treePal('#A3142B')),symbol('t_orange',TREE,treePal('#F08A1C')),
 symbol('t_green',noF,treePal()),symbol('t_thirsty',noF,treePal(null,true)),
 symbol('m_ripe',MPLANT,{l:'#4E9A3A',m:'#6CBF4A',M:'#2F7A2A'}),symbol('m_green',vine,{l:'#4E9A3A',m:'#6CBF4A',M:'#2F7A2A'}),symbol('m_thirsty',vine,{l:'#A3A955',m:'#B9C26A',M:'#8A9040'}),
-symbol('sack',["..kkkk..","...kk...",".kbbbbk.","kbbbbbbk","kbGGGGbk","kbGbbGbk","kbGGGGbk","kbbbbbbk",".kkkkkk."],{k:'#5E3A1E',b:'#D9B27C',G:'#4E9A3A'}),symbol('dachs',["...kk....kk...","..kggkkkkggk..","..kgwwkkwwgk..","..kwwkwwkwwk..","..kwwwwwwwwk..","...kwwkkwwk...","....kwwwwk....","...aaaaaaaa...","..aaaaaaaaaa..",".gaaaaaaaaaag.",".gaaaaaaaaaag.","..aaaaaaaaaa..","..aaaaaaaaaa..","...gg....gg...","..kkk....kkk.."],{k:'#2B2B2B',g:'#8A8F99',w:'#F2F2F2',a:'#3E7D3A'}),symbol('sprout',["..l..l..",".lll.ll.","..llll..","...ll...","...tt...","...tt..."],{l:'#5BA84A',t:'#7A4A24'}),symbol('coin',COIN,{y:'#F2C84B',Y:'#B8872A'}),symbol('drop',DROP,{b:'#4AA3DF',L:'#BFE6FF'}),
+symbol('sack',["..kkkk..","...kk...",".kbbbbk.","kbbbbbbk","kbGGGGbk","kbGbbGbk","kbGGGGbk","kbbbbbbk",".kkkkkk."],{k:'#5E3A1E',b:'#D9B27C',G:'#4E9A3A'}),symbol('dachs',[".....oohhhhhhoo.....", ".oooohhhhhhhhhhoooo.", "ohhhhhHHHHHHHHHhhhho", "ohhhhhrrrrrrrrrhhhho", ".oohhhhhhhhhhhhhhoo.", "..ogggoggwwggogggo..", "..ogpgkgwwwwgkggpo..", "..ogggkkgwwgkkgggo..", "...ogkkkgwwgkkkgo...", "..oggkekgwwgkekggo..", "..oggkkEgwwgEkkggo..", "..oggkkkwwwwkkkggo..", "...ogwkkwkhwkkwgo...", "...ogbwwwkkwwwwbo...", "....owwwwwwwwwwo....", ".....oowwwwwwUo.....", "....ouuuuUUUuuuo....", "....ouuuuUUUuuuo....", "...oguuuuuuuuuugo...", "....ouuuwuuuwuuo....", "....ouuuuuuuuuuo....", ".....ookkuukkoo....."],{"o": "#2B2620", "g": "#8E939C", "w": "#F4F2EE", "k": "#2B2B2B", "e": "#FFFFFF", "E": "#2B2B2B", "h": "#F0CF6A", "p": "#E9A8B4", "b": "#F7A6B8", "u": "#4E79B8", "U": "#36598A", "H": "#D9A82A", "r": "#C0504A"}),symbol('sprout',["..l..l..",".lll.ll.","..llll..","...ll...","...tt...","...tt..."],{l:'#5BA84A',t:'#7A4A24'}),symbol('coin',COIN,{y:'#F2C84B',Y:'#B8872A'}),symbol('drop',DROP,{b:'#4AA3DF',L:'#BFE6FF'}),
 symbol('scale',SCALE,{p:'#B9C2CC',b:'#D9534F',B:'#A33A36',w:'#FFFFFF',k:'#2B1D14'}),symbol('slice',SLICE,{r:'#F0605A',k:'#2B1D14',G:'#3F8F3A'})
 ].join('');
 function useAt(id,cx,by,s){const[w,h]=DIMS[id];return `<use href="#${id}" x="${(cx-w*s/2).toFixed(0)}" y="${(by-h*s).toFixed(0)}" width="${w*s}" height="${h*s}"/>`}
@@ -222,11 +260,47 @@ const TW=52,TH=26,OX=195;
 const iso=(x,y,oy,z=0)=>[OX+(x-y)*TW/2,oy+(x+y)*TH/2-z];
 const P=(pts,fill,ex='')=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${fill}" ${ex}/>`;
 function box(x,y,w,d,h,oy,top,l,r,z=0){return P([iso(x,y+d,oy,z),iso(x+w,y+d,oy,z),iso(x+w,y+d,oy,z+h),iso(x,y+d,oy,z+h)],l)+P([iso(x+w,y,oy,z),iso(x+w,y+d,oy,z),iso(x+w,y+d,oy,z+h),iso(x+w,y,oy,z+h)],r)+P([iso(x,y,oy,z+h),iso(x+w,y,oy,z+h),iso(x+w,y+d,oy,z+h),iso(x,y+d,oy,z+h)],top)}
-/* ---------------- Data ---------------- */
-const FR={apple:{n:'Apfel',pl:'Äpfel',price:.5},cherry:{n:'Kirsche',pl:'Kirschen',price:1.5},orange:{n:'Orange',pl:'Orangen',price:1.2},straw:{n:'Schale Erdbeeren',pl:'Schalen Erdbeeren',price:2.4}};
-const FRL=()=>['apple','cherry','orange','melon'].concat(S.deco&&S.deco.regal?['straw']:[]);
-const pad=n=>String(n).padStart(2,'0');
-const MELON_KG=6;
+document.getElementById('sd').innerHTML+=[symbol('berry',["...gg..", "..gg...", ".kpkpk.", "kphpkpk", "pkpkpkp", ".kpkpk.", "..kpk.."],{"g": "#4E9A3A", "k": "#2A1838", "p": "#5B3474", "h": "#9A78C0"}),
+symbol('milk',["..bb..", "..kk..", ".kwwk.", "kwwwwk", "kwbbwk", "kwbbwk", "kwwwwk", "kwwwwk", ".kkkk."],{"b": "#4AA3DF", "k": "#6E7C8C", "w": "#FFFFFF"}),
+symbol('coco',[".bbbbb.", "bbBbbbb", "bbbbBbb", "bBbbbbb", "bbbbbBb", "bbbBbbb", ".bbbbb."],{"b": "#8A5A30", "B": "#5A3416"}),
+symbol('cheese',["......yy", "....yyyy", "..yyyyyy", "yyyyhyyy", "yhyyyyhy", "YYYYYYYY"],{"y": "#F7D54A", "h": "#D9A82A", "Y": "#C9962A"}),
+symbol('wool',[".wwwww.", "wWwwWww", "wwWwwWw", "wWwwWww", "wwWwwWw", ".wwWww.", "....ww."],{"w": "#F4EEF8", "W": "#B8A6CC"}),
+symbol('truffle',["..kkk..", ".kKkKk.", "kKkkkKk", "kkKkKkk", ".kkKkk.", "..kkk.."],{"k": "#3A2A22", "K": "#6E5644"}),
+symbol('heart',[".rr.rr.", "rrrrrrr", "rrhrrrr", ".rrrrr.", "..rrr..", "...r..."],{"r": "#E8446A", "h": "#FFB0C0"}),
+symbol('feed',["..kkkk..", "...kk...", ".kbbbbk.", "kbbbbbbk", "kbyyyybk", "kbybbybk", "kbyyyybk", "kbbbbbbk", ".kkkkkk."],{"k": "#5E3A1E", "b": "#E9D2A8", "y": "#E0A82E"})].join('');
+document.getElementById('sd').innerHTML+=[symbol('cow',["...o........o...", "..oho.oooo.oho..", "...ohowwwwoho...", "...owwwwwwkkko..", "ooowwwwwwkkkkkoo", "wwwwwwwwwwkkkwww", "wwwwwwwwwwwwwwww", "oowwekwwwwekwwoo", ".owwkkwwwwkkwwo.", ".owbwppppppwbwo.", "..owppppppppwo..", "...oppKppKppo...", "....oppppppo....", "....owwwwwwo....", "...owwwwwwwwo...", "...owwkwwwwwo...", "....owwkwwwo...."],{"o": "#3A2E26", "w": "#FBFAF5", "k": "#2B2B2B", "K": "#8A4050", "p": "#F2A0B0", "h": "#D9C9A0", "e": "#FFFFFF", "b": "#F7A6B8"}),
+symbol('goat',["..oho......oho..", "..oho.oooo.oho..", "...ohowwwwoho...", "...owwwwwwwwo...", ".oowwwwwwwwwwoo.", "oWowwwwwwwwwwoWo", "WWwwwwwwwwwwwwWW", "oWwwekwwwwekwwWo", ".owwkkwwwwkkwwo.", "..obwwWWWWwwbo..", "..owwWWWWWWwwo..", "...owWWKKWWwo...", "....ooWWWWoo....", "....oooBBooo....", "...owwwBBwwwo...", "...owwwBwwwwo...", "...owwwwwwwwo...", "....oooooooo...."],{"o": "#3A2E26", "w": "#EDE3D3", "W": "#CBBBA0", "K": "#5E4636", "h": "#8B6B4A", "B": "#A8987A", "e": "#FFFFFF", "k": "#2B2B2B", "b": "#F7A6B8"}),
+symbol('sheep',[".....owwwWo.....", "..ooowwwWWWooo..", ".owwowwWWWVowwo.", "owwWWwwwwWVwwWWo", "wwWWWwWWWWVwWWWV", "wWWWVWWWVVVWWWVV", "oWWVssssssssWVVo", "ssVVssssssssVVss", "sswWsekssekswwss", "wwWWskksskkswWWV", "wWWVbssssssbWWVV", "oWVVossKKssoWVVo", ".owwWWsssswwWWo.", ".owWWWwWWWwWWWo.", ".oWWWVWWWWWWWVo.", ".oWWVVWWWVWWVVo.", "..oooWWWVVVooo.."],{"o": "#3A2E26", "w": "#FFFFFF", "W": "#EEE8DA", "V": "#CFC6B2", "s": "#F1D2B8", "K": "#8A5A50", "k": "#2B2B2B", "e": "#FFFFFF", "b": "#F7A6B8"}),
+symbol('pig',["................", "...o...oo...o...", "..oPoooppoooPo..", "..oPppppppppPo..", "..oppppppppppo..", "..oppppppppppo..", ".oppekppppekppo.", ".oppkkppppkkppo.", ".oppppppppppppo.", ".obbpSSSSSSpbbo.", "..oppSKSSKSppo..", "..oppSKSSKSppo..", "...oppppppppo...", "....oppppppo....", "...oppppppppo...", "...oppppppppo...", "....oppppppo...."],{"o": "#5E2E38", "p": "#F4A9B8", "P": "#E07A8A", "S": "#E58E9F", "K": "#7A3040", "k": "#2B2B2B", "e": "#FFFFFF", "b": "#FF8FA8"}),
+symbol('bush',[".......oooooo.......", "......olllllmo......", "....oolllllmmmoo....", "..oollllllmmmmlloo..", ".olllllllhppllllmmo.", "olllllllmpPplllmmmmo", "olllmlmmlppPllmmmmmo", "lllmhppllllmmmhppmdd", "llmmpPpllmmmmmpPpddd", "ommmppPlmhppmdppPddo", "ommmmdlmmpPpddmddddo", ".ommddmmmppPddddddo.", "..oottttttttttttoo..", "...otttttttttttto..."],{"o": "#244A1E", "l": "#9BD86A", "m": "#62B24E", "d": "#3F7F35", "t": "#6B4329", "p": "#5B3484", "P": "#2A1838", "h": "#B79AD8"}),
+symbol('palm',["........................", "...........oooo.........", "..........oddddo........", "..........oddddo........", "......oooommdddoooo.....", "....ooddmmmmmmmmmddoo...", "...odddddmmmmmmmdddddo..", "...oddddmmllmmlmmddddo..", "....oommmmlllllmmmmoo...", "....ommmmhblllhbmmmmo...", "...odddmmbBhbobBmmdddo..", "...odddoooobBtTooodddo..", "..odddo....oTTTo..odddo.", ".odddo.....ottTo...odddo", ".odddo.....ottTo...odddo", "..ooo.....oTTTo.....ooo.", "..........ottTo.........", "..........ottTo.........", "..........oTTTo.........", "..........ottTo.........", ".........ottTo..........", ".........oTTTo..........", ".........ottTo..........", ".........ottTo.........."],{"o": "#244A1E", "l": "#9BD86A", "m": "#62B24E", "d": "#3F7F35", "t": "#C08A50", "T": "#8A5A30", "b": "#6B3E1C", "B": "#4A2A12", "h": "#A06A3A"}),
+symbol('tc_apple',[".......oooooo.......", "......olllllmo......", ".....olllllmmmo.....", "....ollllmmmmmmo....", "...oolllmmmmmmdoo...", "..ollllmllllmdsmmo..", ".ollllmllllmmhffmmo.", ".olllmslllmmmfffmmo.", "olllmhfflmmmmffFmddo", "ollmmfffmmmmmddmdddo", ".ommmffFmmsmdddsddo.", ".ommmlmmmhffddhffdo.", "..ommdmmmfffddfffo..", "...ooddmmffFddffFo..", ".....oooddddooooo...", ".......ottTTo.......", ".......ottTTo.......", ".......ottTTo.......", ".......ottTTo.......", ".......ottTTo......."],{"o": "#244A1E", "l": "#9BD86A", "m": "#62B24E", "d": "#3F7F35", "t": "#9A6A3A", "T": "#7A4E2A", "f": "#D93A2F", "F": "#9E2A22", "h": "#FFB0A0", "s": "#4A3A1A"}),
+symbol('tc_cherry',[".......oooooo.......", "......olllllmo......", ".....olllllmmmo.....", "....ollllmmmmmmo....", "...oolllmmmmmmsoo...", "..ollllmllllmsdsmo..", ".ollllsllllmhfdhfmo.", ".olllslsllmmffdffmo.", "olllhflhfmmmmmmmmddo", "ollmfflffmsmmddsdddo", ".ommmllmmsmsddsdsdo.", ".ommmlmmhfmhfhfdhfo.", "..ommdmmffdffffdffo.", "...ooddmmddddddooo..", ".....oooddddooo.....", ".......ottTTo.......", ".......ottTTo.......", ".......ottTTo.......", ".......ottTTo.......", ".......ottTTo......."],{"o": "#244A1E", "l": "#9BD86A", "m": "#62B24E", "d": "#3F7F35", "t": "#9A6A3A", "T": "#7A4E2A", "f": "#A3142B", "F": "#6E0C1C", "h": "#F07A8A", "s": "#4A3A1A"}),
+symbol('tc_orange',[".......oooooo.......", "......olllllmo......", ".....olllllmmmo.....", "....ollllmmmmmmo....", "...oolllmmmmmmdoo...", "..ollllmllllmdsmmo..", ".ollllmllllmmhffmmo.", ".olllmslllmmmfffmmo.", "olllmhfflmmmmffFmddo", "ollmmfffmmmmmddmdddo", ".ommmffFmmsmdddsddo.", ".ommmlmmmhffddhffdo.", "..ommdmmmfffddfffo..", "...ooddmmffFddffFo..", ".....oooddddooooo...", ".......ottTTo.......", ".......ottTTo.......", ".......ottTTo.......", ".......ottTTo.......", ".......ottTTo......."],{"o": "#244A1E", "l": "#9BD86A", "m": "#62B24E", "d": "#3F7F35", "t": "#9A6A3A", "T": "#7A4E2A", "f": "#F08A1C", "F": "#B8651A", "h": "#FFD08A", "s": "#4A3A1A"})].join('');
+document.getElementById('sd').innerHTML+=[symbol('mio_1',["....o.........o.....", "...oFo.......oFo....", "..offfo.....offfo...", "..ofpfo.....ofpfo...", ".offpffoooooffpffo..", ".offfpfffffffpfffo..", "offfffffFFffffffffo.", ".oofffffFFfffffooo..", "..offfffFFfffffo....", ".offffffffffffffo...", ".offwekffffekwffo...", ".ofwwkkwffwkkwwfo...", "..owwwwwnnwwwwwoo...", "..owbwwwwwwwwwbtto..", "...owwwwwwwwwwtttto.", "....oggGggggggfttfo.", "....oggggggGggffffo.", "...oofffgggffoffffo.", "..offfwwgggwffffffo.", "...offwwwGwwffffffo.", "....ofwwwwwwfooooo..", ".....okwwwwkko......", ".....okkoookko......"],{"o": "#2B1D14", "f": "#E8772E", "F": "#C25A1E", "w": "#FFF4E6", "k": "#2B1D14", "e": "#FFFFFF", "n": "#2B1D14", "p": "#F2A0B0", "b": "#F7A6B8", "t": "#FFF4E6", "g": "#3E8E3A", "G": "#2A6B28", "u": "#4E79B8", "U": "#36598A", "y": "#F7D54A", "r": "#3E8E3A", "R": "#2A6B28", "a": "#F4E2B8", "A": "#D9BF8A", "h": "#E2483D", "L": "#3E8E3A", "W": "#FFFFFF", "j": "#FFFFFF", "J": "#DCDCDC", "Z": "#8A8F99", "s": "#FFFFFF", "S": "#4E79B8", "v": "#7A4FB0", "V": "#5A3488", "K": "#F7A6B8", "x": "#3A2A4A", "X": "#24182E"}),
+symbol('mio_1f',["...oo.........o.....", "..oBFo.......oFo....", "..oBQBo.....offfo...", "..ofpBooooooofpfo...", ".offpHHHHHHHHHpffo..", ".offHHIHIHIHIHHffo..", "offfIHHfFFffHHIfffo.", ".oofffffFFfffffooo..", "oIHfffffFFfffffHIHo.", "oHffffffffffffffHHo.", "oHffwekffffekwffHIo.", "oIfwwkkwffwkkwwfIHo.", "oHHwwwwwnnwwwwwIHHo.", "oHIwbwwwwwwwwwbHHIo.", "oIHHwwwwwwwwwwtHIHo.", "oHHIoggGggggggfIHHo.", "oHIHoggggggGggfHHIo.", "oIHoofffgggffofHIfo.", "oHHfffwwgggwfffIHfo.", ".oooffwwwGwwffffffo.", "....ofwwwwwwfooooo..", ".....okwwwwkko......", ".....okkoookko......"],{"o": "#2B1D14", "f": "#E8772E", "F": "#C25A1E", "w": "#FFF4E6", "k": "#2B1D14", "e": "#FFFFFF", "n": "#2B1D14", "p": "#F2A0B0", "b": "#F7A6B8", "t": "#FFF4E6", "g": "#3E8E3A", "G": "#2A6B28", "u": "#4E79B8", "U": "#36598A", "y": "#F7D54A", "r": "#3E8E3A", "R": "#2A6B28", "a": "#F4E2B8", "A": "#D9BF8A", "h": "#E2483D", "L": "#3E8E3A", "W": "#FFFFFF", "j": "#FFFFFF", "J": "#DCDCDC", "Z": "#8A8F99", "s": "#FFFFFF", "S": "#4E79B8", "v": "#7A4FB0", "V": "#5A3488", "K": "#F7A6B8", "x": "#3A2A4A", "X": "#24182E", "H": "#F2D16B", "I": "#D9A83A", "B": "#E8446A", "Q": "#FFB0C0"}),
+symbol('mio_2',["....o.oooooo..o.....", "...oForrrrrrooFo....", "..offrrrryrrrrffo...", "..offrrrrrrrrrffo...", ".offrrrrrrrrrrrffo..", ".offfpfrrRRRRRRRRo..", "offfffffFFffffffffo.", ".oofffffFFfffffooo..", "..offfffFFfffffo....", ".offffffffffffffo...", ".offwekffffekwffo...", ".ofwwkkwffwkkwwfo...", "..owwwwwnnwwwwwoo...", "..owbwwwwwwwwwbtto..", "...owwwwwwwwwwtttto.", "....ooffwwffUofttfo.", ".....ouuuuuuuoffffo.", "...oouuuUUUuuoffffo.", "..ofuuuyUUUyuuffffo.", "...ouuuuuuuuuuffffo.", "....ouuuuuuuuooooo..", ".....okkuuukko......", ".....okkoookko......"],{"o": "#2B1D14", "f": "#E8772E", "F": "#C25A1E", "w": "#FFF4E6", "k": "#2B1D14", "e": "#FFFFFF", "n": "#2B1D14", "p": "#F2A0B0", "b": "#F7A6B8", "t": "#FFF4E6", "g": "#3E8E3A", "G": "#2A6B28", "u": "#4E79B8", "U": "#36598A", "y": "#F7D54A", "r": "#3E8E3A", "R": "#2A6B28", "a": "#F4E2B8", "A": "#D9BF8A", "h": "#E2483D", "L": "#3E8E3A", "W": "#FFFFFF", "j": "#FFFFFF", "J": "#DCDCDC", "Z": "#8A8F99", "s": "#FFFFFF", "S": "#4E79B8", "v": "#7A4FB0", "V": "#5A3488", "K": "#F7A6B8", "x": "#3A2A4A", "X": "#24182E"}),
+symbol('mio_2f',["....o.oooooo..o.....", "...oForrrrrrooFo....", "..offrrrryrrrrffo...", "..offrrrrrrrrrffo...", ".offrrrrrrrrrrrffo..", ".offfpfrrRRRRRRRRo..", "offfffffFFffffffffo.", ".oofffffFFfffffooo..", "oIHfffffFFfffffHIHo.", "oHffffffffffffffHHo.", "oHffwekffffekwffHIo.", "oIfwwkkwffwkkwwfIHo.", "oHHwwwwwnnwwwwwIHHo.", "oHIwbwwwwwwwwwbHHIo.", "oIHHwwwwwwwwwwtHIHo.", "oHHIooffwwffUofIHHo.", "oHIHoouuuuuuuofHHIo.", "oIHoouuuUUUuuofHIfo.", "oHHfuuuyUUUyuufIHfo.", ".ooouuuuuuuuuuffffo.", "....ouuuuuuuuooooo..", ".....okkuuukko......", ".....okkoookko......"],{"o": "#2B1D14", "f": "#E8772E", "F": "#C25A1E", "w": "#FFF4E6", "k": "#2B1D14", "e": "#FFFFFF", "n": "#2B1D14", "p": "#F2A0B0", "b": "#F7A6B8", "t": "#FFF4E6", "g": "#3E8E3A", "G": "#2A6B28", "u": "#4E79B8", "U": "#36598A", "y": "#F7D54A", "r": "#3E8E3A", "R": "#2A6B28", "a": "#F4E2B8", "A": "#D9BF8A", "h": "#E2483D", "L": "#3E8E3A", "W": "#FFFFFF", "j": "#FFFFFF", "J": "#DCDCDC", "Z": "#8A8F99", "s": "#FFFFFF", "S": "#4E79B8", "v": "#7A4FB0", "V": "#5A3488", "K": "#F7A6B8", "x": "#3A2A4A", "X": "#24182E", "H": "#8A5A30", "I": "#6B4329", "B": "#E8446A", "Q": "#FFB0C0"}),
+symbol('mio_3',["....o.........o.....", "...oFo......ooFo....", "..offfo....orfrfo...", "..ofpfo.....oypfo...", ".offpffooooorfrffo..", ".offfpfffffffLfffo..", "offfffffFFffffffffo.", ".oofffffFFfffffooo..", "..offfffFFfffffo....", ".offffffffffffffo...", ".offwekffffekwffo...", ".ofwwkkwffwkkwwfo...", "..owwwwwnnwwwwwoo...", "..owbwwwwwwwwwbtto..", "...owwwwwwwwwwtttto.", "....ooffwwffoofttfo.", ".....oaaaaaaaoffffo.", "...oofaaaaaaaoffffo.", "..offfaAAhAAafffffo.", "...offaAAAAAafffffo.", "....ofaaaaaaaooooo..", ".....oaaaaaaao......", ".....okkoookko......"],{"o": "#2B1D14", "f": "#E8772E", "F": "#C25A1E", "w": "#FFF4E6", "k": "#2B1D14", "e": "#FFFFFF", "n": "#2B1D14", "p": "#F2A0B0", "b": "#F7A6B8", "t": "#FFF4E6", "g": "#3E8E3A", "G": "#2A6B28", "u": "#4E79B8", "U": "#36598A", "y": "#F7D54A", "r": "#F28AB2", "R": "#2A6B28", "a": "#F4E2B8", "A": "#D9BF8A", "h": "#E2483D", "L": "#3E8E3A", "W": "#FFFFFF", "j": "#FFFFFF", "J": "#DCDCDC", "Z": "#8A8F99", "s": "#FFFFFF", "S": "#4E79B8", "v": "#7A4FB0", "V": "#5A3488", "K": "#F7A6B8", "x": "#3A2A4A", "X": "#24182E"}),
+symbol('mio_3f',["....o.......o.o.....", "...oFo.....ororo....", "..offfo...oroyfro...", "..ofpfoooooorfrfo...", ".offHHHHHHHHHLHffo..", ".offHHfffffffHHffo..", "offfIIffFFfffIIfffo.", ".oofffffFFfffffooo..", "oIHfffffFFfffffHIHo.", "oHffffffffffffffHHo.", "oHffwekffffekwffHIo.", "oIfwwkkwffwkkwwfIHo.", "oHHwwwwwnnwwwwwIHHo.", "oHIwbwwwwwwwwwbHHIo.", "oIHHwwwwwwwwwwtHIHo.", "oHHIooffwwffoofIHHo.", "oHIHooaaaaaaaofHHIo.", "oIHoofaaaaaaaofHIfo.", "oHHfffaAAhAAaffIHfo.", ".oooffaAAAAAafffffo.", "....ofaaaaaaaooooo..", ".....oaaaaaaao......", ".....okkoookko......"],{"o": "#2B1D14", "f": "#E8772E", "F": "#C25A1E", "w": "#FFF4E6", "k": "#2B1D14", "e": "#FFFFFF", "n": "#2B1D14", "p": "#F2A0B0", "b": "#F7A6B8", "t": "#FFF4E6", "a": "#F4E2B8", "A": "#D9BF8A", "h": "#E2483D", "y": "#F7D54A", "r": "#F28AB2", "L": "#3E8E3A", "H": "#5E3A1E", "I": "#3E2410", "B": "#E8446A", "Q": "#FFB0C0"}),
+symbol('mio_w',["....o.ooWWoo..o.....", "...oForrWWrrooFo....", "..ofrrrrrrrrrrffo...", "..orrrrrrrrrrrrfo...", ".offRRRRRRRRRRRffo..", ".offWRWRWRWRWRWffo..", "offfffffFFffffffffo.", ".oofffffFFfffffooo..", "..offfffFFfffffo....", ".offffffffffffffo...", ".offwekffffekwffo...", ".ofwwkkwffwkkwwfo...", "..owwwwwnnwwwwwoo...", "..owbwwwwwwwwwbtto..", "...owwwwwwwwwwtttto.", "...orWrrWrrWrrWttfo.", "...orWrrWrrWrrWfffo.", "...oofffwwffrrffffo.", "..offfwwwwwwWrffffo.", "...offwwwwwwrrffffo.", "....ofwwwwwwfooooo..", ".....okwwwwkko......", ".....okkoookko......"],{"o": "#2B1D14", "f": "#E8772E", "F": "#C25A1E", "w": "#FFF4E6", "k": "#2B1D14", "e": "#FFFFFF", "n": "#2B1D14", "p": "#F2A0B0", "b": "#F7A6B8", "t": "#FFF4E6", "g": "#3E8E3A", "G": "#2A6B28", "u": "#4E79B8", "U": "#36598A", "y": "#F7D54A", "r": "#D9473A", "R": "#A8322A", "a": "#F4E2B8", "A": "#D9BF8A", "h": "#E2483D", "L": "#3E8E3A", "W": "#FFFFFF", "j": "#FFFFFF", "J": "#DCDCDC", "Z": "#8A8F99", "s": "#FFFFFF", "S": "#4E79B8", "v": "#7A4FB0", "V": "#5A3488", "K": "#F7A6B8", "x": "#3A2A4A", "X": "#24182E"}),
+symbol('mio_wf',["....o.ooWWoo..o.....", "...oForrWWrrooFo....", "..ofrrrrrrrrrrffo...", "..orrrrrrrrrrrrfo...", ".offRRRRRRRRRRRffo..", ".offWRWRWRWRWRWffo..", "offfffffFFffffffffo.", ".oofffffFFfffffooo..", "oIHfffffFFfffffHIHo.", "oHffffffffffffffHHo.", "oHffwekffffekwffHIo.", "oIfwwkkwffwkkwwfIHo.", "oHHwwwwwnnwwwwwIHHo.", "oHIwbwwwwwwwwwbHHIo.", "oIHHwwwwwwwwwwtHIHo.", "oHHIrWrrWrrWrrWIHHo.", "oHIHrWrrWrrWrrWHHIo.", "oIHoofffwwffrrfHIfo.", "oHHfffwwwwwwWrfIHfo.", ".oooffwwwwwwrrffffo.", "....ofwwwwwwfooooo..", ".....okwwwwkko......", ".....okkoookko......"],{"o": "#2B1D14", "f": "#E8772E", "F": "#C25A1E", "w": "#FFF4E6", "k": "#2B1D14", "e": "#FFFFFF", "n": "#2B1D14", "p": "#F2A0B0", "b": "#F7A6B8", "t": "#FFF4E6", "g": "#3E8E3A", "G": "#2A6B28", "u": "#4E79B8", "U": "#36598A", "y": "#F7D54A", "r": "#D9473A", "R": "#A8322A", "a": "#F4E2B8", "A": "#D9BF8A", "h": "#E2483D", "L": "#3E8E3A", "W": "#FFFFFF", "j": "#FFFFFF", "J": "#DCDCDC", "Z": "#8A8F99", "s": "#FFFFFF", "S": "#4E79B8", "v": "#7A4FB0", "V": "#5A3488", "K": "#F7A6B8", "x": "#3A2A4A", "X": "#24182E", "H": "#B8452A", "I": "#8A3020", "B": "#E8446A", "Q": "#FFB0C0"}),
+symbol('mio_k',["....ojjjjjjjjo......", "....ojjjjjjjjoo.....", "...oFjjjjjjjjoFo....", "..offjjjjjjjjfffo...", "..ofpJJJJJJJJJpfo...", ".offpJJJJJJJJJpffo..", ".offfpfffffffpfffo..", "offfffffFFffffffffo.", ".oofffffFFfffffooo..", "..offfffFFfffffo....", ".offffffffffffffo...", ".offwekffffekwffo...", ".ofwwkkwffwkkwwfo...", "..owwwwwnnwwwwwoo...", "..owbwwwwwwwwwbtto..", "...owwwwwwwwwwtttto.", "....ooffwwffoofttfo.", ".....ojjrrrjjoffffo.", "...oojjjjZjjjoffffo.", "..ofjjjjjjjjjjffffo.", "...ojjjjjZjjjjffffo.", "....ojjjjjjjjooooo..", ".....ojjjjjjjo......", ".....okkoookko......"],{"o": "#2B1D14", "f": "#E8772E", "F": "#C25A1E", "w": "#FFF4E6", "k": "#2B1D14", "e": "#FFFFFF", "n": "#2B1D14", "p": "#F2A0B0", "b": "#F7A6B8", "t": "#FFF4E6", "g": "#3E8E3A", "G": "#2A6B28", "u": "#4E79B8", "U": "#36598A", "y": "#F7D54A", "r": "#D9473A", "R": "#2A6B28", "a": "#F4E2B8", "A": "#D9BF8A", "h": "#E2483D", "L": "#3E8E3A", "W": "#FFFFFF", "j": "#FFFFFF", "J": "#DCDCDC", "Z": "#8A8F99", "s": "#FFFFFF", "S": "#4E79B8", "v": "#7A4FB0", "V": "#5A3488", "K": "#F7A6B8", "x": "#3A2A4A", "X": "#24182E"}),
+symbol('mio_kf',["....ojjjjjjjjo......", "....ojjjjjjjjoo.....", "...oFjjjjjjjjoFo....", "..offjjjjjjjjfffo...", "..ofpJJJJJJJJJpfo...", ".offpKKKKKKKKKpffo..", ".offfpfffffffpfffo..", "offfffffFFffffffffo.", ".oofffffFFfffffooo..", "oIHfffffFFfffffHIHo.", "oHffffffffffffffHHo.", "oHffwekffffekwffHIo.", "oIfwwkkwffwkkwwfIHo.", "oHHwwwwwnnwwwwwIHHo.", "oHIwbwwwwwwwwwbHHIo.", "oIHHwwwwwwwwwwtHIHo.", "oHHIooffwwffoofIHHo.", "oHIHoojjrrrjjofHHIo.", "oIHoojjjjZjjjofHIfo.", "oHHfjjjKKKKKjjfIHfo.", ".ooojjjKKKKKjjffffo.", "....ojjKKKKKjooooo..", ".....ojjjjjjjo......", ".....okkoookko......"],{"o": "#2B1D14", "f": "#E8772E", "F": "#C25A1E", "w": "#FFF4E6", "k": "#2B1D14", "e": "#FFFFFF", "n": "#2B1D14", "p": "#F2A0B0", "b": "#F7A6B8", "t": "#FFF4E6", "g": "#3E8E3A", "G": "#2A6B28", "u": "#4E79B8", "U": "#36598A", "y": "#F7D54A", "r": "#D9473A", "R": "#2A6B28", "a": "#F4E2B8", "A": "#D9BF8A", "h": "#E2483D", "L": "#3E8E3A", "W": "#FFFFFF", "j": "#FFFFFF", "J": "#DCDCDC", "Z": "#8A8F99", "s": "#FFFFFF", "S": "#4E79B8", "v": "#7A4FB0", "V": "#5A3488", "K": "#F7A6B8", "x": "#3A2A4A", "X": "#24182E", "H": "#E8C07A", "I": "#C99A4A", "B": "#E8446A", "Q": "#FFB0C0"}),
+symbol('mio_p',["....o.........o.....", "...oFoooooooooFo....", "..offrrrrrrrrfffo...", "..orrrWrrrWrrWrfo...", ".ofrrrrrrrrrrrrffo..", ".ofRRRRRRRRRRRRRfo..", "offffffrrrrffffrRfo.", ".oofffffFFffffforo..", "..ofkkkkkkkkkkkoo...", ".offfffffffkkkffo...", ".offwekffffkkkffo...", ".ofwwkkwffwkkwwfo...", "..owwwwwnnwwwwwoo...", "..owbwwwwwwwwwbtto..", "...owwwwwwwwwwtttto.", "....ooffwwffoofttfo.", ".....oSSSSSSSoffffo.", "...oossssssssoffffo.", "..ofssSSSSSSSsffffo.", "...ossssssssssffffo.", "....osSSSSSSSooooo..", ".....ossssssso......", ".....okkoookko......"],{"o": "#2B1D14", "f": "#E8772E", "F": "#C25A1E", "w": "#FFF4E6", "k": "#2B1D14", "e": "#FFFFFF", "n": "#2B1D14", "p": "#F2A0B0", "b": "#F7A6B8", "t": "#FFF4E6", "g": "#3E8E3A", "G": "#2A6B28", "u": "#4E79B8", "U": "#36598A", "y": "#F7D54A", "r": "#D9473A", "R": "#A8322A", "a": "#F4E2B8", "A": "#D9BF8A", "h": "#E2483D", "L": "#3E8E3A", "W": "#FFFFFF", "j": "#FFFFFF", "J": "#DCDCDC", "Z": "#8A8F99", "s": "#FFFFFF", "S": "#4E79B8", "v": "#7A4FB0", "V": "#5A3488", "K": "#F7A6B8", "x": "#3A2A4A", "X": "#24182E"}),
+symbol('mio_pf',["....o.........o.....", "...oFoooooooooFo....", "..offrrrrrrrrfffo...", "..orrrWrrrWrrWrfo...", ".ofrrrrrrrrrrrrffo..", ".ofRRRRRRRRRRRRRfo..", "offffffrrrrffffrRfo.", ".oofffffFFffffforo..", "oIHfkkkkkkkkkkkHIHo.", "oHfffffffffkkkffHHo.", "oHffwekffffkkkffHIo.", "oIfwwkkwffwkkwwfIHo.", "oHHwywwwnnwwwwwIHHo.", "oHIwywwwwwwwwwbHHIo.", "oIHHwwwwwwwwwwtHIHo.", "oHHIooffwwffoofIHHo.", "oHIHooSSSSSSSofHHIo.", "oIHoossssssssofHIfo.", "oHHfssSSSSSSSsfIHfo.", ".ooossssssssssffffo.", "....osSSSSSSSooooo..", ".....ossssssso......", ".....okkoookko......"],{"o": "#2B1D14", "f": "#E8772E", "F": "#C25A1E", "w": "#FFF4E6", "k": "#2B1D14", "e": "#FFFFFF", "n": "#2B1D14", "p": "#F2A0B0", "b": "#F7A6B8", "t": "#FFF4E6", "g": "#3E8E3A", "G": "#2A6B28", "u": "#4E79B8", "U": "#36598A", "y": "#F7D54A", "r": "#D9473A", "R": "#A8322A", "a": "#F4E2B8", "A": "#D9BF8A", "h": "#E2483D", "L": "#3E8E3A", "W": "#FFFFFF", "j": "#FFFFFF", "J": "#DCDCDC", "Z": "#8A8F99", "s": "#FFFFFF", "S": "#D9473A", "v": "#7A4FB0", "V": "#5A3488", "K": "#F7A6B8", "x": "#3A2A4A", "X": "#24182E", "H": "#2B2B2B", "I": "#111111", "B": "#E8446A", "Q": "#FFB0C0"}),
+symbol('mio_z',[".........oo.........", "........ovyo........", ".......ovvvo........", "....o.ovyvvvo.o.....", "...oFoovvvvvooFo....", "..offvvyvvyvvvffo...", "..ovvvvvvvvvvvvvo...", ".oVVVVVVVVVVVVVVVo..", ".offfpfffffffpfffo..", "offfffffFFffffffffo.", ".oofffffFFfffffooo..", "..offfffFFfffffo....", ".offffffffffffffo...", ".offwekffffekwffo...", ".ofwwkkwffwkkwwfo...", "..owwwwwnnwwwwwoo...", "..owbwwwwwwwwwbtto..", "...owwwwwwwwwwtttto.", "....ooffwwffoofttfo.", "....oovvvvvvooffffo.", "...ovvvvvyvvvvffffo.", "..ofvvvvvvvvvvffffo.", "..ovvvvvvvvyvvvfffo.", "...ovvvyvvvvvvoooo..", "...ovvvvvvvvvvo.....", "....oovvvvvvko......"],{"o": "#2B1D14", "f": "#E8772E", "F": "#C25A1E", "w": "#FFF4E6", "k": "#2B1D14", "e": "#FFFFFF", "n": "#2B1D14", "p": "#F2A0B0", "b": "#F7A6B8", "t": "#FFF4E6", "g": "#3E8E3A", "G": "#2A6B28", "u": "#4E79B8", "U": "#36598A", "y": "#F7D54A", "r": "#3E8E3A", "R": "#2A6B28", "a": "#F4E2B8", "A": "#D9BF8A", "h": "#E2483D", "L": "#3E8E3A", "W": "#FFFFFF", "j": "#FFFFFF", "J": "#DCDCDC", "Z": "#8A8F99", "s": "#FFFFFF", "S": "#4E79B8", "v": "#7A4FB0", "V": "#5A3488", "K": "#F7A6B8", "x": "#3A2A4A", "X": "#24182E"}),
+symbol('mio_zf',[".........ooxo.......", "........oxxoxo......", ".......oxxxoo.......", "....o.oxxxxxo.o.....", "...oFooxxxxxooFo....", "..offBBBBBBBBBffo...", ".ooxxxxxxxxxxxxxoo..", "oXXXXXXXXXXXXXXXXXo.", ".offfpfffffffpfffo..", "offfffffFFffffffffo.", ".oofffffFFfffffooo..", "oIHfffffFFfffffHIHo.", "oHffffffffffffffHHo.", "oHffwekffffekwffHIo.", "oIfwwkkwffwkkwwfIHo.", "oHHwwwwwnnwwwwwIHHo.", "oHIwbwwwwwwwwwbHHIo.", "oIHHwwwwwwwwwwtHIHo.", "oHHIooffwwffoofIHHo.", "oHIHoovvvvvvoofHHIo.", "oIHovvvvvyvvvvfHIfo.", "oHHfvvvvvvvvvvfIHfo.", ".oovvvvvvvvyvvvfffo.", "..ovvvvvvvvvvvvooo..", "..ovvvvvvyvvvvvo....", "...ooovvvvvvkoo....."],{"o": "#2B1D14", "f": "#E8772E", "F": "#C25A1E", "w": "#FFF4E6", "k": "#2B1D14", "e": "#FFFFFF", "n": "#2B1D14", "p": "#F2A0B0", "b": "#F7A6B8", "t": "#FFF4E6", "g": "#3E8E3A", "G": "#2A6B28", "u": "#4E79B8", "U": "#36598A", "y": "#F7D54A", "r": "#3E8E3A", "R": "#2A6B28", "a": "#F4E2B8", "A": "#D9BF8A", "h": "#E2483D", "L": "#3E8E3A", "W": "#FFFFFF", "j": "#FFFFFF", "J": "#DCDCDC", "Z": "#8A8F99", "s": "#FFFFFF", "S": "#4E79B8", "v": "#4A2E6E", "V": "#2E1A48", "K": "#F7A6B8", "x": "#3A2A4A", "X": "#24182E", "H": "#6E3FA0", "I": "#4A2878", "B": "#E8446A", "Q": "#FFB0C0"}),
+symbol('mio_r',["....o.ooohho..o.....", "...oFommhMMhooFo....", "..ofmmmmMMMmhmffo...", "..ommmmmMMMmmmmfo...", ".ommmmWmMMMmmmmmfo..", ".ofmmWmmMMMmmmmffo..", "offMMMMMMMMMMMMMffo.", ".ooMMMMMMMMMMMMMoo..", "..offfffFFfffffo....", ".offffffffffffffo...", ".offwekffffekwffo...", ".ofwwkkwffwkkwwfo...", "..owwwwwnnwwwwwoo...", "..owbwwwwwwwwwbtto..", "...owwwwwwwwwwtttto.", "....ooffwwffoofttfo.", ".....oMMMMMMMoffffo.", "...oommmhhmmmoffffo.", "..ofmmmhhyhmmmffffo.", "...ommmmhhmmmmffffo.", "....ommmmmmmmooooo..", "....oMMMMMMMMMo.....", ".....okkoookko......"],{"o": "#2B1D14", "f": "#E8772E", "F": "#C25A1E", "w": "#FFF4E6", "k": "#2B1D14", "e": "#FFFFFF", "n": "#2B1D14", "p": "#F2A0B0", "b": "#F7A6B8", "t": "#FFF4E6", "g": "#3E8E3A", "G": "#2A6B28", "u": "#4E79B8", "U": "#36598A", "y": "#F7D54A", "r": "#3E8E3A", "R": "#2A6B28", "a": "#F4E2B8", "A": "#D9BF8A", "h": "#D9473A", "L": "#3E8E3A", "W": "#FFFFFF", "j": "#FFFFFF", "J": "#DCDCDC", "Z": "#8A8F99", "s": "#FFFFFF", "S": "#4E79B8", "v": "#7A4FB0", "V": "#5A3488", "K": "#F7A6B8", "x": "#3A2A4A", "X": "#24182E", "m": "#C3CAD4", "M": "#8A93A0"}),
+symbol('mio_rf',["....o.ooohho..o.....", "...oFommhMMhooFo....", "..ofmmmmMMMmhmffo...", "..ommmmmMMMmmmmfo...", ".ommmmWmMMMmmmmmfo..", ".ofmmWmmMMMmmmmffo..", "offMMMMMMMMMMMMMffo.", ".ooMMMMMMMMMMMMMoo..", "oIHfffffFFfffffHIHo.", "oHffffffffffffffHHo.", "oHffwekffffekwffHIo.", "oIfwwkkwffwkkwwfIHo.", "oHHwwwwwnnwwwwwIHHo.", "oHIwbwwwwwwwwwbHHIo.", "oIHHwwwwwwwwwwtHIHo.", "oHHIooffwwffoofIHHo.", "oHIHooMMMMMMMofHHIo.", "oIHoommmhhmmmofHIfo.", "oHHfmmmhhyhmmmfIHfo.", ".ooommmmhhmmmmffffo.", "....ommmmmmmmooooo..", "....oMMMMMMMMMo.....", ".....okkoookko......"],{"o": "#2B1D14", "f": "#E8772E", "F": "#C25A1E", "w": "#FFF4E6", "k": "#2B1D14", "e": "#FFFFFF", "n": "#2B1D14", "p": "#F2A0B0", "b": "#F7A6B8", "t": "#FFF4E6", "g": "#3E8E3A", "G": "#2A6B28", "u": "#4E79B8", "U": "#36598A", "y": "#F7D54A", "r": "#3E8E3A", "R": "#2A6B28", "a": "#F4E2B8", "A": "#D9BF8A", "h": "#F28AB2", "L": "#3E8E3A", "W": "#FFFFFF", "j": "#FFFFFF", "J": "#DCDCDC", "Z": "#8A8F99", "s": "#FFFFFF", "S": "#4E79B8", "v": "#7A4FB0", "V": "#5A3488", "K": "#F7A6B8", "x": "#3A2A4A", "X": "#24182E", "m": "#C3CAD4", "M": "#8A93A0", "H": "#D9A83A", "I": "#B07A20", "B": "#E8446A", "Q": "#FFB0C0"})].join('');
+document.getElementById('sd').innerHTML+=[symbol('c_oma',["......ohhhho......", ".....ohhhhhho.....", ".....oohhhhoo.....", "....ohhhhhhhho....", "...ohhhhsshhhho...", "..ohhhhhhhhhhhho..", "..ohhhhhhhhhhhho..", "..ohhgggsssgggho..", "..ohgeksgggeksgo..", "..ohgkksgsgkksgo..", "...ogsssgsgsssgo..", "...obgggsssgggbo..", "....oossmmmsooo...", "......oossoo......", "......oooooo......", ".....ovvVVVvo.....", "....ovvvVyVvvo....", "...ovvvvVVVvvvo...", "...ovvvvVyVvvvo...", "...ovvvvVVVvvvo...", "....ovvvVVVvvo....", ".....okkVVVkko...."],{"o": "#2B2620", "k": "#2B2B2B", "e": "#FFFFFF", "b": "#F7A6B8", "v": "#8E5BB5", "V": "#6A3F8E", "y": "#F7D54A", "h": "#E2E2E6", "s": "#F6D2B8", "g": "#B08A3A", "m": "#C0504A"}),
+symbol('c_kroko',["....................", "......o......o......", ".....ogo....ogo.....", "....ogekoooogeko....", "....ogkkgggggkko....", "....oggggggggggo....", "...oggggggGgggggo...", "..oggggGgggggggggo..", "..ogggggggggGggggo..", "..oggggggggggggggo..", "..ogbgggggggggggbo..", "..ogggggKgggKggggo..", ".oggggggggggggggggo.", "..ogwgwgwgwgwgwgwo..", "..oGGGGGGGGGGGGGGGo.", "...oooogrrRrrooooo..", "....ogggrrRrrggo....", "....oggyyyyyyggo....", "...ogggyyyyyygggo...", "....oggyyyyyyggo....", "....oggyyyyyyggo....", ".....okkkgggkkko...."],{"o": "#2B2620", "k": "#2B2B2B", "e": "#FFFFFF", "b": "#F7A6B8", "g": "#5BA84A", "G": "#3F7F35", "y": "#E9E08A", "K": "#1F3A1A", "w": "#FFFFFF", "r": "#D9473A", "R": "#A8322A"}),
+symbol('c_pingu',["..................", "..................", "..................", "......oooooo......", ".....owwwwwwo.....", "....owwwwwwwwo....", "...onwekwwwekno...", "..onwwkkwwwkkwno..", "..onnbwwyywwwbno..", ".onnnwwyyyywwnnno.", ".onnwwwwwYwwwwnno.", "onnnwwwwwwwwwwnnno", "onnnrrrrrrrrrrrnno", "nnnnrrrrrrrrrrrnnn", "nnnnwwwwwwwrrwnnnn", "onnnwwwwwwwrRwnnno", "onnnwwwwwwwrrwnnno", ".oonnwwwwwwwwnnoo.", "...onnwwwwwwnno...", "....onwwwwwwno....", ".....onnnnnnoo....", "....oyyyoooyyyo..."],{"o": "#2B2620", "k": "#2B2B2B", "e": "#FFFFFF", "b": "#F7A6B8", "n": "#2E3440", "w": "#FFFFFF", "y": "#F2A23A", "Y": "#C9802A", "r": "#D9473A", "R": "#A8322A"}),
+symbol('c_panda',["...o.........oo...", ".oono.......oBnoo.", "onnnnooooooooBPBno", "onnnnnwwwwwwnnnBno", ".onnnwwwwwwwwnnno.", "..oowwwwwwwwwwoo..", "..owwwwwwwwwwwwo..", "..ownnnnwwnnnnwo..", ".ownneknwwnneknwo.", ".owwnkknwwnnkkwwo.", "..ownnnwwwwnnnwo..", "..owbwwwnnwwwwbo..", "...owwwwnwnwwwo...", "....oowwwwwwoo....", "......oooooo......", ".....onnnnnno.....", "....onnwwwwnno....", "...onnwwwwwwnno...", "...onwwwwwwwwno...", "...onnwwwwwwnno...", "....onwwwwwwno....", ".....onnnnnnno...."],{"o": "#2B2620", "k": "#2B2B2B", "e": "#FFFFFF", "b": "#F7A6B8", "n": "#2B2B2B", "w": "#FFFFFF", "B": "#E8446A", "P": "#FFB0C0"}),
+symbol('c_eule',["..................", ".....ooooooooo....", "...ookkkkkkkkkoo..", "..okkkkkkkkkkkkko.", ".ouoookkkkkkooYouo", "..o.ooouuuuoooYoo.", "...owggguuugggYo..", "..oggwwwgugwwwggo.", "..owwekwuuwwekwo..", "..ogwkkwugwwkkwgo.", ".ougwwwwyyywwwugo.", ".ouugggggyggggguo.", ".ouuulllllllluuuo.", ".ouuullUlUlUluuuo.", ".ouulllllllllluuo.", ".ouulllUlUlUlluuo.", "..ouulllllllluuo..", "..ouullUlUlUluuo..", "...ouulllllluuo...", "....ouulllluuo....", ".....oouuuuooo....", "....oyyyoooyyyo..."],{"o": "#2B2620", "k": "#2B2B2B", "e": "#FFFFFF", "b": "#F7A6B8", "u": "#9A6A3E", "U": "#7A4E2A", "l": "#E9D2A8", "w": "#FFFFFF", "g": "#D9A82A", "y": "#F0A030", "Y": "#E8B83A"}),
+symbol('c_hase',["...ohho....ohho...", "...ohho....ohho...", "..ohppho..ohppho..", "..ohppho..ohppho..", "..ohppho..ohppho..", "..ohpphoooohppho..", "...opphhhhhhppo...", "...ohhhhhhhhhho...", "...ohhhhhhhhhho...", "..ohhhhhhhhhhhho..", "..ohhhekhhhekhho..", "..ohhhkkwwhkkhho..", "..ohhhwwwwwwhhho..", "...obhwwwpwwhhbo..", "...ohhwwkwkwhho...", "....oohhhhhhoo....", ".....ooddddoo.....", "....odDDDDDDDo....", "...oddddddddddo...", "...oddddddddddo...", "...oddddddddddo...", "...oddddddddddo...", "....oddddddddo....", ".....okkoookko...."],{"o": "#2B2620", "k": "#2B2B2B", "e": "#FFFFFF", "b": "#F7A6B8", "h": "#D9C3A6", "p": "#F2A0B0", "w": "#FFFFFF", "d": "#5C8FD6", "D": "#3E6FB0"}),
+symbol('c_baer',["..................", "..ooo........ooo..", ".onnno.oooo.onnno.", "onnnnnonnnnonnnnno", ".onlnnnnnnnnnnlno.", ".onnnnnnnnnnnnnno.", "..onnnnnnnnnnnno..", "..onneknnnneknno..", ".onnnkknnnnkknnno.", ".onnnnnllllnnnnno.", "..onnnllkkllnnno..", "..onbnllllllnnbo..", "...onnlllkllnno...", "....onnnllnnnoo...", "...oRrrrrrrrrrro..", "...orrrrrrrrrrRo..", "...onnnnllnrrno...", "...onnlllllrrno...", "..onnnlllllrrnno..", "...onnllllllnno...", "...onnnllllnnno...", "....ooNNnnnNNo...."],{"o": "#2B2620", "k": "#2B2B2B", "e": "#FFFFFF", "b": "#F7A6B8", "n": "#9A6238", "N": "#6B4329", "l": "#E2B98A", "r": "#D9473A", "R": "#A8322A"}),
+symbol('c_kater',["....o.........o...", "...ogo.......ogo..", "..ogggo.....ogggo.", "..ogpgooooooogpgo.", ".oggpggGgGgGggpggo", ".ogggggGgGgGgggggo", "..oggggggggggggoo.", "..oggggggggggggo..", ".ogggeYgggggeYggo.", ".ogGgYkgggggYkgGo.", "..oGggwwwwwwgggGo.", ".oWgbgwwwpwwggboWo", "oWooggwwkwkwggo.oW", ".o..ogggwwgggo...o", ".....oooooooo.....", ".....ossSSSso.....", "....osssSSSsso....", "...ossssSSSssso...", "...ossssSSSssso...", "...ossssSSSssso...", "....osssSSSsso....", ".....okkssskko...."],{"o": "#2B2620", "k": "#2B2B2B", "e": "#FFFFFF", "b": "#F7A6B8", "g": "#9AA0A8", "G": "#6E747C", "w": "#FFFFFF", "p": "#F2A0B0", "Y": "#7FC85A", "s": "#4E79B8", "S": "#36598A", "W": "#DDDDDD"})].join('');
 const PEOPLE={oma:{name:'Oma Gerda',spr:'oma',passend:true,joy:['Huhuu, danke schön, mein Schatz!','Wie lieb von dir, vielen Dank!','Das gibt einen feinen Obstkuchen!','Du rechnest ja schneller als mein Taschenrechner!']},
  kroko:{name:'Herr Kroko',spr:'kroko',joy:['Schnapp-schnapp, danke schön!','Krokostark gerechnet!','Das gibt ein Festmahl im Sumpf!','Zähne zeigen heißt bei mir: Ich freu mich!']},
  pingu:{name:'Pinguin Paul',spr:'pingu',joy:['Watschel-watschel, danke!','Juhu, ich hüpfe vor Freude!','Eiskalt richtig gerechnet!','Das lege ich gleich in meinen Eisschrank!']},
@@ -237,87 +311,110 @@ const PEOPLE={oma:{name:'Oma Gerda',spr:'oma',passend:true,joy:['Huhuu, danke sc
  kater:{name:'Kater Karlo',spr:'kater',joy:['Miau, danke schön!','Schnurr, das hast du toll gemacht!','Katzenschnell gerechnet!','Da schnurre ich vor Freude!']}};
 const JOY=['Huhuu, danke schön!','Super gerechnet, danke!','Stimmt alles ganz genau!','Hier kaufe ich gern ein!'];
 const SLOTS=[[1.6,5.6],[5.8,4.4],[4.3,6.3]];
-const PLANTS={
- apple:{name:'Apfelbaum',topic:'Einmaleins',at:[0.7,0.7],fruit:'apple'},
- cherry:{name:'Kirschbaum',topic:'Mal und Geteilt',at:[4.7,0.7],fruit:'cherry'},
- orange:{name:'Orangenbaum',topic:'Rechnen bis 1000',at:[0.7,4.7],fruit:'orange'},
- melon:{name:'Melone',topic:'Gewicht: g und kg',at:[4.7,4.7],fruit:'melon'}};
-const SAPS={apple:{n:'Apfelbäumchen',price:5},cherry:{n:'Kirschbäumchen',price:10},orange:{n:'Orangenbäumchen',price:15},melon:{n:'Melonenpflanze',price:20}};
-const SHORT={apple:'Apfel',cherry:'Kirsche',orange:'Orange',melon:'Melone'};
+/* ---------------- Daten ---------------- */
+for(const k in PEOPLE)if(document.getElementById('c_'+k))PEOPLE[k].spr='c_'+k;
+const IT={cherry:{n:'Kirsche',pl:'Kirschen',price:2},berry:{n:'Brombeere',pl:'Brombeeren',price:3},apple:{n:'Apfel',pl:'Äpfel',price:4},orange:{n:'Orange',pl:'Orangen',price:5},milk:{n:'Flasche Milch',pl:'Flaschen Milch',price:6},coco:{n:'Kokosnuss',pl:'Kokosnüsse',price:7},cheese:{n:'Stück Käse',pl:'Stück Käse',price:8},wool:{n:'Knäuel Wolle',pl:'Knäuel Wolle',price:9},truffle:{n:'Trüffel',pl:'Trüffel',price:10}};
+const ITK=Object.keys(IT);
+const TOPIC={div:'Geteilt',k1000:'Plus und Minus bis 1000',len:'Längen: m und cm',weight:'Gewicht: g und kg',time:'Uhrzeit'};
+const PR={
+ apfel:{name:'Apfelbaum',art:'Der Apfelbaum',kind:'tree',item:'apple',topic:'div',spr:'tc_apple',sh:'Apfel',at:[.5,1.7],done:'Gegossen und geerntet!'},
+ kirsch:{name:'Kirschbaum',art:'Der Kirschbaum',kind:'tree',item:'cherry',topic:'k1000',spr:'tc_cherry',sh:'Kirsche',at:[1.7,.5],done:'Gegossen und geerntet!'},
+ orang:{name:'Orangenbaum',art:'Der Orangenbaum',kind:'tree',item:'orange',topic:'len',spr:'tc_orange',sh:'Orange',at:[.5,5],done:'Gegossen und geerntet!'},
+ brom:{name:'Brombeerbusch',art:'Der Brombeerbusch',kind:'tree',item:'berry',topic:'div',spr:'bush',sh:'Brombeere',at:[4.8,.8],done:'Gegossen und gepflückt!'},
+ palme:{name:'Kokospalme',art:'Die Kokospalme',kind:'tree',item:'coco',topic:'weight',spr:'palm',sh:'Kokos',at:[4.7,4.7],done:'Gegossen und geerntet!'},
+ kuh:{name:'Kuh',art:'Die Kuh',kind:'animal',item:'milk',topic:'time',spr:'cow',act:'Melken',verb:'melken',at:[.1,2.1],done:'Gemolken!'},
+ ziege:{name:'Ziege',art:'Die Ziege',kind:'animal',item:'cheese',topic:'k1000',spr:'goat',act:'Melken',verb:'melken',at:[2.1,.1],done:'Gemolken! Aus der Milch wird Käse.'},
+ schaf:{name:'Schaf',art:'Das Schaf',kind:'animal',item:'wool',topic:'len',spr:'sheep',act:'Scheren',verb:'scheren',at:[3.1,5.1],done:'Geschoren!'},
+ schwein:{name:'Schwein',art:'Das Schwein',kind:'animal',item:'truffle',topic:'weight',spr:'pig',act:'Streicheln',verb:'streicheln',at:[5.1,3.1],done:'Gestreichelt! Das Schwein hat Trüffel gefunden.'}};
 const MARKT=[
- {id:'duenger',name:'Dünger',desc:'Kommt in deinen Gartensack. Beim Gießen kannst du ihn einsetzen: +3 Früchte (Melone: +1).',price:4,cons:true},
- {id:'blumen',name:'Blumenkübel',desc:'Bunte Blumen vor dem Laden (draußen).',price:6},
- {id:'markise',name:'Markise',desc:'Gestreifte Markise über dem Schaufenster (draußen).',price:10},
- {id:'lichter',name:'Lichterkette',desc:'Leuchtet an der Hauswand (draußen).',price:15},
- {id:'schild',name:'Ladenschild',desc:'„Mios Laden“ über der Ladentür (draußen).',price:20},
- {id:'regal',name:'Erdbeer-Regal (großes Sparziel)',desc:'Ein neues Regal im Laden. Danach gibt es bei Herrn Dachs Erdbeeren. Sie kommen zu einer bestimmten Uhrzeit, und die Kunden kaufen sie für 2,40 € pro Schale.',price:40}];
-/* ---------------- State ---------------- */
+ {id:'futter',name:'Tierfutter',desc:'Eine Portion für ein Tier. Jedes Tier frisst einmal am Tag, danach kannst du es melken, scheren oder streicheln.',price:5,cons:'futter'},
+ {id:'duenger',name:'Dünger',desc:'Beim Gießen eines Baums oder Buschs einsetzen: +2 Früchte extra.',price:8,cons:'fert'},
+ {id:'blumen',name:'Blumenkübel',desc:'Bunte Blumen vor dem Laden (draußen).',price:20},
+ {id:'markise',name:'Markise',desc:'Gestreifte Markise über dem Schaufenster (draußen).',price:40},
+ {id:'lichter',name:'Lichterkette',desc:'Leuchtet an der Hauswand (draußen).',price:60},
+ {id:'schild',name:'Ladenschild',desc:'„Mios Laden“ über der Ladentür (draußen).',price:80}];
+const OUTFITS=[['1','Halstuch','Blonde Haare',0],['2','Hofhelfer','Hofhelferin',0],['3','Ladenschürze','Verkäuferin',0],['w','Winter','Winter (Mädchen)',150],['k','Koch','Köchin',250],['p','Pirat','Piratin',400],['z','Zauberer','Hexe',600],['r','Ritter','Ritterin',800]];
+const HAIRDEF={"1f": ["#F2D16B", "#D9A83A"], "2f": ["#8A5A30", "#6B4329"], "3f": ["#5E3A1E", "#3E2410"], "wf": ["#B8452A", "#8A3020"], "kf": ["#E8C07A", "#C99A4A"], "pf": ["#2B2B2B", "#111111"], "zf": ["#6E3FA0", "#4A2878"], "rf": ["#D9A83A", "#B07A20"]};
+const HAIRS=[['Blond','#F2D16B','#D9A83A'],['Hellbraun','#B07A42','#8A5A30'],['Braun','#6B4329','#4A2C18'],['Rot','#C8502E','#9A3A20'],['Schwarz','#2E2A2A','#141212'],['Lila','#8E5BC8','#6A3FA0'],['Rosa','#F28AB2','#D0668E'],['Blau','#4A8ED8','#2F6AB0']];
+const SKINS=OUTFITS.flatMap(([o,m,f,price])=>[{id:o,o,name:m,price},{id:o+'f',o,name:f,price}]);
+const CATS={div:'Geteilt',k1000:'Plus und Minus bis 1000',len:'Längen m/cm',weight:'Gewicht g/kg',time:'Uhrzeit',mul:'Malnehmen (Dachs)',item:'Kasse: Menge × Preis',sum:'Kasse: Zusammenrechnen',change:'Kasse: Rückgeld',est:'Kasse: Überschlagen'};
+const SHOPCATS=['item','sum','change','est'];
+/* ---------------- Zustand ---------------- */
 const today=()=>{const d=new Date(Date.now()+((typeof S!=='undefined'&&S&&S.dayOff)||0)*864e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-function fresh(){return{v:2,coins:15,stock:{apple:0,cherry:0,orange:0,melonG:0},plants:{apple:{s:'leer',y:0,p:false},cherry:{s:'leer',y:0,p:false},orange:{s:'leer',y:0,p:false},melon:{s:'leer',y:0,p:false}},saps:{},whole:null,dayOff:0,customers:[],served:0,deco:{},fert:0,test:false,pricesAlways:false,day:today()}}
-let S;
-try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
-let MIGR=false;if(!S.v||S.v<2){for(const k in S.plants)S.plants[k].p=true;S.v=2;S.coins=Math.round(((S.coins||0)+15)*100)/100;MIGR=true}
-S=Object.assign(fresh(),S);
-function fixState(){S.stock=Object.assign({apple:0,cherry:0,orange:0,melonG:0,straw:0},S.stock||{});S.deco=S.deco||{}}fixState();
+function fresh(){const st={},pr={};for(const k of ITK)st[k]=0;for(const k in PR)pr[k]={d:'',f:'',y:0};return{v:3,coins:20,futter:4,fert:0,stock:st,prod:pr,customers:[],served:0,deco:{},recent:[],stats:{},days:{},errs:[],hist:[],dachs:{},sound:true,skin:'1',skins:['1','1f','2','2f','3','3f']}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+let MIGR=false;
+if(S&&(!S.v||S.v<3)){const keep={served:S.served||0,deco:S.deco||{},rev:!!S.rev,pricesAlways:!!S.pricesAlways,dayOff:S.dayOff||0};S=Object.assign(fresh(),keep);MIGR=true}
+S=Object.assign(fresh(),S||{});
+function fixState(){const f=fresh();S.stock=Object.assign(f.stock,S.stock||{});S.prod=Object.assign(f.prod,S.prod||{});S.deco=S.deco||{};S.dachs=S.dachs||{};S.customers=(S.customers||[]).filter(c=>c&&c.items&&c.items.every(i=>IT[i.f]));if(typeof S.futter!=='number')S.futter=0;if(typeof S.fert!=='number')S.fert=0;if(!Array.isArray(S.skins))S.skins=[];for(const o of['w','k','p','z'])if(S.skins.includes(o)&&!S.skins.includes(o+'f'))S.skins.push(o+'f');for(const f of['1','1f','2','2f','3','3f'])if(!S.skins.includes(f))S.skins.push(f);if(!SKINS.some(k=>k.id===S.skin&&S.skins.includes(k.id)))S.skin='1'}
+fixState();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-const ui={screen:'shop',mio:null,dlg:null,input:''};
-/* ---------------- Utils ---------------- */
+const ui={screen:'shop',mio:null,dlg:null,input:'',unit:'',cw:{},leaving:[],newCust:[],pendStock:{},tapWho:null};
+/* ---------------- Hilfen ---------------- */
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const r2=x=>Math.round(x*100)/100;
-function eur(x){x=r2(x);return (Number.isInteger(x)?String(x):x.toFixed(2).replace('.',','))+' €'}
-function eur2(x){return r2(x).toFixed(2).replace('.',',')+' €'}
-function revActive(){const d=ui.dlg;if(!S.rev||!d)return false;let st=null;if(d.type==='sale'&&!d.mel)st=d.steps&&d.steps[d.idx];else if(d.type==='trade'&&d.phase==='bill')st=d.steps&&d.steps[d.idx];return !!st&&(st.kind==='sum'||st.kind==='change')}
-function fmtRev(g){const p=g.padStart(3,'_');return p.slice(0,-2)+','+p.slice(-2)}
-function dispInp(){if(ui.dlg&&ui.dlg.phase==='time')return ui.input?ui.input+' Min.':'\u00a0';return ui.input?(revActive()?fmtRev(ui.input):ui.input)+' €':'\u00a0'}
-function inVal(){return revActive()?Number(ui.input)/100:parseNum(ui.input)}
-function REVBAR(){return `<div class="revbar"><button type="button" class="${S.rev?'on':''}" data-act="rev">Von hinten: ${S.rev?'AN':'AUS'}</button><span>Bei „Zusammen“ und „${ui.dlg&&ui.dlg.type==='trade'?'Wechselgeld':'Rückgeld'}“ tippst du erst die Cent, dann die Euro – wie beim schriftlichen Rechnen.</span></div>`}
-function parseNum(s){if(!s)return NaN;return Number(s.replace(',','.'))}
+const pad=n=>String(n).padStart(2,'0');
+const geld=x=>Math.round(x)+' G';
+const gold=x=>Math.round(x)+' Gold';
 const $=id=>document.getElementById(id);
 function toast(t){const el=$('toast');el.textContent=t;el.classList.remove('show');void el.offsetWidth;el.classList.add('show')}
-/* ---------------- Day ---------------- */
-function checkDay(){const t=today();if(S.day!==t){S.day=t;let got=0;for(const k in S.plants){const pl=S.plants[k];if(!pl.p)continue;if(pl.s==='reif'&&pl.y>0){if(k==='melon')S.stock.melonG+=pl.y*1000;else S.stock[PLANTS[k].fruit]+=pl.y;got+=pl.y;pl.y=0}if(pl.s==='reif'||pl.s==='waechst')pl.s='durstig'}save();toast(got?'Neuer Tag: Mio hat über Nacht geerntet, die Bäume sind durstig':'Neuer Tag: Herr Dachs hat neue Preise')}}
+function revActive(){return false}
+function dispInp(){return ui.input?ui.input+(ui.unit?' '+ui.unit:''):'\u00a0'}
+const careLeft=()=>Object.keys(PR).filter(k=>S.prod[k].d!==today());
+const shopOpen=()=>careLeft().length===0||S.openDay===today();
+const isDone=k=>!S.test&&S.prod[k].d===today();
+const isFed=k=>S.test||S.prod[k].f===today();
+function checkDay(){const t=today();if(S.day!==t){S.day=t;save()}}
 function srand(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
-const BUYOPT={apple:[.2,.25,.3,.35,.4,.45],cherry:[.9,1,1.1,1.2,1.3],orange:[.5,.6,.7,.8,.9],melon:[3.5,4,4.5,5]};
-function dayPrices(){const r=srand('dachs'+today()),p={};for(const k in BUYOPT)p[k]=BUYOPT[k][Math.floor(r()*BUYOPT[k].length)];const ks=Object.keys(BUYOPT),deal=ks[Math.floor(r()*ks.length)];p[deal]=BUYOPT[deal][0];{const r2_=srand('erdbeer'+today());p.straw=[1.4,1.6,1.8,2][Math.floor(r2_()*4)]}return{p,deal}}
-function wholeLeft(){if(!S.whole||S.whole.day!==today()){const r=srand('menge'+today()),n=(a,b)=>a+Math.floor(r()*(b-a+1));S.whole={day:today(),left:{apple:n(6,14),cherry:n(5,12),orange:n(6,14),melon:n(1,3)},prof:{}}};S.whole.prof=S.whole.prof||{};if(S.whole.left.straw==null){const r=srand('erdbeermenge'+today());S.whole.left.straw=4+Math.floor(r()*7)}return S.whole.left}
-const sellPrice=f=>f==='melon'?MELON_KG:FR[f].price;
-/* ---------------- Customers ---------------- */
-const plantedKeys=()=>Object.keys(PLANTS).filter(k=>S.plants[k].p);
-const wateredToday=()=>plantedKeys().filter(k=>S.plants[k].w===today()).length;
-const shopOpen=()=>wateredToday()===plantedKeys().length;
-const missing=()=>['apple','cherry','orange'].filter(f=>S.stock[f]<=0).map(f=>FR[f].pl).concat(S.stock.melonG<200?['Melone']:[]);
-const stocked=()=>missing().length===0;
-const CATS={w_apple:'Einmaleins (Apfelbaum)',w_cherry:'Mal und Geteilt (Kirschbaum)',w_orange:'Rechnen bis 1000 (Orangenbaum)',w_melon:'Gewicht g/kg (Melonenpflanze)',item:'Menge × Preis',sum:'Zusammenrechnen',change:'Rückgeld / Wechselgeld',melon:'Melone schneiden',est:'Überschlagen',profit:'Verdienst bei Herrn Dachs',time:'Uhrzeit / Zeitspannen'};
-const SHOPCATS=['item','sum','change','melon','est'];
+/* ---------------- Statistik & Stufe ---------------- */
 function rec(cat,ok,q,a,v){S.stats=S.stats||{};const c=S.stats[cat]=S.stats[cat]||{t:0,ok:0};c.t++;if(ok)c.ok++;
  S.days=S.days||{};const dd=today(),D=S.days[dd]=S.days[dd]||{n:0,ok:0};D.n++;if(ok)D.ok++;const ks=Object.keys(S.days);if(ks.length>40)for(const k of ks.slice(0,ks.length-40))delete S.days[k];
  if(SHOPCATS.includes(cat)){S.hist=(S.hist||[]).concat(ok?1:0).slice(-30)}
  if(!ok){S.errs=[{d:dd,c:cat,q:String(q),a:String(a),v:String(v)}].concat(S.errs||[]).slice(0,20)}}
 function histAcc(){const h=S.hist||[];return h.length>=10?h.reduce((x,y)=>x+y,0)/h.length:null}
 function level(){let L=S.served<5?1:S.served<15?2:3;const a=histAcc();if(a!=null&&a<.7)L=Math.max(1,L-1);return L}
-const fmtA=x=>typeof x==='number'?String(r2(x)).replace('.',','):String(x);
-function reserved(){const r={apple:0,cherry:0,orange:0,melonG:0,straw:0};for(const c of S.customers)for(const it of c.items){if(it.f==='melon')r.melonG+=it.g;else r[it.f]+=it.q}return r}
+/* ---------------- Kunden ---------------- */
+function reserved(){const r={};for(const k of ITK)r[k]=0;for(const c of S.customers)for(const it of c.items)r[it.f]+=it.q;return r}
 function makeCustomer(){
  const used=S.customers.map(c=>c.who),freeSlots=[0,1,2].filter(i=>!S.customers.some(c=>c.slot===i));if(!freeSlots.length)return null;
- const rec=S.recent||[];let whoList=Object.keys(PEOPLE).filter(w=>!used.includes(w)&&!rec.includes(w));if(!whoList.length)whoList=Object.keys(PEOPLE).filter(w=>!used.includes(w));if(!whoList.length)return null;
- const res=reserved(),av={};for(const f in FR)av[f]=S.stock[f]-res[f];av.melonG=S.stock.melonG-res.melonG;
- const L=level();const fruits=Object.keys(FR).filter(f=>av[f]>0);
- const items=[];const maxPos=L===1?2:3;let nPos=rnd(L===3?2:1,maxPos);
- const shuffled=fruits.sort(()=>Math.random()-.5);
- for(const f of shuffled){if(items.length>=nPos)break;{const hi=Math.min(av[f],f==='straw'?3:L===1?4:6),lo=Math.random()<.12?1:Math.min(2,hi);items.push({f,q:rnd(lo,hi)})}}
- const pcs=[250,500,200].concat(L>=2?[100]:[]).concat(L>=3?[125]:[]),mo=[];for(const pc of pcs){const n=1000/pc;for(let k=1;k<=Math.min(n-1,L===1?3:4);k++)if(k*pc<=av.melonG)mo.push({g:k*pc,p:pc})}if(L>=2&&av.melonG>=1000&&Math.random()<.15)mo.length&&mo.push({g:1000,p:1000});
- if(mo.length&&(items.length===0||Math.random()<(L===1?.3:.45))&&items.length<3){const ps=[...new Set(mo.map(o=>o.p))];let pc=pick(ps);if(pc===500&&ps.length>1&&Math.random()<.6)pc=pick(ps.filter(x=>x!==500));const o=pick(mo.filter(x=>x.p===pc));items.push({f:'melon',g:o.g,p:o.p})}
- if(!items.length)return null;
- const who=pick(whoList);const total=r2(items.reduce((s,it)=>s+(it.f==='melon'?it.g/1000*MELON_KG:it.q*FR[it.f].price),0));
+ const rc=S.recent||[];let whoList=Object.keys(PEOPLE).filter(w=>!used.includes(w)&&!rc.includes(w));if(!whoList.length)whoList=Object.keys(PEOPLE).filter(w=>!used.includes(w));if(!whoList.length)return null;
+ const r=reserved(),av={};for(const k of ITK)av[k]=S.stock[k]-r[k];
+ const kinds=ITK.filter(k=>av[k]>=1);if(kinds.length<2)return null;
+ const L=level(),nK=Math.min(kinds.length,L===1?2:L===2?rnd(2,3):rnd(2,4));
+ const ch=kinds.sort(()=>Math.random()-.5).slice(0,nK).sort((a,b)=>ITK.indexOf(a)-ITK.indexOf(b));
+ const items=ch.map(f=>({f,q:av[f]===1?1:rnd(2,Math.min(9,av[f]))}));
+ const who=pick(whoList),total=items.reduce((s,it)=>s+it.q*IT[it.f].price,0);
  let pay=total;
- if(!PEOPLE[who].passend&&L>=2&&Math.random()<(L===2?.6:.85)){const notes=[5,10,20,50].filter(n=>n>total);pay=notes[0]||total;if(notes[1]&&Math.random()<.2)pay=notes[1]}
+ if(!PEOPLE[who].passend&&L>=2&&Math.random()<(L===2?.6:.85)){const o=[Math.ceil((total+1)/10)*10,Math.ceil((total+1)/50)*50,Math.ceil((total+1)/100)*100];pay=pick([...new Set(o)]);if(pay-total>100)pay=o[0]}
  return{who,slot:freeSlots[0],items,total,pay}}
-function fillCustomers(){let ch=false;while(S.customers.length<2){const c=makeCustomer();if(!c)break;S.customers.push(c);ch=true}if(ch)save()}
-function orderText(c){const parts=c.items.map(it=>it.f==='melon'?`${it.g} g Melone`:`${it.q} ${it.q===1?FR[it.f].n:FR[it.f].pl}`);
+function fillCustomers(){let ch=false;while(S.customers.length<2){const c=makeCustomer();if(!c)break;S.customers.push(c);ui.newCust.push(c.who);ch=true}if(ch)save()}
+function orderText(c){const parts=c.items.map(it=>`${it.q} ${it.q===1?IT[it.f].n:IT[it.f].pl}`);
  const list=parts.length>1?parts.slice(0,-1).join(', ')+' und '+parts[parts.length-1]:parts[0];
- const payT=c.pay>c.total?` Hier sind ${eur(c.pay)}.`:' Ich habe es passend.';return `Ich hätte gern ${list}, bitte!${payT}`}
-/* ---------------- Scenes ---------------- */
+ return `Ich hätte gern ${list}, bitte!${c.pay>c.total?` Hier sind ${gold(c.pay)}.`:' Ich habe es passend.'}`}
+/* ---------------- Szenen ---------------- */
+function custEl(c,leaving){const w=custState(c),p=iso(w.x,w.y,118),spr=PEOPLE[c.who].spr,h=DIMS[spr][1];
+ return `<g data-cust="${c.who}" ${leaving?'data-leave="1"':''} data-d="${(w.x+w.y).toFixed(3)}" transform="translate(${p[0].toFixed(1)},${p[1].toFixed(1)})" style="${w.gone||(w.mode==='enter'&&Math.hypot(w.x-SHOPDOOR[0],w.y-SHOPDOOR[1])<.6)?'opacity:'+(w.gone?0:Math.min(1,Math.hypot(w.x-SHOPDOOR[0],w.y-SHOPDOOR[1])/.6).toFixed(2)):''}"><rect x="-30" y="${-h*2.6-32}" width="60" height="${h*2.6+42}" fill="transparent"/><ellipse cx="0" cy="0" rx="18" ry="7" fill="#000" opacity=".15"/>${useAt(spr,0,2,2.6)}${leaving?'':`<rect x="-15" y="${-h*2.6-28}" width="30" height="24" rx="4" fill="#F7D54A" stroke="#3A2416" stroke-width="2"/><text x="0" y="${-h*2.6-10}" text-anchor="middle" font-family="Pixelify Sans,monospace" font-size="17" font-weight="700" fill="#3A2416">!</text>`}</g>`}
+const SHOPDOOR=[.2,5.35];
+function wanderPt(who){let best=null;for(let i=0;i<10;i++){const b=Math.random()<.3,t=b?[3.6+Math.random()*1.4,1.3+Math.random()*1.3]:[1.3+Math.random()*5.2,4.2+Math.random()*2.4];if(Math.hypot(t[0]-HOME.shop[0],t[1]-HOME.shop[1])<.9)continue;
+ const ok=Object.keys(ui.cw).every(k=>k===who||Math.hypot(ui.cw[k].tx-t[0],ui.cw[k].ty-t[1])>1.3);best=t;if(ok)break}return best||[2.5,5.5]}
+function custState(c){let w=ui.cw[c.who];if(w)return w;const ent=ui.newCust.includes(c.who)&&!RM;ui.newCust=ui.newCust.filter(x=>x!==c.who);const t=wanderPt(c.who);
+ const nEnt=Object.values(ui.cw).filter(v=>v.mode==='enter').length;w=ui.cw[c.who]=ent?{x:SHOPDOOR[0],y:SHOPDOOR[1],tx:t[0],ty:t[1],mode:'enter',wait:nEnt*1.6}:{x:t[0],y:t[1],tx:t[0],ty:t[1],mode:'wander',wait:1+Math.random()*3};return w}
+let custOn=false,custT=0;
+function custStart(){if(custOn)return;custOn=true;custT=performance.now();requestAnimationFrame(custLoop)}
+function custLoop(now){if(ui.screen!=='shop'||(!S.customers.length&&!ui.leaving.length)){custOn=false;return}
+ const dt=Math.min(.05,Math.max(0,(now-custT)/1000));custT=now;const holdWho=ui.dlg&&ui.dlg.type==='sale'?ui.dlg.c.who:ui.tapWho;
+ for(const c of S.customers.concat(ui.leaving)){const w=ui.cw[c.who];if(!w)continue;const el=document.querySelector(`#lay [data-cust="${c.who}"]`);
+  if(w.mode!=='leave'&&holdWho===c.who){}
+  else if(w.wait>0){w.wait-=dt;if(RM&&w.mode==='wander')w.wait=99}
+  else{const dx=w.tx-w.x,dy=w.ty-w.y,dist=Math.hypot(dx,dy),sp=w.mode==='enter'?1.7:w.mode==='leave'?2.3:.7;
+   if(dist<.03||RM&&w.mode==='leave'){if(w.mode==='leave'){w.gone=true}else{w.mode='wander';w.wait=1.2+Math.random()*2.6;const t=wanderPt(c.who);w.tx=t[0];w.ty=t[1]}}
+   else{const st=Math.min(dist,sp*dt);w.x+=dx/dist*st;w.y+=dy/dist*st}}
+  if(el){const p=iso(w.x,w.y,118);el.setAttribute('transform',`translate(${p[0].toFixed(1)},${p[1].toFixed(1)})`);el.dataset.d=(w.x+w.y).toFixed(3);if(w.mode==='leave'||w.mode==='enter'){const dd=Math.hypot(w.x-SHOPDOOR[0],w.y-SHOPDOOR[1]);el.style.opacity=Math.min(1,dd/.6).toFixed(2)}else if(el.style.opacity!=='')el.style.opacity=''}}
+ for(const c of ui.leaving.slice()){const w=ui.cw[c.who];if(!w||w.gone){const el=document.querySelector(`#lay [data-cust="${c.who}"][data-leave]`);if(el)el.remove();delete ui.cw[c.who];ui.leaving=ui.leaving.filter(x=>x!==c)}}
+ sortLay();requestAnimationFrame(custLoop)}
+function custLeave(c){const w=ui.cw[c.who]||custState(c);w.mode='leave';w.tx=SHOPDOOR[0];w.ty=SHOPDOOR[1];w.wait=0;if(!ui.leaving.includes(c))ui.leaving.push(c)}
+function priceTag(x,y,txt,w){return `<rect x="${(x-w/2).toFixed(1)}" y="${(y-6).toFixed(1)}" width="${w}" height="12" rx="2" fill="#fff" stroke="#3A2416" stroke-width="1.6"/><text x="${x.toFixed(1)}" y="${(y+3.6).toFixed(1)}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="10" font-weight="800" fill="#3A2416">${txt}</text>`}
+function leer(x,y){return `<rect x="${(x-15).toFixed(0)}" y="${(y-14).toFixed(0)}" width="30" height="14" rx="3" fill="#B33A2A" stroke="#5E1A12" stroke-width="1.5"/><text x="${x.toFixed(0)}" y="${(y-3).toFixed(0)}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">leer</text>`}
 function shopScene(){const OY=118,o=[];
  for(let x=0;x<7;x++)for(let y=0;y<7;y++)o.push(P([iso(x,y,OY),iso(x+1,y,OY),iso(x+1,y+1,OY),iso(x,y+1,OY)],(x+y)%2?'#E0C69F':'#EBD6B3'));
  const WH=104;o.push(P([iso(0,0,OY),iso(0,7,OY),iso(0,7,OY,WH),iso(0,0,OY,WH)],'#F4E4C9'));o.push(P([iso(0,0,OY),iso(7,0,OY),iso(7,0,OY,WH),iso(0,0,OY,WH)],'#E8D1AE'));
@@ -326,18 +423,13 @@ function shopScene(){const OY=118,o=[];
  {const a=iso(0,4.8,OY),b=iso(0,5.9,OY,80),m=iso(0,5.35,OY,92);o.push(`<g data-door="street"><rect x="${b[0]-6}" y="${b[1]-22}" width="${a[0]-b[0]+12}" height="${a[1]-b[1]+60}" fill="transparent"/>`+P([iso(0,4.8,OY),iso(0,5.9,OY),iso(0,5.9,OY,80),iso(0,4.8,OY,80)],'#7A4E2D','stroke="#5E3A1E" stroke-width="3"')+P([iso(0,5.0,OY,46),iso(0,5.7,OY,46),iso(0,5.7,OY,72),iso(0,5.0,OY,72)],'#BFE3F2')+`<rect x="${m[0]-30}" y="${m[1]-8}" width="60" height="15" rx="2" fill="#FFF7E3" stroke="#5E3A1E" stroke-width="2"/><text x="${m[0]}" y="${m[1]+3}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="9.5" font-weight="800" fill="#3A2416">Anlieferung</text></g>`)}
  {const a=iso(5.2,0,OY),b=iso(6.4,0,OY,80);o.push(`<g data-door="garden"><rect x="${a[0]-6}" y="${b[1]-6}" width="${b[0]-a[0]+12}" height="${a[1]-b[1]+40}" fill="transparent"/>`+P([iso(5.2,0,OY),iso(6.4,0,OY),iso(6.4,0,OY,80),iso(5.2,0,OY,80)],'#7A4E2D','stroke="#5E3A1E" stroke-width="3"')+P([iso(5.45,0,OY,46),iso(6.15,0,OY,46),iso(6.15,0,OY,72),iso(5.45,0,OY,72)],'#9ED36A')+'</g>')}
  o.push(P([iso(2.4,4.9,OY),iso(5.6,4.9,OY),iso(5.6,6.6,OY),iso(2.4,6.6,OY)],'#E7A9A0'));
- const crates=[['apple',.3,eur2(FR.apple.price)],['cherry',1.45,eur2(FR.cherry.price)],['orange',2.6,eur2(FR.orange.price)],['melon',3.75,MELON_KG+' €/kg']];
- for(const[f,cx0,pr]of crates){const has=f==='melon'?S.stock.melonG>0:S.stock[f]>0;o.push(box(cx0,.15,1,.8,26,OY,has?'#C98A52':'#8B5A33','#A0663A','#8B5A33'));
-  const t=iso(cx0+.5,.55,OY,26);const low=f==='melon'?S.stock.melonG<200:!has;if(low)o.push(`<rect x="${(t[0]-17).toFixed(0)}" y="${(t[1]-20).toFixed(0)}" width="34" height="16" rx="3" fill="#B33A2A" stroke="#5E1A12" stroke-width="1.5"/><text x="${t[0].toFixed(0)}" y="${(t[1]-8).toFixed(0)}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="11" font-weight="800" fill="#fff">leer</text>`);if(has&&!low){o.push(useAt(f,t[0]-10,t[1]+4,2),useAt(f,t[0]+10,t[1]+4,2),useAt(f,t[0],t[1]-2,2))}
-  const fr=iso(cx0+.5,.95,OY,12);o.push(`<rect x="${(fr[0]-19).toFixed(0)}" y="${(fr[1]-7).toFixed(0)}" width="38" height="14" rx="2" fill="#fff" stroke="#3A2416" stroke-width="2"/><text x="${fr[0].toFixed(0)}" y="${(fr[1]+4).toFixed(0)}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="10.5" font-weight="800" fill="#3A2416">${pr}</text>`)}
- if(S.deco.regal){const has=S.stock.straw>0;o.push(box(6.0,1.5,.9,.9,24,OY,has?'#E9A0A8':'#8B5A33','#C9707A','#B05A64'));const t=iso(6.45,1.95,OY,24);if(has)o.push(useAt('straw',t[0]-9,t[1]+4,2),useAt('straw',t[0]+9,t[1]+4,2),useAt('straw',t[0],t[1]-3,2));else o.push(`<rect x="${(t[0]-17).toFixed(0)}" y="${(t[1]-14).toFixed(0)}" width="34" height="16" rx="3" fill="#B33A2A"/><text x="${t[0].toFixed(0)}" y="${(t[1]-2).toFixed(0)}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="11" font-weight="800" fill="#fff">leer</text>`);
-  const fr=iso(6.45,2.4,OY,10);o.push(`<rect x="${(fr[0]-19).toFixed(0)}" y="${(fr[1]-7).toFixed(0)}" width="38" height="14" rx="2" fill="#fff" stroke="#3A2416" stroke-width="2"/><text x="${fr[0].toFixed(0)}" y="${(fr[1]+4).toFixed(0)}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="10.5" font-weight="800" fill="#3A2416">${eur2(FR.straw.price)}</text>`)}
- o.push(box(.6,2.9,2.6,.9,34,OY,'#D39A5E','#B57A45','#9A6236'),box(.8,3,.7,.55,18,OY,'#6E7C8C','#4C5866','#3C4652',34),box(2.2,3.05,.7,.6,8,OY,'#F2C84B','#C9962A','#B8872A',34));
- const cs=(shopOpen()?S.customers:[]).slice().sort((a,b)=>(SLOTS[a.slot][0]+SLOTS[a.slot][1])-(SLOTS[b.slot][0]+SLOTS[b.slot][1]));
- for(const c of cs){const[sx,sy]=SLOTS[c.slot],p=iso(sx,sy,OY),spr=PEOPLE[c.who].spr;const[w,h]=DIMS[spr];
-  o.push(`<g data-cust="${c.who}"><rect x="${p[0]-30}" y="${p[1]-h*3-34}" width="60" height="${h*3+44}" fill="transparent"/><ellipse cx="${p[0]}" cy="${p[1]}" rx="18" ry="7" fill="#000" opacity=".15"/>${useAt(spr,p[0],p[1]+2,3)}
-  <rect x="${p[0]-15}" y="${p[1]-h*3-30}" width="30" height="24" rx="4" fill="#F7D54A" stroke="#3A2416" stroke-width="2"/><text x="${p[0]}" y="${p[1]-h*3-12}" text-anchor="middle" font-family="Pixelify Sans,monospace" font-size="17" font-weight="700" fill="#3A2416">!</text></g>`)}
- if(!shopOpen()){const m=iso(5.8,0,OY,30);o.push(`<g data-door="garden"><rect x="${m[0]-38}" y="${m[1]-12}" width="76" height="20" rx="3" fill="#B33A2A" stroke="#5E1A12" stroke-width="2"/><text x="${m[0]}" y="${m[1]+3}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="12" font-weight="800" fill="#fff">Geschlossen</text></g>`)}
+ ['cherry','berry','apple','orange','coco'].forEach((f,i)=>{const x0=.2+i*.97,has=S.stock[f]>0;o.push(box(x0,.15,.85,.8,26,OY,has?'#C98A52':'#8B5A33','#A0663A','#8B5A33'));const t=iso(x0+.42,.55,OY,26);
+  if(has)o.push(useAt(f,t[0]-8,t[1]+4,2),useAt(f,t[0]+8,t[1]+4,2),useAt(f,t[0],t[1]-2,2));else o.push(leer(t[0],t[1]));const fr=iso(x0+.42,.95,OY,12);o.push(priceTag(fr[0],fr[1],IT[f].price+' G',30))});
+ o.push('<g data-d="8.25">',box(5.35,1.15,1.6,1.9,22,OY,'#BFD9E6','#8FB3C6','#7A9CB0'));
+ [['milk',5.75,1.6],['cheese',6.65,1.6],['wool',5.75,2.8],['truffle',6.65,2.8]].forEach(([f,x,y])=>{const t=iso(x,y,OY,22),has=S.stock[f]>0;if(has)o.push(useAt(f,t[0]-6,t[1]+3,2),useAt(f,t[0]+6,t[1]+3,2));else o.push(leer(t[0],t[1]+2));o.push(priceTag(t[0],t[1]+11,IT[f].price+' G',30))});o.push('</g>');
+ o.push('<g data-d="5.3">',box(.6,2.9,2.6,.9,34,OY,'#D39A5E','#B57A45','#9A6236'),box(.8,3,.7,.55,18,OY,'#6E7C8C','#4C5866','#3C4652',34),box(2.2,3.05,.7,.6,8,OY,'#F2C84B','#C9962A','#B8872A',34),(()=>{const k=iso(1.15,3.27,OY,52);return `<circle id="kasse" cx="${k[0]}" cy="${k[1]}" r="6" fill="none"/>`})(),'</g>');
+ if(shopOpen()||ui.leaving.length){for(const c of(shopOpen()?S.customers:[]).concat(ui.leaving))o.push(custEl(c,!S.customers.includes(c)))}
+ {const op=shopOpen(),m=iso(0,3.2,OY,40),t1=iso(0,2.6,OY,84),t2=iso(0,3.8,OY,84),cx=m[0],cy=m[1];o.push(`<g data-info="shop"><rect x="${cx-46}" y="${cy-30}" width="104" height="60" fill="transparent"/><line x1="${t1[0]}" y1="${t1[1]}" x2="${cx-22}" y2="${cy-8}" stroke="#5E3A1E" stroke-width="1.5"/><line x1="${t2[0]}" y1="${t2[1]}" x2="${cx+22}" y2="${cy-8}" stroke="#5E3A1E" stroke-width="1.5"/><rect x="${cx-42}" y="${cy-8}" width="84" height="22" rx="4" fill="${op?'#3E8E3A':'#B33A2A'}" stroke="${op?'#24501F':'#5E1A12'}" stroke-width="2"/><text x="${cx}" y="${cy+7}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#fff">${op?'Offen':'Geschlossen'}</text><circle cx="${cx+44}" cy="${cy+15}" r="10" fill="#fff" stroke="#2B5A8A" stroke-width="2.5"/><text x="${cx+44}" y="${cy+20}" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#2B5A8A">i</text></g>`)}
  return o.join('')}
 function streetScene(){const OY=104,o=[];
  for(let x=0;x<7;x++)for(let y=0;y<7;y++)o.push(P([iso(x,y,OY),iso(x+1,y,OY),iso(x+1,y+1,OY),iso(x,y+1,OY)],(x+y)%2?'#C4BCAE':'#D2CBBF'));
@@ -352,227 +444,237 @@ function streetScene(){const OY=104,o=[];
  if(S.deco.blumen){o.push(box(.6,1.45,.9,.6,16,OY,'#6B4329','#A0663A','#8B5A33'));const b=iso(1.05,1.75,OY,16);for(const[dx,dy,c]of[[-8,-6,'#E2483D'],[6,-10,'#F7D54A'],[0,-16,'#8E5BB5'],[10,-2,'#F28AB2']])o.push(`<rect x="${b[0]+dx-3}" y="${b[1]+dy-3}" width="7" height="7" fill="${c}"/><rect x="${b[0]+dx}" y="${b[1]+dy+4}" width="2" height="8" fill="#4E9A3A"/>`)}
  o.push(box(4.6,3.4,1.5,.9,22,OY,'#C98A52','#A0663A','#8B5A33'));{const t=iso(5.35,3.85,OY,22);o.push(useAt('apple',t[0]-14,t[1]+4,2),useAt('orange',t[0]+2,t[1]+2,2),useAt('cherry',t[0]+16,t[1]+6,2),useAt('melon',t[0]-2,t[1]-6,2))}
  for(const[wx,wy]of[[4.9,4.3],[5.8,4.3]]){const w=iso(wx,wy,OY,4);o.push(`<circle cx="${w[0]}" cy="${w[1]}" r="7" fill="#3A2416"/><circle cx="${w[0]}" cy="${w[1]}" r="3" fill="#C9B79C"/>`)}
- const d=iso(4.0,4.9,OY);o.push(`<g data-dachs="1"><rect x="${d[0]-30}" y="${d[1]-90}" width="60" height="100" fill="transparent"/><ellipse cx="${d[0]}" cy="${d[1]}" rx="18" ry="7" fill="#000" opacity=".15"/>${useAt('dachs',d[0],d[1]+2,3)}<rect x="${d[0]-16}" y="${d[1]-80}" width="32" height="24" rx="4" fill="#F7D54A" stroke="#3A2416" stroke-width="2"/><text x="${d[0]}" y="${d[1]-62}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="15" font-weight="800" fill="#3A2416">€</text></g>`);
+ const d=iso(4.0,4.9,OY);o.push(`<g data-dachs="1"><rect x="${d[0]-32}" y="${d[1]-100}" width="64" height="110" fill="transparent"/><ellipse cx="${d[0]}" cy="${d[1]}" rx="18" ry="7" fill="#000" opacity=".15"/>${useAt('dachs',d[0],d[1]+2,3)}<rect x="${d[0]-16}" y="${d[1]-98}" width="32" height="24" rx="4" fill="#F7D54A" stroke="#3A2416" stroke-width="2"/><text x="${d[0]}" y="${d[1]-80}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="16" font-weight="800" fill="#3A2416">!</text></g>`);
  return o.join('')}
-function plantSprite(k){const st=S.plants[k].s;if(k==='melon')return st==='reif'?'m_ripe':st==='durstig'?'m_thirsty':'m_green';return st==='durstig'?'t_thirsty':'t_green'}
+function badge(o,c,top,k){const p=PR[k],y=S.prod[k].y||0;if(y>0){o.push(`<g class="pile">`+useAt(p.item,c[0]-14,top+4,3)+useAt(p.item,c[0]+14,top+4,3)+useAt(p.item,c[0],top-6,3)+`<rect x="${c[0]-20}" y="${top-44}" width="40" height="20" rx="4" fill="#F7D54A" stroke="#3A2416" stroke-width="2"/><text x="${c[0]}" y="${top-29}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="14" font-weight="800" fill="#3A2416">×${y}</text></g>`);return}
+ if(isDone(k)){o.push(`<circle cx="${c[0]}" cy="${top-12}" r="12" fill="#3E8E3A" stroke="#fff" stroke-width="2"/><path d="M${c[0]-5} ${top-12}l4 4 7-8" stroke="#fff" stroke-width="3" fill="none"/>`);return}
+ const ico=p.kind==='tree'?'drop':!isFed(k)?'feed':null;if(ico)o.push(`<rect x="${c[0]-15}" y="${top-30}" width="30" height="32" rx="4" fill="#fff" stroke="#2B5A8A" stroke-width="2"/>`+useAt(ico,c[0],top-1,3));
+ else o.push(`<rect x="${c[0]-36}" y="${top-24}" width="72" height="22" rx="4" fill="#F7D54A" stroke="#3A2416" stroke-width="2"/><text x="${c[0]}" y="${top-8}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="13" font-weight="800" fill="#3A2416">${p.act}!</text>`)}
+const GARDEN=['apfel','kirsch','orang','brom','palme'],WEIDE=['kuh','ziege','schaf','schwein'];
 function gardenScene(){const OY=96,o=[];
- for(let x=0;x<7;x++)for(let y=0;y<7;y++){const path=(x===3)||(y===3);o.push(P([iso(x,y,OY),iso(x+1,y,OY),iso(x+1,y+1,OY),iso(x,y+1,OY)],path?((x+y)%2?'#CDBFA3':'#D8CBB2'):((x+y)%2?'#80BB59':'#8CC665')))}
+ for(let x=0;x<7;x++)for(let y=0;y<7;y++){const path=y===3&&x<=2;o.push(P([iso(x,y,OY),iso(x+1,y,OY),iso(x+1,y+1,OY),iso(x,y+1,OY)],path?((x+y)%2?'#CDBFA3':'#D8CBB2'):((x+y)%2?'#9CCB6A':'#A8D474')))}
  o.push(P([iso(0,0,OY),iso(0,7,OY),iso(0,7,OY,70),iso(0,0,OY,70)],'#E8D1AE'),P([iso(0,7,OY,70),iso(0,0,OY,70),iso(0,0,OY,78),iso(0,7,OY,78)],'#B57A45'),'<g data-door="shop">'+P([iso(0,2.6,OY,-10),iso(0,4.4,OY,-10),iso(0,4.4,OY,70),iso(0,2.6,OY,70)],'transparent')+P([iso(0,3,OY),iso(0,4,OY),iso(0,4,OY,58),iso(0,3,OY,58)],'#7A4E2D','stroke="#5E3A1E" stroke-width="3"')+'</g>');
  o.push(P([iso(0,0,OY),iso(7,0,OY),iso(7,0,OY,22),iso(0,0,OY,22)],'#C98A52'));for(let i=0;i<15;i++){const a=iso(i*.5,0,OY),b=iso(i*.5,0,OY,22);o.push(`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#8B5A33" stroke-width="2"/>`)}
- const ks=Object.keys(PLANTS).sort((a,b)=>(PLANTS[a].at[0]+PLANTS[a].at[1])-(PLANTS[b].at[0]+PLANTS[b].at[1]));
- for(const k of ks){const[px,py]=PLANTS[k].at,st=S.plants[k].s;const c=iso(px+.8,py+.8,OY,18);
-  const lab=iso(px+.8,py+1.6,OY,9),pl=S.plants[k].p,sign=`<rect x="${lab[0]-27}" y="${lab[1]-8}" width="54" height="16" rx="2" fill="${pl?'#F3DDB8':'#D8C7AE'}" stroke="#5E3A1E" stroke-width="1.5"/><text x="${lab[0]}" y="${lab[1]+4.5}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="11.5" font-weight="800" fill="#3A2416">${pl?SHORT[k]:'leer'}</text>`;
-  if(!pl){o.push(`<g data-plant="${k}"><rect x="${c[0]-44}" y="${c[1]-50}" width="88" height="82" fill="transparent"/>`+box(px,py,1.6,1.6,18,OY,'#6B4329','#A0663A','#8B5A33')+sign);
-   if(S.saps[k])o.push(useAt('sprout',c[0],c[1]+2,3)+`<rect x="${c[0]-30}" y="${c[1]-52}" width="60" height="22" rx="4" fill="#fff" stroke="#3E7D3A" stroke-width="2"/><text x="${c[0]}" y="${c[1]-37}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="11" font-weight="800" fill="#24501F">pflanzen</text>`);
-   o.push('</g>');continue}
-  o.push(`<g data-plant="${k}"><rect x="${c[0]-44}" y="${c[1]-50}" width="88" height="82" fill="transparent"/>`+box(px,py,1.6,1.6,18,OY,'#6B4329','#A0663A','#8B5A33')+sign+useAt(plantSprite(k),c[0],c[1]+4,k==='melon'?3:4));
-  if(st==='reif'&&k!=='melon'){const f=PLANTS[k].fruit;o.push(useAt(f,c[0]-15,c[1]-12,3),useAt(f,c[0]+15,c[1]-16,3),useAt(f,c[0],c[1]-28,3))}
-  const top=k==='melon'?c[1]-17:c[1]-44;
-  if(st==='durstig')o.push(`<rect x="${c[0]-15}" y="${top-26}" width="30" height="32" rx="4" fill="#fff" stroke="#2B5A8A" stroke-width="2"/>`+useAt('drop',c[0],top+1,3));
-  if(st==='reif'){o.push(`<rect x="${c[0]-20}" y="${top-24}" width="40" height="24" rx="4" fill="#F7D54A" stroke="#3A2416" stroke-width="2"/><text x="${c[0]}" y="${top-6}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="15" font-weight="800" fill="#3A2416">${k==='melon'?S.plants[k].y+' kg':'×'+S.plants[k].y}</text>`);for(const[dx,dy]of[[-30,-50],[28,-40],[-24,-18]])o.push(`<path d="M${c[0]+dx} ${c[1]+dy-6}h2v4h4v2h-4v4h-2v-4h-4v-2h4z" fill="#FFF27A"/>`)}
-  o.push('</g>')}
+ {const a=iso(5.8,0,OY),b=iso(6.8,0,OY),a2=iso(5.8,0,OY,30),b2=iso(6.8,0,OY,30),m=[(a2[0]+b2[0])/2,(a2[1]+b2[1])/2];o.push(`<g data-door="weide"><rect x="${a[0]-6}" y="${m[1]-34}" width="${b[0]-a[0]+12}" height="${b[1]-m[1]+40}" fill="transparent"/>`+P([a,b,b2,a2],'#7FB24E')+`<line x1="${a[0]}" y1="${a[1]}" x2="${a2[0]}" y2="${a2[1]}" stroke="#6B4329" stroke-width="4"/><line x1="${b[0]}" y1="${b[1]}" x2="${b2[0]}" y2="${b2[1]}" stroke="#6B4329" stroke-width="4"/><rect x="${m[0]-26}" y="${m[1]-30}" width="52" height="16" rx="2" fill="#FFF7E3" stroke="#5E3A1E" stroke-width="2"/><text x="${m[0]}" y="${m[1]-18}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="11" font-weight="800" fill="#3A2416">Weide</text></g>`)}
+ for(const k of GARDEN.slice().sort((a,b)=>(PR[a].at[0]+PR[a].at[1])-(PR[b].at[0]+PR[b].at[1]))){const p=PR[k],[px,py]=p.at,c=iso(px+.8,py+.8,OY,18),lab=iso(px+.8,py+1.6,OY,9);
+  o.push(`<g data-prod="${k}" data-d="${px+py+1.6}"><rect x="${c[0]-44}" y="${c[1]-50}" width="88" height="82" fill="transparent"/>`+box(px,py,1.6,1.6,18,OY,'#6B4329','#A0663A','#8B5A33')+useAt(p.spr,c[0],c[1]+4,3));
+  badge(o,c,c[1]+4-DIMS[p.spr][1]*3-2,k);o.push('</g>')}
+ return o.join('')}
+function weideScene(){const OY=96,o=[];
+ for(let x=0;x<7;x++)for(let y=0;y<7;y++)o.push(P([iso(x,y,OY),iso(x+1,y,OY),iso(x+1,y+1,OY),iso(x,y+1,OY)],(x+y)%2?'#9CCB6A':'#A8D474'));
+ o.push(P([iso(0,0,OY),iso(7,0,OY),iso(7,0,OY,22),iso(0,0,OY,22)],'#C98A52'),P([iso(0,0,OY),iso(0,7,OY),iso(0,7,OY,22),iso(0,0,OY,22)],'#B9783F'));
+ for(let i=0;i<15;i++){const a=iso(i*.5,0,OY),b=iso(i*.5,0,OY,22),a2=iso(0,i*.5,OY),b2=iso(0,i*.5,OY,22);o.push(`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#8B5A33" stroke-width="2"/><line x1="${a2[0]}" y1="${a2[1]}" x2="${b2[0]}" y2="${b2[1]}" stroke="#8B5A33" stroke-width="2"/>`)}
+ {const a=iso(0,5,OY),b=iso(0,6,OY),a2=iso(0,5,OY,40),b2=iso(0,6,OY,40),m=[(a2[0]+b2[0])/2,(a2[1]+b2[1])/2];o.push(`<g data-door="garden"><rect x="${b[0]-8}" y="${m[1]-34}" width="${a[0]-b[0]+16}" height="${b[1]-m[1]+40}" fill="transparent"/>`+P([a,b,iso(0,6,OY,22),iso(0,5,OY,22)],'#D8CBB2')+`<line x1="${a[0]}" y1="${a[1]}" x2="${a2[0]}" y2="${a2[1]}" stroke="#6B4329" stroke-width="4"/><line x1="${b[0]}" y1="${b[1]}" x2="${b2[0]}" y2="${b2[1]}" stroke="#6B4329" stroke-width="4"/><rect x="${m[0]-27}" y="${m[1]-28}" width="54" height="16" rx="2" fill="#FFF7E3" stroke="#5E3A1E" stroke-width="2"/><text x="${m[0]}" y="${m[1]-16}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="11" font-weight="800" fill="#3A2416">Garten</text></g>`)}
+ for(const k of WEIDE.slice().sort((a,b)=>(PR[a].at[0]+PR[a].at[1])-(PR[b].at[0]+PR[b].at[1]))){const p=PR[k],[px,py]=p.at,c=iso(px+.9,py+.9,OY);
+  let g=`<g data-prod="${k}" data-d="${px+py+1.8}"><rect x="${c[0]-44}" y="${c[1]-58}" width="88" height="80" fill="transparent"/>`+P([iso(px,py,OY),iso(px+1.8,py,OY),iso(px+1.8,py+1.8,OY),iso(px,py+1.8,OY)],'#86B954');
+  for(const[a0,b0]of[[[px,py],[px+1.8,py]],[[px,py],[px,py+1.8]],[[px+1.8,py],[px+1.8,py+1.8]],[[px,py+1.8],[px+1.8,py+1.8]]]){for(const z of[6,13]){const a=iso(a0[0],a0[1],OY,z),b=iso(b0[0],b0[1],OY,z);g+=`<line x1="${a[0].toFixed(0)}" y1="${a[1].toFixed(0)}" x2="${b[0].toFixed(0)}" y2="${b[1].toFixed(0)}" stroke="#A0663A" stroke-width="2.5"/>`}}
+  for(const[fx,fy]of[[px,py],[px+1.8,py],[px,py+1.8],[px+1.8,py+1.8]]){const a=iso(fx,fy,OY),b=iso(fx,fy,OY,16);g+=`<line x1="${a[0].toFixed(0)}" y1="${a[1].toFixed(0)}" x2="${b[0].toFixed(0)}" y2="${b[1].toFixed(0)}" stroke="#6B4329" stroke-width="3.5"/>`}
+  g+=`<ellipse cx="${c[0]}" cy="${c[1]+4}" rx="22" ry="6" fill="#000" opacity=".15"/>`+useAt(p.spr,c[0],c[1]+6,3);o.push(g);badge(o,c,c[1]+6-DIMS[p.spr][1]*3-2,k);o.push('</g>')}
  return o.join('')}
 /* ---------------- Mio ---------------- */
-const HOME={shop:[3.6,4.3],garden:[5.3,3.5],street:[1.4,3.2]};const OYS={shop:118,garden:96,street:104};
-function mioPlace(t,anim){const p=iso(t[0],t[1],OYS[ui.screen]);const g=$('mioG');const prev=ui.mio;ui.mio=t;
- if(!anim){g.style.transition='none';g.style.transform=`translate(${p[0]}px,${p[1]}px)`;void g.getBoundingClientRect();g.style.transition='';return Promise.resolve()}
- const pp=prev?iso(prev[0],prev[1],OYS[ui.screen]):p;$('mioFlip').setAttribute('transform',p[0]<pp[0]-2?'scale(-1,1)':'');
- const moving=Math.hypot(p[0]-pp[0],p[1]-pp[1])>2&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
- return new Promise(res=>{if(!moving){g.style.transform=`translate(${p[0]}px,${p[1]}px)`;res();return}
-  const done=()=>{g.removeEventListener('transitionend',done);g.removeEventListener('transitioncancel',done);res()};g.addEventListener('transitionend',done);g.addEventListener('transitioncancel',done);g.style.transform=`translate(${p[0]}px,${p[1]}px)`})}
-/* ---------------- Render ---------------- */
-function render(){checkDay();$('coins').textContent=eur(S.coins);const shop=ui.screen==='shop',street=ui.screen==='street';
- $('hdr').className=shop?'':street?'s':'g';$('title').innerHTML=(shop?'Obstladen':street?'Draußen':'Garten')+'<small>'+VERSION+'</small>'+(S.test?'<small style="display:inline-block;margin-left:6px;background:#F7D54A;color:#3A2416;padding:1px 5px;border-radius:3px;opacity:1">TEST</small>':'');$('navBtn').textContent=shop?'Garten':'Laden';
- if(shop&&shopOpen()&&stocked())fillCustomers();
- $('scene').setAttribute('viewBox',shop?'0 0 390 360':street?'0 0 390 340':'0 0 390 330');$('lay').innerHTML=shop?shopScene():street?streetScene():gardenScene();
- const st=`<div class="bar"><div class="it">${ic('apple',3)}${S.stock.apple}</div><div class="it">${ic('cherry',3)}${S.stock.cherry}</div><div class="it">${ic('orange',3)}${S.stock.orange}</div><div class="it">${ic('melon',3)}${S.stock.melonG} g</div>${S.deco.regal?`<div class="it">${ic('straw',3)}${S.stock.straw}</div>`:''}</div>`;
- if(street){const{p,deal}=dayPrices(),L=wholeLeft();$('below').innerHTML=st+`<p class="hint">Tippe auf Herrn Dachs, um einzukaufen. Die Tür führt zurück in den Laden.</p><div class="tafel" style="margin:8px 12px 0" aria-label="Einkaufspreise heute"><span>${ic('apple',2)}${eur(p.apple)}</span><span>${ic('cherry',2)}${eur(p.cherry)}</span><span>${ic('orange',2)}${eur(p.orange)}</span><span>${ic('melon',2)}${eur(p.melon)}</span>${S.deco.regal?`<span>${ic('straw',2)}${eur(p.straw)}</span>`:''}</div><p class="hint small">Heutige Einkaufspreise bei Herrn Dachs. Angebot des Tages: ${deal==='melon'?'Melone':FR[deal].pl}!</p>`}
- else if(shop){const empty=!S.customers.length;const wt=wateredToday(),np=plantedKeys().length;const ripe=plantedKeys().some(k=>S.plants[k].s==='reif'&&S.plants[k].y>0);$('below').innerHTML=st+`<p class="hint todo"><b>Heute zu tun:</b> ${!shopOpen()?`Gieße noch ${np-wt} Kübel im Garten (Tür hinten). Dann öffnet der Laden.`:!stocked()?`Fülle das Regal auf, es fehlen: ${missing().join(', ')}. Kaufe bei Herrn Dachs (Tür links)${ripe?' oder ernte im Garten':''}.`:empty?'Gleich kommt der nächste Kunde.':'Bediene die Kunden: Tippe auf einen Kunden.'}${ripe&&shopOpen()&&stocked()?' Im Garten wartet Obst zum Ernten.':''}</p><p class="hint small">Tür hinten: Garten · Tür links: Anlieferung</p><p class="hint small">Bedient: ${S.served} Kunden${S.fert?' · Dünger bereit: '+S.fert:''}</p>`}
- else{$('below').innerHTML=st+(S.test?'<p class="hint" style="color:#8A5A00">Testmodus ist an: Bäume sind nach dem Ernten sofort wieder durstig. Ausschalten im Zahnrad-Menü.</p>':'')+(S.fert?`<p class="hint" style="display:flex;align-items:center;gap:6px">${ic('sack',3)}Gartensack: ${S.fert} Dünger. Beim Gießen kannst du ihn einsetzen.</p>`:'')+(!plantedKeys().length?'<p class="hint">Noch ist nichts gepflanzt. Bäumchen gibt es bei Herrn Dachs vor dem Laden. Sie tragen jeden Tag gratis Früchte!</p>':shopOpen()?'<p class="hint">Alle gepflanzten Kübel sind heute gegossen, der Laden hat geöffnet!</p>':`<p class="hint">Gieße heute alle gepflanzten Kübel, dann öffnet der Laden (${wateredToday()} von ${plantedKeys().length}).</p>`)+'<div class="cards">'+Object.keys(PLANTS).map(k=>{const s=S.plants[k].s;if(!S.plants[k].p){return `<button type="button" class="card" data-plant="${k}">${ic('sprout',4)}<div><b>Leerer Kübel</b><span>${PLANTS[k].topic}</span><span class="st-leer">${S.saps[k]?SAPS[k].n+' bereit: antippen':SAPS[k].n+' bei Herrn Dachs'}</span></div></button>`}const lab=(s==='durstig'?'durstig: gießen':s==='reif'?'reif: ernten':'wächst bis morgen')+(S.plants[k].w===today()?' · heute gegossen ✓':'');
-  return `<button type="button" class="card" data-plant="${k}">${ic(PLANTS[k].fruit,3)}<div><b>${PLANTS[k].name}</b><span>${PLANTS[k].topic}</span><span class="st-${s}">${lab}</span></div></button>`}).join('')+'</div>'}
- if(!ui.mio)mioPlace(HOME[ui.screen],false)}
-/* ---------------- Sheet ---------------- */
+const HOME={shop:[3.6,4.3],garden:[2.2,4],weide:[3.5,3.5],street:[.9,3.6]};const OYS={shop:118,garden:96,weide:96,street:104};
+function sortLay(){const lay=$('lay'),mk=[...lay.children].filter(e=>e.dataset&&e.dataset.d!=null);if(mk.length<2)return;const so=mk.slice().sort((a,b)=>a.dataset.d-b.dataset.d);if(so.every((e,i)=>e===mk[i]))return;
+ const ph=mk.map(e=>{const c=document.createComment('');lay.insertBefore(c,e);return c});mk.forEach(e=>e.remove());so.forEach((e,i)=>lay.insertBefore(e,ph[i]));ph.forEach(c=>c.remove())}
+function mioSet(x,y){const p=iso(x,y,OYS[ui.screen]),g=$('mioG'),lay=$('lay');g.style.transition='none';g.style.transform=`translate(${p[0]}px,${p[1]}px)`;
+ if(g.parentNode!==lay){const mk=[...lay.children].filter(e=>e.dataset&&e.dataset.d!=null);if(mk.length)lay.insertBefore(g,mk[mk.length-1].nextSibling);else lay.appendChild(g)}
+ if(ui.screen==='street'){delete g.dataset.d;if(g.nextSibling)lay.appendChild(g);return}
+ g.dataset.d=(x+y).toFixed(3);sortLay()}
+let mioAnim=0;
+function mioPlace(t,anim,fast){const prev=ui.mio;ui.mio=t;const id=++mioAnim;
+ if(!anim||!prev||RM){mioSet(t[0],t[1]);return Promise.resolve()}
+ const p=iso(t[0],t[1],OYS[ui.screen]),pp=iso(prev[0],prev[1],OYS[ui.screen]);
+ if(Math.hypot(p[0]-pp[0],p[1]-pp[1])<=2){mioSet(t[0],t[1]);return Promise.resolve()}
+ $('mioFlip').setAttribute('transform',p[0]<pp[0]-2?'scale(-1,1)':'');
+ const dur=Math.min(900,Math.max(450,Math.hypot(p[0]-pp[0],p[1]-pp[1])*3.2))*(fast?.55:1),t0=performance.now();
+ return new Promise(res=>{const step=now=>{if(id!==mioAnim){res();return}const k=Math.min(1,(now-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;mioSet(prev[0]+(t[0]-prev[0])*e,prev[1]+(t[1]-prev[1])*e);if(k<1)requestAnimationFrame(step);else res()};requestAnimationFrame(step)})}
+/* ---------------- Anzeige ---------------- */
+const stockBar=()=>`<div class="bar b9" id="sbar">${ITK.map(k=>`<div class="it" data-stock="${k}">${ic(k,2)}<span>${S.stock[k]-(ui.pendStock[k]||0)}</span></div>`).join('')}</div>`;
+function render(){checkDay();$('coins').textContent=S.coins-(ui.pendCoins||0);const shop=ui.screen==='shop',street=ui.screen==='street',weide=ui.screen==='weide';
+ $('hdr').className=shop?'':street?'s':'g';$('title').innerHTML=(shop?'Hofladen':street?'Draußen':weide?'Weide':'Garten')+'<small>'+VERSION+'</small>'+(S.test?'<small style="display:inline-block;margin-left:6px;background:#F7D54A;color:#3A2416;padding:1px 5px;border-radius:3px;opacity:1">TEST</small>':'');$('navBtn').textContent=shop?'Hof':'Laden';
+ if(shop&&shopOpen())fillCustomers();
+ $('scene').setAttribute('viewBox',shop?'0 0 390 360':street?'0 0 390 340':'0 0 390 330');$('scene').insertBefore($('mioG'),$('top'));$('lay').innerHTML=shop?shopScene():street?streetScene():weide?weideScene():gardenScene();sortLay();
+ const st=stockBar(),dToday=S.dachs.day===today(),dDone=dToday&&S.dachs.done;
+ if(street){$('below').innerHTML=st+`<p class="hint">${dDone?'Heute hast du dem Dachs schon geholfen. Morgen hat er neue Aufgaben.':`Tippe auf den Dachs. Er braucht Hilfe bei 6 Aufgaben${dToday&&S.dachs.i?` (schon ${S.dachs.i} geschafft)`:''}. Als Dank schenkt er dir einen Korb mit Waren.`}</p><p class="hint small">Die Tür führt zurück in den Laden.</p>`}
+ else if(shop){const nk=ITK.filter(k=>S.stock[k]>=2).length,todo=Object.keys(PR).filter(k=>!isDone(k)).length;
+  $('below').innerHTML=st+`<p class="hint todo"><b>Heute zu tun:</b> ${!shopOpen()?`Versorge zuerst alle Tiere und Pflanzen auf dem Hof (noch ${careLeft().length} von 9, Tür hinten). Dann öffnet der Laden.${dDone?'':' Der Dachs (Tür links) freut sich auch über Hilfe.'}`:S.customers.length?'Bediene die Kunden: Tippe auf einen Kunden.':nk<2?`Im Regal ist zu wenig Ware. Hole Waren vom Hof (Tür hinten)${dDone?'':' oder hilf dem Dachs (Tür links)'}.`:'Gleich kommt der nächste Kunde.'}${!dDone&&S.customers.length?' Der Dachs braucht heute Hilfe.':''}</p><p class="hint small">Tür hinten: Hof · Tür links: Dachs · Bedient: ${S.served} Kunden</p>`}
+ else{$('below').innerHTML=st+`<p class="hint" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${ic('feed',2)}Futter: ${S.futter} &nbsp; ${ic('sack',2)}Dünger: ${S.fert}${S.futter<=0?' · Futter gibt es im Markt (Korb oben).':''}</p>${S.test?'<p class="hint" style="color:#8A5A00">Testmodus ist an: Alles geht sofort wieder, Futter ist nicht nötig.</p>':''}<button type="button" class="big ${weide?'':'b'}" data-go="${weide?'garden':'weide'}" style="width:auto;margin:10px 12px 0">${weide?'← Zurück zum Garten':'Zur Weide mit den Tieren →'}</button><div class="cards">`+(weide?WEIDE:GARDEN).map(k=>{const p=PR[k],dn=isDone(k),pend=(S.prod[k].y||0)>0,s=pend?`einsammeln (${S.prod[k].y})`:dn?'erledigt ✓':p.kind==='tree'?'gießen':isFed(k)?p.verb:'füttern';
+  return `<button type="button" class="card" data-prod="${k}">${ic(p.item,3)}<div><b>${p.name}</b><span>${TOPIC[p.topic]}</span><span class="${pend?'st-reif':dn?'st-reif':'st-durstig'}" style="${pend?'color:#B8651A':''}">${s}</span></div></button>`}).join('')+'</div>'}
+ if(!ui.mio)mioPlace(HOME[ui.screen],false);else mioSet(ui.mio[0],ui.mio[1]);if(shop&&(S.customers.length||ui.leaving.length))custStart()}
+/* ---------------- Fenster ---------------- */
 function openSheet(html,kp,stay){const sh=$('sheet'),old=sh.querySelector('.sbody'),keep=kp&&old&&sh.classList.contains('kpm')?old.scrollTop:0,top0=stay&&!sh.classList.contains('kpm')?sh.scrollTop:0;
  sh.innerHTML=html;addSay(sh);sh.classList.toggle('kpm',!!kp);sh.classList.add('on');$('bd').classList.add('on');
  if(kp){const b=sh.querySelector('.sbody');if(b){b.scrollTop=keep;const i=$('inp');if(i){const br=b.getBoundingClientRect(),ir=i.getBoundingClientRect();if(ir.bottom>br.bottom)b.scrollTop+=ir.bottom-br.bottom+12;else if(ir.top<br.top)b.scrollTop-=br.top-ir.top+12}}}else sh.scrollTop=top0}
-function sayTxt(t){return t.replace(/□/g,' wie viel ').replace(/·/g,' mal ').replace(/ : /g,' geteilt durch ').replace(/−/g,' minus ').replace(/=/g,' gleich ').replace(/\?\s*€/g,' wie viel Euro')}
+function sayTxt(t){return t.replace(/□/g,' wie viel ').replace(/·/g,' mal ').replace(/ : /g,' geteilt durch ').replace(/−/g,' minus ').replace(/=/g,' gleich ').replace(/\?\s*G\b/g,' wie viel Gold').replace(/(\d)\s*G\b/g,'$1 Gold')}
 function sayEl(el){if(!('speechSynthesis' in window))return;const c=el.cloneNode(true);c.querySelectorAll('.say,#inp,.val').forEach(x=>x.remove());const t=sayTxt(c.textContent.replace(/\s+/g,' ').trim());try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.92;const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 function addSay(sh){if(!('speechSynthesis' in window))return;sh.querySelectorAll('.speech,.task').forEach(el=>{if(el.querySelector('.say'))return;const b=document.createElement('button');b.type='button';b.className='say';b.setAttribute('aria-label','Vorlesen');b.textContent='🔊';el.appendChild(b)})}
 function closeSheet(){try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}$('sheet').classList.remove('on');$('bd').classList.remove('on');ui.dlg=null;ui.input='';mioPlace(HOME[ui.screen],true);render()}
-const KP=`<div class="kp">${['1','2','3','⌫','4','5','6',',','7','8','9','0'].map(k=>`<button type="button" data-k="${k}" ${k==='⌫'?'aria-label="Löschen"':''}>${k}</button>`).join('')}</div><button type="button" class="big g" data-k="OK">OK</button>`;
-/* ---------------- Celebrate ---------------- */
-function celebrate(big){const fx=$('fx');const cols=['#E2483D','#F7D54A','#4AA3DF','#6CBF4A','#F28AB2','#8E5BB5','#F08A1C'];
- for(let i=0;i<(big?70:30);i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'%';d.style.background=pick(cols);d.style.animationDelay=(Math.random()*.4)+'s';d.style.animationDuration=(1.2+Math.random()*.9)+'s';d.addEventListener('animationend',()=>d.remove());fx.appendChild(d)}
- if(big)for(let i=0;i<6;i++){const b=document.createElement('div');b.className='ball';b.style.left=(8+i*15+Math.random()*6)+'%';b.style.background=pick(cols);b.style.animationDelay=(Math.random()*.5)+'s';b.addEventListener('animationend',()=>b.remove());fx.appendChild(b)}}
+const KP=`<div class="kp">${['1','2','3','⌫','4','5','6','0','7','8','9',''].map(k=>k?`<button type="button" data-k="${k}" ${k==='⌫'?'aria-label="Löschen"':''}>${k}</button>`:'<span></span>').join('')}</div><button type="button" class="big g" data-k="OK">OK</button>`;
+/* ---------------- Belohnung ---------------- */
+const COLS=['#E2483D','#F7D54A','#4AA3DF','#6CBF4A','#F28AB2','#8E5BB5','#F08A1C'];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let AC=null;
+function ac(){if(S.sound===false)return null;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function tone(f,t0,dur,type,vol){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.16,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+.05)}
+function sfx(k){if(k==='ok'){pick([[784,988,1175],[660,880,1047],[698,880,1047],[880,1109,1319]]).forEach((f,i)=>tone(f,i*.07,.2))}
+ else if(k==='big'){[[523,0,.14],[659,.12,.14],[784,.24,.14],[1047,.36,.55]].forEach(([f,t,d])=>tone(f,t,d,'square',.07));[[784,.36,.55],[659,.36,.55]].forEach(([f,t,d])=>tone(f,t,d,'triangle',.1));[[1319,.95],[1568,1.05],[2093,1.15]].forEach(([f,t])=>tone(f,t,.3,'triangle',.08))}
+ else if(k==='coin'){tone(988,0,.08,'square',.06);tone(1319,.08,.35,'square',.06)}
+ else if(k==='no')tone(196,0,.2,'sine',.12)}
+function fxConf(n){const fx=$('fx');for(let i=0;i<n;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'%';d.style.background=pick(COLS);d.style.animationDelay=(Math.random()*.3)+'s';d.style.animationDuration=(1.1+Math.random()*.9)+'s';d.addEventListener('animationend',()=>d.remove());fx.appendChild(d)}}
+function fxBalloons(n){const fx=$('fx');for(let i=0;i<n;i++){const b=document.createElement('div');b.className='ball';b.style.left=(6+Math.random()*82)+'%';b.style.background=pick(COLS);b.style.animationDelay=(Math.random()*.4)+'s';b.addEventListener('animationend',()=>b.remove());fx.appendChild(b)}}
+function fxStars(n){const fx=$('fx');for(let i=0;i<n;i++){const s=document.createElement('div');s.className='star';s.textContent='★';s.style.left=(5+Math.random()*88)+'%';s.style.top=(35+Math.random()*30)+'%';s.style.color=pick(COLS);s.style.animationDelay=(Math.random()*.3)+'s';s.addEventListener('animationend',()=>s.remove());fx.appendChild(s)}}
+function fxFirework(n){const fx=$('fx');for(let j=0;j<n;j++){const cx=15+Math.random()*70,cy=12+Math.random()*30,col=pick(COLS);for(let i=0;i<18;i++){const a=i/18*Math.PI*2,r=70+Math.random()*40,s=document.createElement('div');s.className='spark';s.style.left=cx+'%';s.style.top=cy+'%';s.style.background=col;s.style.setProperty('--dx',(Math.cos(a)*r).toFixed(0)+'px');s.style.setProperty('--dy',(Math.sin(a)*r).toFixed(0)+'px');s.style.animationDelay=(j*.25)+'s';s.addEventListener('animationend',()=>s.remove());fx.appendChild(s)}}}
+function reward(big){if(big){sfx('big');if(RM){fxConf(20);return}fxFirework(3);fxConf(60);fxBalloons(6)}else{sfx('ok');if(RM){fxConf(10);return}const r=Math.random();if(r<.4)fxConf(28);else if(r<.65)fxStars(10);else if(r<.85)fxBalloons(3);else fxFirework(1)}}
+const celebrate=reward;
 function flyFruits(id,n,fromEl){const r=fromEl?fromEl.getBoundingClientRect():$('scene').getBoundingClientRect();const tgt=$('below').getBoundingClientRect();
  for(let i=0;i<Math.min(n,8);i++){const d=document.createElement('div');d.className='fly';d.innerHTML=ic(id,4);const x=r.left+r.width/2+rnd(-30,30),y=r.top+r.height/2+rnd(-20,20);d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--dx',(tgt.left+60-x)+'px');d.style.setProperty('--dy',(tgt.top+10-y)+'px');d.style.animationDelay=(i*.06)+'s';d.addEventListener('animationend',()=>d.remove());$('fx').appendChild(d)}}
-/* ---------------- Tasks ---------------- */
-function genTask(topic){
- if(topic==='apple'){const a=pick([2,3,4,5,6,7,8,9,10,3,4,6,7,8,9]),b=rnd(1,10);return Math.random()<.5?{t:`${a} · ${b} =`,a:a*b}:{t:`${b} · ${a} =`,a:a*b}}
- if(topic==='cherry'){const a=rnd(2,10),b=rnd(1,10),c=a*b,r=Math.random();if(r<.5)return{t:`${c} : ${a} =`,a:b};if(r<.8)return{t:`${a} · □ = ${c}`,a:b};return{t:`□ : ${a} = ${b}`,a:c}}
- if(topic==='orange'){const r=Math.random();
+function hearts(el,n){if(!el)return;const r=el.getBoundingClientRect();for(let i=0;i<n;i++){const h=document.createElement('div');h.className='heart';h.innerHTML=ic('heart',3);h.style.left=(r.left+r.width/2+rnd(-24,16))+'px';h.style.top=(r.top+r.height*.45+rnd(-10,10))+'px';h.style.setProperty('--dx',rnd(-24,24)+'px');h.style.animationDelay=(i*.12)+'s';h.addEventListener('animationend',()=>h.remove());$('fx').appendChild(h)}}
+/* ---------------- Aufgaben ---------------- */
+function genTask(topic){const L=level();
+ if(topic==='div'){const a=rnd(2,10),b=rnd(1,10),c=a*b,r=Math.random();
+  if(r<.45)return{t:`${c} : ${a} =`,a:b};if(r<.62)return{t:`□ : ${a} = ${b}`,a:c};if(r<.78)return{t:`${a} · □ = ${c}`,a:b};
+  const d=rnd(3,9),q=rnd(2,9),re=rnd(1,d-1);return{t:`${d*q+re} : ${d} = ${q} Rest`,a:re}}
+ if(topic==='k1000'){const r=Math.random();
   if(r<.2){const a=rnd(1,8),b=rnd(1,9-a);return Math.random()<.5?{t:`${a*100} + ${b*100} =`,a:(a+b)*100}:{t:`${(a+b)*100} − ${b*100} =`,a:a*100}}
   if(r<.45){const a=rnd(1,9)*100+rnd(0,9)*10,b=rnd(1,9)*10;return a+b<=1000&&Math.random()<.5?{t:`${a} + ${b} =`,a:a+b}:{t:`${a} − ${Math.min(b,a)} =`,a:a-Math.min(b,a)}}
   if(r<.75){const a=rnd(100,880),b=rnd(11,99);return Math.random()<.5&&a+b<=1000?{t:`${a} + ${b} =`,a:a+b}:{t:`${a+b} − ${b} =`,a:a}}
   if(r<.9){const x=rnd(1,99)*10;return{t:`${x} + □ = 1000`,a:1000-x}}
-  const a=rnd(1,8)*100+rnd(1,9)*10+rnd(1,9),b=rnd(1,Math.floor((999-a)/100))*100;return{t:`${a} + ${b} =`,a:a+b}}
- if(topic==='melon'){const r=rnd(0,6);
+  const a=rnd(1,8)*100+rnd(1,9)*10+rnd(1,9),b=rnd(1,Math.max(1,Math.floor((999-a)/100)))*100;return{t:`${a} + ${b} =`,a:a+b}}
+ if(topic==='len'){const r=rnd(0,6);
+  if(r===0){const m=rnd(1,9);return{t:`${m} m = □ cm`,a:m*100}}
+  if(r===1){const m=rnd(1,5),c=rnd(1,9)*10;return{t:`${m} m ${c} cm = □ cm`,a:m*100+c}}
+  if(r===2){const m=rnd(1,5),c=rnd(1,9)*10;return{t:`${m*100+c} cm = ${m} m □ cm`,a:c}}
+  if(r===3){const c=rnd(1,9)*10+pick([0,5]);return{t:`${c} cm + □ cm = 1 m`,a:100-c}}
+  if(r===4)return pick([{t:'1 km = □ m',a:1000},{t:'½ m = □ cm',a:50},{t:'¼ m = □ cm',a:25}]);
+  if(r===5){const k=rnd(2,5),c=pick([10,20,25,50]);return{t:`${k} · ${c} cm = □ cm`,a:k*c}}
+  const m=rnd(1,9)*100;return{t:`${m} m + □ m = 1 km`,a:1000-m}}
+ if(topic==='weight'){const r=rnd(0,6);
   if(r===0)return{t:'1 kg = □ g',a:1000};if(r===1)return pick([{t:'½ kg = □ g',a:500},{t:'¼ kg = □ g',a:250},{t:'¾ kg = □ g',a:750}]);
   if(r===2){const g=rnd(1,9)*100;return{t:`${g} g + □ g = 1 kg`,a:1000-g}}
   if(r===3){const k=rnd(2,5);return{t:`${k} kg = □ g`,a:k*1000}}
   if(r===4){const k=rnd(2,5),g=pick([100,200,250]);return{t:`${k} · ${g} g = □ g`,a:k*g}}
   if(r===5){const g=pick([200,250,500,100]);return{t:`1000 g : ${g} g =`,a:1000/g}}
-  const a=rnd(1,8)*100,b=rnd(1,9-a/100)*100;return{t:`${a} g + ${b} g = □ g`,a:a+b}}}
+  const a=rnd(1,8)*100,b=rnd(1,9-a/100)*100;return{t:`${a} g + ${b} g = □ g`,a:a+b}}
+ if(topic==='time'){const st=L===1?15:5,h=rnd(1,11),m=st*rnd(1,60/st-1),r=Math.random();
+  if(r<.3)return{t:`${h} Uhr und □ Minuten`,a:m,clock:[h,m]};
+  if(r<.55)return{t:`Bis ${h+1} Uhr sind es □ Minuten`,a:60-m,clock:[h,m]};
+  if(r<.8){const dur=pick(L===1?[15,30,45]:[10,20,25,35,40,50]),H=rnd(8,16),M=st*rnd(0,60/st-1),tot=H*60+M+dur;return{t:`Von ${H}:${pad(M)} bis ${Math.floor(tot/60)}:${pad(tot%60)} Uhr sind es □ Minuten`,a:dur}}
+  const H=rnd(1,2),M=pick([15,30,45,10,20]);return pick([{t:`${H} Std. ${M} Min. = □ Min.`,a:H*60+M},{t:`${H} Std. = □ Min.`,a:H*60}])}
+ return{t:'2 · 3 =',a:6}}
 function safeTask(topic){for(let i=0;i<20;i++){const t=genTask(topic);if(Number.isFinite(t.a)&&t.a>=0)return t}return{t:'2 · 3 =',a:6}}
-/* ---------------- Watering ---------------- */
-function startWater(k){const tasks=[];const seen=new Set();while(tasks.length<8){const t=safeTask(k);if(seen.has(t.t)&&tasks.length<7)continue;seen.add(t.t);tasks.push(Object.assign(t,{first:true}))}
- ui.dlg={type:'water',k,queue:tasks,done:0,firstOk:0,fb:'',fbc:'',fert:S.fert>0};ui.input='';renderWater()}
-function renderWater(){const d=ui.dlg,t=d.queue[0];const dots=Array.from({length:8},(_,i)=>`<i class="${i<d.done?'d':i===d.done?'c':''}"></i>`).join('');
- const box=`<span class="val active" id="inp">${ui.input||'&nbsp;'}</span>`;const txt=t.t.includes('□')?t.t.replace('□',box):t.t+' '+box;
- openSheet(`<div class="sbody"><div class="shead"><h2>${PLANTS[d.k].name} gießen · ${PLANTS[d.k].topic}</h2><button type="button" class="x" data-act="close" aria-label="Schließen">✕</button></div><div class="dots">${dots}</div><div class="task">${txt}</div>${S.fert>0?`<button type="button" class="fert ${d.fert?'on':''}" data-act="fert">${ic('sack',3)}<span>${d.fert?`Dünger wird eingesetzt: +${d.k==='melon'?'1 Melone':'3 '+FR[PLANTS[d.k].fruit].pl} ✓`:`Dünger einsetzen? (+${d.k==='melon'?'1 Melone':'3 Früchte'}, noch ${S.fert})`}</span></button>`:''}</div><div class="sfoot"><p class="fb ${d.fbc}" id="fb">${d.fb||'&nbsp;'}</p>${KP}</div>`,true)}
-function answerWater(){const d=ui.dlg,t=d.queue[0],v=parseNum(ui.input);if(!ui.input)return;
- if(t.first&&!t.rec){t.rec=1;rec('w_'+d.k,Math.abs(v-t.a)<1e-9,t.t.includes('□')?t.t:t.t+' □',t.a,ui.input)}
- if(Math.abs(v-t.a)<1e-9){d.queue.shift();d.done++;if(t.first)d.firstOk++;d.fb=pick(['Richtig!','Super!','Genau!','Klasse!']);d.fbc='ok'}
- else{const shown=t.t.includes('□')?t.t.replace('□',t.a):t.t+' '+t.a;d.fb=`Nicht ganz: ${shown}. Die Aufgabe kommt gleich nochmal.`;d.fbc='no';t.first=false;d.queue.push(d.queue.shift())}
- ui.input='';if(d.done>=8)finishWater();else renderWater()}
-function finishWater(){const d=ui.dlg,k=d.k,pl=S.plants[k];let y=k==='melon'?(d.firstOk>=7?2:1):Math.max(3,d.firstOk);
- let fUsed=false;if(d.fert&&S.fert>0){y+=k==='melon'?1:3;S.fert--;fUsed=true}const wasOpen=shopOpen();pl.s='reif';pl.y=y;pl.w=today();save();const nowOpen=!wasOpen&&shopOpen();celebrate(nowOpen);
- openSheet(`<div class="done-msg"><h2 style="font-family:var(--px);margin:0 0 6px">Gegossen!</h2><div style="display:flex;justify-content:center">${ic(PLANTS[k].fruit,6)}</div><p style="font-weight:800">${d.firstOk} von 8 sofort richtig. ${k==='melon'?'An der Melonenpflanze':'Am '+PLANTS[k].name} sind ${k==='melon'?y+' Melone'+(y>1?'n':''):y+' '+FR[PLANTS[k].fruit].pl} gewachsen.</p>${fUsed?`<p style="font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px">${ic('sack',3)}Dünger hat gewirkt: +${k==='melon'?'1 Melone':'3 '+FR[PLANTS[k].fruit].pl} extra!</p>`:''}<p class="small">Tippe auf den Kübel, um zu ernten.</p>${nowOpen?'<p style="font-weight:800;color:#2E6B2C">Alle gepflanzten Kübel gegossen: Der Laden hat jetzt geöffnet!</p>':shopOpen()?'':`<p class="small">Noch ${plantedKeys().length-wateredToday()} Kübel gießen, dann öffnet der Laden.</p>`}</div><button type="button" class="big g" data-act="close">Weiter</button>`);ui.dlg={type:'info'}}
-function harvest(k,el){const pl=S.plants[k];const n=pl.y;if(k==='melon')S.stock.melonG+=n*1000;else S.stock[PLANTS[k].fruit]+=n;pl.y=0;pl.s=S.test?'durstig':'waechst';save();flyFruits(PLANTS[k].fruit,k==='melon'?n:n,el);toast((k==='melon'?`${n} Melone${n>1?'n':''} geerntet`:`${n} ${FR[PLANTS[k].fruit].pl} geerntet`)+(S.test?' (Testmodus)':''));render()}
-/* ---------------- Kassenzettel ---------------- */
-function startSale(who){const c=S.customers.find(x=>x.who===who);if(!c)return;const steps=[];
- for(const it of c.items){if(it.f==='melon')steps.push({kind:'melon',it,a:r2(it.g/1000*MELON_KG)});else steps.push({kind:'item',it,a:r2(it.q*FR[it.f].price)})}
- if(steps.length>1){if(level()>=2&&Math.random()<.4){const T=c.total;let xs=[];for(let x=Math.max(1,Math.round(T)-3);x<=Math.round(T)+3;x++)if(Math.abs(x-T)>=.5)xs.push(x);const x=pick(xs);steps.push({kind:'est',x,more:T>x,rnd:steps.map(t=>Math.round(t.a))})}steps.push({kind:'sum',a:c.total})}if(c.pay>c.total)steps.push({kind:'change',a:r2(c.pay-c.total)});
- steps.forEach(s=>{s.tries=0;s.val=null;s.state='idle'});ui.dlg={type:'sale',c,steps,idx:0,fb:'',fbc:''};ui.input='';renderSale()}
-const showPrices=()=>S.pricesAlways||level()===1;
-const TAFEL=()=>`<div class="tafel" aria-label="Preistafel"><span>${ic('apple',2)}${eur2(FR.apple.price)}</span><span>${ic('cherry',2)}${eur2(FR.cherry.price)}</span><span>${ic('orange',2)}${eur2(FR.orange.price)}</span><span>${ic('melon',2)}1 kg ${eur2(MELON_KG)}</span>${S.deco.regal?`<span>${ic('straw',2)}${eur2(FR.straw.price)}</span>`:''}</div>`;
-function rowHTML(s,i,d){if(s.kind==='est'){const act=i===d.idx;return `<div class="row" style="flex-wrap:wrap;row-gap:6px"><span class="lab" style="font-size:15px">Überschlage: mehr oder weniger als ${eur(s.x)}?</span>${act?'<span class="estb"><button type="button" data-est="1">mehr</button><button type="button" data-est="0">weniger</button></span>':s.val?`<span class="estv ${s.state==='shown'?'sh':''}">${s.val}${s.state==='done'?' ✓':''}</span>`:''}</div>`}
- const active=i===d.idx;const cls=s.state==='done'?'done':s.state==='shown'?'shown':active?'active':'';
- const v=s.val!=null?eur2(s.val)+(s.state==='done'?' ✓':''):active?(ui.input?dispInp():'&nbsp;'):'&nbsp;';const val=`<span class="val ${cls}" ${active?'id="inp"':''}>${v}</span>`;
- if(s.kind==='item')return `<div class="row">${ic(s.it.f,3)}<span class="lab">${s.it.q} ×</span>${showPrices()?`<span class="chip">${eur2(FR[s.it.f].price)}</span>`:`<span class="chip q">? €</span>`}<span class="lab">=</span>${val}</div>`;
- if(s.kind==='melon')return `<div class="row">${ic('melon',3)}<span class="lab">${s.it.g} g =</span>${active?`<button type="button" class="cut" data-act="melon">Schneiden</button>`:''}${val}</div>`;
- if(s.kind==='sum')return `<div class="row sum"><span class="lab">Zusammen =</span>${val}</div>`;
- return `<div class="row"><span class="lab">Rückgeld ${eur2(d.c.pay)} − ${i<=d.idx?eur2(d.c.total):'?'} =</span>${val}</div>`}
-function renderSale(){const d=ui.dlg,c=d.c,p=PEOPLE[c.who];
- openSheet(`<div class="sbody"><div class="shead"><h2 style="color:#2E6B2C">${p.name}</h2><button type="button" class="x" data-act="close" aria-label="Schließen">✕</button></div><div class="speech">${ic(p.spr,3)}<p>${orderText(c)}</p></div>${TAFEL()}<div class="zettel">${d.steps.map((s,i)=>rowHTML(s,i,d)).join('')}</div></div><div class="sfoot">${REVBAR()}<p class="fb ${d.fbc}" id="fb">${d.fb||'&nbsp;'}</p>${KP}</div>`,true)}
-function hintFor(s,d){if(s.kind==='item'){const pr=eur(FR[s.it.f].price);if(!showPrices()&&s.tries===1)return `Schau auf die Preistafel: 1 ${FR[s.it.f].n} kostet ${pr}.`;return `Tipp: ${Array(s.it.q).fill(pr).join(' + ')}`}
- if(s.kind==='melon')return 'Tipp: Tippe auf „Schneiden“, dann hilft dir die Waage.';if(s.kind==='sum')return 'Tipp: Zähle alle Preise auf dem Zettel zusammen.';
- return `Tipp: Rechne von ${eur(d.c.total)} hoch bis ${eur(d.c.pay)}.`}
-function answerSale(){const d=ui.dlg,s=d.steps[d.idx];if(!ui.input||s.kind==='est')return;const v=inVal();
- if(s.tries===0)rec(s.kind,Math.abs(v-s.a)<.001,stepQ(s,d),fmtA(s.a)+' €',fmtA(v)+' €');
- if(Math.abs(v-s.a)<.001){s.val=s.a;s.state='done';d.fb=pick(['Richtig!','Super!','Stimmt genau!']);d.fbc='ok';nextStep()}
- else{s.tries++;if(s.tries>=3){s.val=s.a;s.state='shown';d.fb=`Das wären ${eur(s.a)}. Weiter geht's!`;d.fbc='no';nextStep()}else{d.fb=s.tries===1&&(showPrices()||s.kind!=='item')?'Hmm, rechne nochmal nach.':hintFor(s,d);d.fbc='no';ui.input='';renderSale();const el=$('inp');if(el)el.classList.add('shake')}}}
-function stepQ(s,d){if(s.kind==='item')return `${s.it.q} × ${eur2(FR[s.it.f].price)} =`;if(s.kind==='sum')return 'Zusammen: '+d.steps.filter(x=>x.kind==='item'||x.kind==='melon'||x.kind==='buy').map(x=>eur2(x.a)).join(' + ');if(s.kind==='change')return d.c?`${eur2(d.c.pay)} − ${eur2(d.c.total)} =`:`${eur2(s.pay)} − ${eur2(s.total)} =`;if(s.kind==='buy')return `${qf(s.q)} × ${eur2(s.price)} =`;return s.kind}
-function answerEst(more){const d=ui.dlg,s=d.steps[d.idx];if(!s||s.kind!=='est')return;const ok=more===s.more;rec('est',ok,`Mehr oder weniger als ${eur(s.x)}?`,s.more?'mehr':'weniger',more?'mehr':'weniger');
- s.val=s.more?'mehr':'weniger';if(ok){s.state='done';d.fb=pick(['Gut überschlagen!','Richtig geschätzt!','Genau!'])+' Jetzt rechne genau.';d.fbc='ok'}else{s.state='shown';d.fb=`Gerundet: ${s.rnd.map(x=>x+' €').join(' + ')} = ${s.rnd.reduce((a,b)=>a+b,0)} €, also ${s.more?'mehr':'weniger'} als ${eur(s.x)}.`;d.fbc='no'}nextStep()}
-function nextStep(){const d=ui.dlg;ui.input='';d.idx++;if(d.idx>=d.steps.length)finishSale();else renderSale()}
-function finishSale(){const d=ui.dlg,c=d.c;for(const it of c.items){if(it.f==='melon')S.stock.melonG-=it.g;else S.stock[it.f]-=it.q}
- const L0=level();S.coins=r2(S.coins+c.total);S.served++;S.customers=S.customers.filter(x=>x!==c);S.recent=[c.who].concat((S.recent||[]).filter(w=>w!==c.who)).slice(0,4);save();celebrate(true);
- openSheet(`<div class="done-msg"><div style="display:flex;justify-content:center">${ic(PEOPLE[c.who].spr,5)}</div><h2 style="font-family:var(--px);font-size:24px;margin:8px 0">${pick(PEOPLE[c.who].joy.concat(JOY))}</h2>${c.pay>c.total?`<p style="font-weight:800;margin:0 0 6px">Und das Rückgeld stimmt auch!</p>`:''}<div class="plus">+ ${eur(c.total)}</div><p class="small">${PEOPLE[c.who].name} geht glücklich nach Hause.</p>${L0===1&&level()===2&&!S.pricesAlways?'<p style="font-weight:800">Neu: Ab jetzt liest du die Preise selbst von der Preistafel ab!</p>':''}</div><button type="button" class="big g" data-act="close">Weiter</button>`);ui.dlg={type:'info'}}
-/* ---------------- Melone ---------------- */
-function startMelon(){const d=ui.dlg,s=d.steps[d.idx],g=s.it.g;const piece=s.it.p?s.it.p:1000%g===0?g:(g%250===0?250:(g%200===0?200:100));const n=1000/piece,k=g/piece,pp=r2(MELON_KG/n);
- let h;if(n===1)h=[{t:'1 kg kostet',a:MELON_KG,u:'€',hint:['Schau auf die Preistafel.',`Die ganze Melone kostet ${eur(MELON_KG)}.`]}];
- else{h=[{t:`1000 g : ${piece} g =`,a:n,u:'Stücke',hint:[`Wie oft passen ${piece} g in 1000 g?`,`Tipp: Zähle ${piece} g, ${piece*2} g, ${piece*3} g … bis 1000 g.`]},
-  {t:`${MELON_KG} € : ${n} =`,a:pp,u:'€ pro Stück',hint:[`Tipp: Rechne in Cent: ${MELON_KG*100} ct : ${n} = ? ct`,`Tipp: ${n} Stücke müssen zusammen ${eur(MELON_KG)} ergeben.`]}];
-  if(k>1)h.push({t:`${k} × ${eur(pp)} =`,a:r2(k*pp),u:'€',hint:[`Tipp: Rechne in Cent: ${k} × ${Math.round(pp*100)} ct`,`Tipp: ${Array(k).fill(eur(pp)).join(' + ')}`]})}
- d.mel={g,piece,n,k,h,i:0,tries:0};d.mfb='';d.mfbc='';ui.input='';renderMelon()}
-function wholeMelon(){return `<div role="img" aria-label="Ganze Melone, noch nicht geschnitten" style="width:160px;height:160px;display:flex;align-items:center;justify-content:center">${ic('melon',16)}</div>`}
-function melonPie(n,k){const cx=80,cy=80,R=74,r=62,o=[`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#3F8F3A"/><circle cx="${cx}" cy="${cy}" r="${R-6}" fill="#C8E6A0"/>`];
- for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,am=(a0+a1)/2,off=i<k?8:0,ox=cx+off*Math.cos(am),oy=cy+off*Math.sin(am);
-  if(n===1){o.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#F0605A" stroke="#F7D54A" stroke-width="4"/>`);break}
-  o.push(`<path d="M${ox.toFixed(1)} ${oy.toFixed(1)}L${(ox+r*Math.cos(a0)).toFixed(1)} ${(oy+r*Math.sin(a0)).toFixed(1)}A${r} ${r} 0 0 1 ${(ox+r*Math.cos(a1)).toFixed(1)} ${(oy+r*Math.sin(a1)).toFixed(1)}Z" fill="${i<k?'#F0605A':'#F4A3A0'}" stroke="${i<k?'#F7D54A':'#fff'}" stroke-width="${n>6?2:4}"/>`)}
- return `<svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Melone in ${n} Stücke geteilt, ${k} markiert">${o.join('')}</svg>`}
-function renderMelon(){const m=ui.dlg.mel;const cut=m.n===1||m.i>0;
- const rows=m.h.map((h,i)=>{if(i>m.i)return '';const cls=i<m.i?'done':'active';const v=i<m.i?String(h.a).replace('.',','):(ui.input||'&nbsp;');
-  return `<div class="hl"><span>${h.t}</span><span class="val ${cls}" ${i===m.i?'id="inp"':''}>${v}</span><span style="font-size:14px">${h.u}</span></div>`}).join('');
- const say=m.n===1?`Gewünscht: die ganze Melone, 1 kg.`:m.k===1?`Gewünscht: ${m.g} g. Die ganze Melone wiegt 1 kg und kostet ${MELON_KG} €. In wie viele ${m.g}-g-Stücke schneidest du sie?`:`Gewünscht: ${m.g} g, das sind ${m.k} Stücke zu je ${m.piece} g. Die ganze Melone wiegt 1 kg und kostet ${MELON_KG} €. In wie viele ${m.piece}-g-Stücke schneidest du sie?`;
- openSheet(`<div class="sbody"><div class="shead"><h2>Melone schneiden</h2><button type="button" class="x" data-act="back" aria-label="Zurück zum Kassenzettel">‹</button></div>
- <div class="speech">${ic('fox',2)}<p>${say}</p></div>
- <div class="melonbox"><div style="text-align:center"><div style="display:flex;justify-content:center;margin-bottom:-4px">${ic(cut?'slice':'melon',cut?5:6)}</div>${ic('scale',6)}<span class="readout">${cut?m.g:1000} g</span></div>${cut?melonPie(m.n,m.k):wholeMelon()}</div>
- <div class="zettel">${rows}</div></div><div class="sfoot"><p class="fb ${ui.dlg.mfbc||''}" id="fb">${ui.dlg.mfb||'&nbsp;'}</p>${KP}</div>`,true)}
-function answerMelon(){const d=ui.dlg,m=d.mel,h=m.h[m.i];if(!ui.input)return;const v=parseNum(ui.input);
- if(m.tries===0)rec('melon',Math.abs(v-h.a)<.001,h.t,fmtA(h.a)+' '+h.u,ui.input+' '+h.u);
- if(Math.abs(v-h.a)<.001){m.i++;m.tries=0;d.mfb=m.i===1&&m.n>1?'Richtig! Mio schneidet die Melone.':'Richtig!';d.mfbc='ok'}
- else{m.tries++;if(m.tries>=3){m.i++;m.tries=0;d.mfb=`Das wäre ${String(h.a).replace('.',',')}.`;d.mfbc='no'}else{d.mfb=h.hint[m.tries-1];d.mfbc='no'}}
- ui.input='';if(m.i>=m.h.length){const s=d.steps[d.idx];s.val=s.a;s.state='done';d.mel=null;d.mfb='';d.fb='Melonenpreis eingetragen!';d.fbc='ok';nextStep()}else renderMelon()}
-/* ---------------- Großhändler ---------------- */
-const RESERVE=10;
-const treeSum=t=>Object.keys(t).reduce((x,k)=>x+SAPS[k].price,0);
-const qf=q=>String(q).replace('.',',');
-function reserveNeed(cart,trees){const miss=[],{p}=dayPrices();let cost=0;cart=cart||{};trees=trees||{};
- for(const f of ['apple','cherry','orange','melon']){const has=(f==='melon'?S.stock.melonG>=200:S.stock[f]>0)||(cart[f]||0)>0||S.plants[f].p||S.saps[f]||trees[f];if(!has){miss.push(f==='melon'?'eine halbe Melone':FR[f].pl);cost+=f==='melon'?p.melon/2:p[f]}}return{miss,cost:r2(cost)}}
-function reserveMsg(n){return `Denk dran: Du brauchst noch Geld für ${n.miss.length>1?n.miss.slice(0,-1).join(', ')+' und '+n.miss[n.miss.length-1]:n.miss[0]}!`}
-function openWhole(){wholeLeft();ui.dlg={type:'trade',phase:'pick',cart:{apple:0,cherry:0,orange:0,melon:0,straw:0},trees:{}};ui.input='';renderPick()}
-const BACKD={apple:.05,cherry:.1,orange:.1,melon:.5,straw:.2};
-function backPrice(f){return r2(dayPrices().p[f]-BACKD[f])}
-function sellMax(f){return f==='melon'?Math.floor(S.stock.melonG/500)*.5:S.stock[f]}
-function openSellBack(){const d=ui.dlg;d.mode='sell';d.phase='spick';d.sell={apple:0,cherry:0,orange:0,melon:0,straw:0};d.warn='';d.okmsg='';ui.input='';renderSellPick()}
-function sellEmpty(){return !Object.values(ui.dlg.sell).some(v=>v>0)}
-function renderSellPick(){const d=ui.dlg,{p}=dayPrices();
- const rows=FRL().map(f=>{const nm=f==='melon'?'Melone (auch halbe)':f==='straw'?'Erdbeeren (Schalen)':FR[f].pl,step=f==='melon'?.5:1,mx=sellMax(f);
-  return `<div class="qrow">${ic(f,3)}<div class="nm"><b>${nm}</b><span>Herr Dachs zahlt ${f==='melon'?'pro ganze Melone':f==='straw'?'pro Schale':'pro Stück'}:</span><span class="pr">${eur(backPrice(f))}</span><span>Du hast ${f==='melon'?S.stock.melonG+' g':mx}.</span></div><div class="qctl"><div class="qr"><button type="button" class="qbtn" data-s="${f}:-${step}" aria-label="weniger">−</button><span class="qn">${qf(d.sell[f])}</span><button type="button" class="qbtn ${mx>0?'':'lock'}" data-s="${f}:${step}" aria-label="mehr">+</button></div><span class="gain">&nbsp;</span></div></div>`}).join('');
- openSheet(`<div class="shead"><h2>An Herrn Dachs verkaufen</h2><button type="button" class="x" data-act="tbuy" aria-label="Zurück zum Einkauf">‹</button></div><div class="speech">${ic('dachs',3)}<p>Du hast zu viel von etwas? Ich kaufe es dir ab, aber etwas billiger, als ich es selbst verkaufe.</p></div><p style="margin:0 0 4px;font-family:var(--num);font-weight:800;font-size:17px">Du hast ${eur(S.coins)}.</p><p class="fb ${d.warn?'no':'ok'}" id="pickfb" style="margin:0 0 6px">${d.warn||'&nbsp;'}</p>${rows}<button type="button" class="big g" data-act="sbill" ${sellEmpty()?'disabled':''}>Zur Abrechnung</button><button type="button" class="big" data-act="tbuy" style="margin-top:8px">Zurück zum Einkauf</button>`,false,true);if(d.ps!=null){$('sheet').scrollTop=d.ps;d.ps=null}}
-function cartCost(c,t){const{p}=dayPrices();let x=0;for(const f in c)x+=c[f]*p[f];for(const k in t)x+=SAPS[k].price;return r2(x)}
-function tooMuch(){ui.dlg.okmsg='';ui.dlg.warn=`Ohh, das wird zu teuer! Du hast nur ${eur(S.coins)}.`;renderPick();const el=$('pickfb');if(el)el.classList.add('shake')}
-function cartEmpty(){const d=ui.dlg;return !Object.values(d.cart).some(v=>v>0)&&!Object.keys(d.trees).length}
-function renderPick(){const d=ui.dlg,{p,deal}=dayPrices(),L=wholeLeft();
- const rows=FRL().map(f=>{const nm=f==='melon'?'Melone (1 kg, auch halbe)':f==='straw'?'Erdbeeren (Schalen)':FR[f].pl,step=f==='melon'?.5:1;
-  const pf=S.whole.prof[f],unit=f==='melon'?' (1 kg)':'';
-  return `<div class="qrow ${f===deal?'deal':''}">${ic(f,3)}<div class="nm"><b>${nm}${f===deal?' · Angebot!':''}</b><div class="pp"><span class="l">Laden</span><span class="pr">${eur(sellPrice(f))}</span><span class="l">Dachs</span><span class="pr">${eur(p[f])}</span></div>${pf?`<span class="okv">Verdienst: ${eur(r2(sellPrice(f)-p[f]))} ${f==='melon'?'pro ganze Melone':f==='straw'?'pro Schale':'pro Stück'} ✓</span>`:`<button type="button" class="calc" data-prof="${f}">Verdienst ausrechnen</button>`}<span>noch ${qf(L[f]-d.cart[f])} da</span></div><div class="qctl"><div class="qr"><button type="button" class="qbtn" data-q="${f}:-${step}" aria-label="weniger">−</button><span class="qn">${qf(d.cart[f])}</span><button type="button" class="qbtn ${pf?'':'lock'}" data-q="${f}:${step}" aria-label="mehr">+</button></div><span class="gain">${pf&&d.cart[f]>0?'Gewinn = '+eur(r2(d.cart[f]*(sellPrice(f)-p[f]))):'&nbsp;'}</span></div></div>`}).join('');
- const avail=Object.keys(SAPS).filter(k=>!S.plants[k].p&&!S.saps[k]);
- const trees=avail.length?`<h3 class="sec">Bäumchen für deinen Garten</h3><p class="small" style="margin:0 0 6px">Ein Bäumchen trägt jeden Tag gratis Früchte, wenn du es gießt.</p>`+`<p class="small" style="margin:0 0 6px">Ein Bäumchen kannst du kaufen, wenn dir danach noch mindestens ${RESERVE} € für Obst bleiben.</p>`+avail.map(k=>{const need=SAPS[k].price+RESERVE,can=d.trees[k]||S.coins-treeSum(d.trees)-SAPS[k].price>=RESERVE-1e-9;return `<div class="qrow">${ic('sprout',4)}<div class="nm"><b>${SAPS[k].n}</b><span class="pr">${eur(SAPS[k].price)}</span><span>Gießen übt: ${PLANTS[k].topic}</span>${can?'':`<span style="color:#B33A2A">Ab ${eur(need)} Guthaben</span>`}</div><button type="button" class="tb ${d.trees[k]?'on':''} ${can?'':'lock'}" data-tree="${k}" style="${can?'':'opacity:.5'}">${d.trees[k]?'im Korb ✓':'in den Korb'}</button></div>`}).join(''):'';
- const say=!plantedKeys().length&&!Object.keys(S.saps).length?'Guten Tag! Ich habe frisches Obst und Bäumchen. Ein Bäumchen trägt jeden Tag gratis Früchte!':`Guten Tag! Heute besonders günstig: ${deal==='melon'?'Melonen':FR[deal].pl} für ${eur(p[deal])}!`;
- openSheet(`<div class="shead"><h2>Herr Dachs · Großhandel</h2><button type="button" class="x" data-act="close" aria-label="Schließen">✕</button></div><div class="speech">${ic('dachs',3)}<p>${say}</p></div>${(()=>{const n=reserveNeed();return n.miss.length?`<p class="fb no" style="margin:0 0 6px">Im Regal fehlen noch: ${n.miss.join(', ')}.</p>`:''})()}<p class="info">Meine Preise ändern sich jeden Tag. Ist etwas besonders günstig, lohnt es sich, gleich mehr auf Vorrat zu kaufen!</p><p style="margin:0 0 4px;font-family:var(--num);font-weight:800;font-size:17px">Du hast ${eur(S.coins)}.</p><p class="fb ${d.warn?'no':'ok'}" id="pickfb" style="margin:0 0 6px">${d.warn||d.okmsg||'&nbsp;'}</p>${rows}${trees}<button type="button" class="big g" data-act="tbill" ${cartEmpty()?'disabled':''}>Zur Rechnung</button><button type="button" class="big" data-act="tsell" style="margin-top:8px">Obst an Herrn Dachs verkaufen</button>`,false,true);if(d.ps!=null){$('sheet').scrollTop=d.ps;d.ps=null}}
-function startProfit(f){const d=ui.dlg;d.ps=$('sheet').scrollTop;d.phase='profit';d.pf=f;d.ptries=0;d.pfb='';d.pfbc='';ui.input='';renderProfit()}
-function renderProfit(){const d=ui.dlg,f=d.pf,{p}=dayPrices(),one=f==='melon'?'einer Melone':f==='straw'?'einer Schale Erdbeeren':f==='apple'?'einem Apfel':f==='cherry'?'einer Kirsche':'einer Orange';
- openSheet(`<div class="sbody"><div class="shead"><h2>Was verdienst du?</h2><button type="button" class="x" data-act="tpick" aria-label="Zurück zur Auswahl">‹</button></div><div class="speech">${ic(f,5)}<p>Du kaufst bei Herrn Dachs und verkaufst im Laden. Wie viel verdienst du an ${one}?</p></div>
- <div class="zettel"><div class="row"><span class="lab">Laden-Preis</span><span class="val done" style="margin-left:auto">${eur(sellPrice(f))}</span></div><div class="row"><span class="lab">− Dachs-Preis</span><span class="val done" style="margin-left:auto">${eur(p[f])}</span></div><div class="row sum"><span class="lab">Verdienst =</span><span class="val active" id="inp">${ui.input?ui.input+' €':'&nbsp;'}</span></div></div></div>
- <div class="sfoot"><p class="fb ${d.pfbc}" id="fb">${d.pfb||'&nbsp;'}</p>${KP}</div>`,true)}
-function answerProfit(){const d=ui.dlg,f=d.pf,{p}=dayPrices(),a=r2(sellPrice(f)-p[f]);if(!ui.input)return;const v=parseNum(ui.input);
- if(d.ptries===0)rec('profit',Math.abs(v-a)<.001,`${eur2(sellPrice(f))} − ${eur2(p[f])} =`,fmtA(a)+' €',ui.input+' €');
- if(Math.abs(v-a)<.001||d.ptries>=2){const ok=Math.abs(v-a)<.001;S.whole.prof[f]=true;save();d.phase='pick';ui.input='';d.warn='';d.okmsg=(ok?'Richtig! ':'')+`An ${f==='melon'?'jeder Melone':'jedem Stück'} verdienst du ${eur(a)}.`;renderPick();return}
- d.ptries++;d.pfb=d.ptries===1?'Rechne Laden-Preis minus Dachs-Preis.':`Tipp: Rechne von ${eur(p[f])} hoch bis ${eur(sellPrice(f))}.`;d.pfbc='no';ui.input='';renderProfit();const el=$('inp');if(el)el.classList.add('shake')}
-function startBill(){const d=ui.dlg,{p}=dayPrices(),steps=[],sell=d.mode==='sell',src=sell?d.sell:d.cart;for(const f of FRL())if(src[f]>0){const pr=sell?backPrice(f):p[f];steps.push({kind:'buy',f,q:src[f],price:pr,a:r2(src[f]*pr)})}
- if(!sell)for(const k in d.trees)steps.push({kind:'tree',k,a:SAPS[k].price,val:SAPS[k].price,state:'done'});
- const total=r2(steps.reduce((x,s)=>x+s.a,0));if(steps.length>1)steps.push({kind:'sum',a:total});
- if(sell){const notes=[5,10,20,50,100].filter(n=>n>total+1e-9);let pay=notes[0];if(notes.length>1&&pay-total<1&&Math.random()<.5&&S.coins+1e-9>=notes[1]-total)pay=notes[1];if(S.coins+1e-9>=pay-total){steps.push({kind:'change',pay,total,a:r2(pay-total)});d.pay=pay}else d.pay=null}
- steps.forEach(s=>{s.tries=0;if(s.kind!=='tree'){s.val=null;s.state='idle'}});d.phase='bill';d.steps=steps;d.total=total;d.idx=steps.findIndex(s=>s.state!=='done');d.fb='';d.fbc='';ui.input='';if(d.idx<0)finishBill();else renderBill()}
-function billRow(s,i,d){const active=i===d.idx;const cls=s.state==='done'?'done':s.state==='shown'?'shown':active?'active':'';
- const v=s.val!=null?eur2(s.val)+(s.state==='done'&&s.kind!=='tree'?' ✓':''):active?(ui.input?dispInp():'&nbsp;'):'&nbsp;';const val=`<span class="val ${cls}" ${active?'id="inp"':''}>${v}</span>`;
- if(s.kind==='buy')return `<div class="row">${ic(s.f,3)}<span class="lab">${qf(s.q)} ×</span><span class="chip">${eur2(s.price)}</span><span class="lab">=</span>${val}</div>`;
- if(s.kind==='tree')return `<div class="row">${ic('sprout',3)}<span class="lab" style="font-size:15px">${SAPS[s.k].n}</span>${val}</div>`;
- if(s.kind==='change'){const sumDone=d.steps.filter(x=>x.kind!=='change').every(x=>x.state!=='idle');return `<div class="row" style="border-top:2px dashed #C9B48A;padding-top:8px;margin-top:4px">${ic('coin',3)}<span class="lab" style="font-size:15px">Dachs gibt dir</span><span class="chip">${eur2(s.pay)}</span></div><div class="row"><span class="lab">Wechselgeld =</span>${sumDone||active?val:'<span class="val">?</span>'}</div>`}
- return `<div class="row sum"><span class="lab">Zusammen =</span>${val}</div>`}
-function renderBill(){const d=ui.dlg;openSheet(`<div class="sbody"><div class="shead"><h2>${d.mode==='sell'?'Herr Dachs bezahlt dich':'Rechnung von Herrn Dachs'}</h2><button type="button" class="x" data-act="tpick" aria-label="Zurück zur Auswahl">‹</button></div><div class="speech">${ic('dachs',3)}<p>${d.mode==='sell'?(d.pay?`Rechne aus, wie viel Geld du von mir bekommst. Ich bezahle mit ${eur(d.pay)}, du gibst mir das Wechselgeld zurück.`:'Rechne aus, wie viel Geld du von mir bekommst. Du hast gerade kaum Kleingeld, darum zahle ich dir den Betrag passend.'):'Rechne bitte aus, was alles zusammen kostet.'}</p></div><div class="zettel">${d.steps.map((s,i)=>billRow(s,i,d)).join('')}</div></div><div class="sfoot">${REVBAR()}<p class="fb ${d.fbc}" id="fb">${d.fb||'&nbsp;'}</p>${KP}</div>`,true)}
-function answerTrade(){const d=ui.dlg,s=d.steps[d.idx];if(!ui.input)return;const v=inVal();
- if(s.tries===0)rec(s.kind==='buy'?'item':s.kind,Math.abs(v-s.a)<.001,stepQ(s,d),fmtA(s.a)+' €',fmtA(v)+' €');
- if(Math.abs(v-s.a)<.001){s.val=s.a;s.state='done';d.fb=pick(['Richtig!','Super!','Stimmt genau!']);d.fbc='ok'}
- else{s.tries++;if(s.tries>=3){s.val=s.a;s.state='shown';d.fb=`Das wären ${eur(s.a)}.`;d.fbc='no'}else{d.fb=s.tries===1?'Hmm, rechne nochmal nach.':(s.kind==='change'?`Tipp: Rechne von ${eur(s.total)} hoch bis ${eur(s.pay)}.`:s.kind==='buy'?(Number.isInteger(s.q)?`Tipp: ${Array(s.q).fill(eur(s.price)).join(' + ')}`:`Tipp: Eine halbe Melone kostet die Hälfte von ${eur(s.price)}.`):'Tipp: Zähle alle Beträge auf der Rechnung zusammen.');d.fbc='no';ui.input='';renderBill();const el=$('inp');if(el)el.classList.add('shake');return}}
- ui.input='';d.idx=d.steps.findIndex((x,i)=>i>d.idx&&x.state!=='done');if(d.idx<0)finishBill();else renderBill()}
-function finishBill(){const d=ui.dlg,total=d.total;
- if(d.mode==='sell'){const L=wholeLeft();for(const f of ['apple','cherry','orange','straw']){S.stock[f]-=d.sell[f];L[f]+=d.sell[f]}S.stock.melonG=Math.max(0,S.stock.melonG-d.sell.melon*1000);L.melon+=d.sell.melon;S.coins=r2(S.coins+total);save();celebrate(false);
-  openSheet(`<div class="done-msg">${ic('dachs',5)}<h2 style="font-family:var(--px);margin:8px 0">Danke, das nehme ich gern!</h2><p style="font-weight:800;margin:0 0 6px">${d.pay?`Ich gebe dir ${eur(d.pay)}, du gibst mir ${eur(r2(d.pay-total))} zurück.`:'Ich zahle dir den Betrag passend.'}</p><div class="plus">+ ${eur(total)}</div><p style="font-weight:800">Jetzt hast du ${eur(S.coins)}.</p></div><button type="button" class="big g" data-act="close">Weiter</button>`);ui.dlg={type:'info'};return}
- if(total>S.coins+1e-9){openSheet(`<div class="done-msg">${ic('dachs',5)}<h2 style="font-family:var(--px);margin:8px 0">Das reicht leider nicht</h2><p style="font-weight:800">Alles kostet ${eur(total)}, du hast aber nur ${eur(S.coins)}. Nimm etwas weniger.</p></div><button type="button" class="big" data-act="tpick">Zurück zur Auswahl</button>`);d.phase='nomoney';return}
- const L=wholeLeft();S.coins=r2(S.coins-total);for(const f of ['apple','cherry','orange','straw']){S.stock[f]+=d.cart[f]||0;L[f]-=d.cart[f]||0}S.stock.melonG+=d.cart.melon*1000;L.melon-=d.cart.melon;for(const k in d.trees)S.saps[k]=true;save();celebrate(false);
- const nT=Object.keys(d.trees).length;if(d.cart.straw>0){startTime(total,nT,d.cart.straw);return}dachsThanks(total,nT)}
-function dachsThanks(total,nT,extra){openSheet(`<div class="done-msg">${ic('dachs',5)}<h2 style="font-family:var(--px);margin:8px 0">${extra||'Danke für deinen Einkauf!'}</h2><div class="plus" style="color:#B33A2A">− ${eur(total)}</div><p style="font-weight:800">${nT?'Das Bäumchen wartet im Garten. Tippe dort auf den Kübel zum Pflanzen. ':''}Das Obst liegt schon im Regal.</p></div><button type="button" class="big g" data-act="close">Weiter</button>`);ui.dlg={type:'info'}}
 function clockSVG(h,m){const o=['<svg width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="Uhr"><circle cx="66" cy="66" r="62" fill="#FFFDF6" stroke="#3A2416" stroke-width="5"/>'];
  for(let i=0;i<60;i++){const a=i*Math.PI/30,big=i%5===0,r1=big?50:55;o.push(`<line x1="${(66+r1*Math.sin(a)).toFixed(1)}" y1="${(66-r1*Math.cos(a)).toFixed(1)}" x2="${(66+58*Math.sin(a)).toFixed(1)}" y2="${(66-58*Math.cos(a)).toFixed(1)}" stroke="#3A2416" stroke-width="${big?3:1.2}"/>`)}
  for(let i=1;i<=12;i++){const a=i*Math.PI/6;o.push(`<text x="${(66+40*Math.sin(a)).toFixed(1)}" y="${(66-40*Math.cos(a)+5).toFixed(1)}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="14" font-weight="800" fill="#3A2416">${i}</text>`)}
  const ha=((h%12)+m/60)*Math.PI/6,ma=m*Math.PI/30;o.push(`<line x1="66" y1="66" x2="${(66+28*Math.sin(ha)).toFixed(1)}" y2="${(66-28*Math.cos(ha)).toFixed(1)}" stroke="#3A2416" stroke-width="6" stroke-linecap="round"/><line x1="66" y1="66" x2="${(66+46*Math.sin(ma)).toFixed(1)}" y2="${(66-46*Math.cos(ma)).toFixed(1)}" stroke="#C0504A" stroke-width="4" stroke-linecap="round"/><circle cx="66" cy="66" r="5" fill="#3A2416"/></svg>`);return o.join('')}
-function makeTime(){const L=level(),step=L===1?15:5,h=rnd(9,15),m=step*rnd(0,60/step-1);
- if(L>=2&&Math.random()<.3){const H=rnd(1,2),M=pick([10,15,20,30,40,45,50]);return{kind:'conv',t:`Die Erdbeeren sind ${H} Stunde${H>1?'n':''} und ${M} Minuten unterwegs. Wie viele Minuten sind das?`,a:H*60+M,hint:['1 Stunde hat 60 Minuten.',`Tipp: ${Array(H).fill('60').join(' + ')} + ${M}`]}}
- const dur=pick(L===1?[15,30,45,60]:[10,15,20,25,35,40,45,50,55,70,75,90]),tot=h*60+m+dur,H2=Math.floor(tot/60),M2=tot%60;
- return{kind:'span',h,m,t:`Die Uhr zeigt, wie spät es jetzt ist. Die Erdbeeren kommen um ${H2}:${pad(M2)} Uhr. Wie viele Minuten musst du warten?`,a:dur,hint:[`Auf der Uhr ist es jetzt ${h}:${pad(m)} Uhr.`,`Tipp: Rechne von ${h}:${pad(m)} bis zur nächsten vollen Stunde, dann weiter bis ${H2}:${pad(M2)} Uhr.`]}}
-function startTime(total,nT,q){const d=ui.dlg;d.phase='time';d.tm=makeTime();d.tm.tries=0;d.tm.total=total;d.tm.nT=nT;d.tm.q=q;d.fb='';d.fbc='';ui.input='';renderTime()}
-function renderTime(){const d=ui.dlg,t=d.tm;openSheet(`<div class="sbody"><div class="shead"><h2>Erdbeer-Lieferung</h2></div><div class="speech">${ic('dachs',3)}<p>${t.t}</p></div>${t.kind==='span'?`<div style="display:flex;justify-content:center;margin:4px 0 8px">${clockSVG(t.h,t.m)}</div>`:''}<div class="zettel"><div class="row sum"><span class="lab">${t.kind==='span'?'Wartezeit =':'Minuten ='}</span><span class="val active" id="inp">${ui.input?ui.input+' Min.':'&nbsp;'}</span></div></div></div><div class="sfoot"><p class="fb ${d.fbc}" id="fb">${d.fb||'&nbsp;'}</p>${KP}</div>`,true)}
-function answerTime(){const d=ui.dlg,t=d.tm;if(!ui.input)return;const v=parseNum(ui.input),ok=v===t.a;if(t.tries===0)rec('time',ok,t.kind==='span'?`Jetzt ${t.h}:${pad(t.m)} Uhr, Lieferung: ${t.t.match(/um ([0-9:]+)/)[1]} Uhr`:t.t,t.a+' Min.',ui.input+' Min.');
- if(ok||t.tries>=2){celebrate(false);dachsThanks(t.total,t.nT,ok?`Richtig! Die Erdbeeren sind da.`:`Es waren ${t.a} Minuten. Die Erdbeeren sind da.`);return}
- d.fb=t.hint[t.tries];d.fbc='no';t.tries++;ui.input='';renderTime();const el=$('inp');if(el)el.classList.add('shake')}
-/* ---------------- Markt & Einstellungen ---------------- */
-function openMarkt(warn){ui.dlg={type:'markt'};openSheet(`<div class="shead"><h2>Mios Markt</h2><button type="button" class="x" data-act="close" aria-label="Schließen">✕</button></div><p class="small" style="margin-top:0">Du hast ${eur(S.coins)}.</p>${warn?`<p class="fb no shake" style="margin:0 0 8px">${warn}</p>`:''}`+MARKT.map(m=>{const own=!m.cons&&S.deco[m.id];
- return `<div class="mk"><div style="flex:1"><b>${m.name}${m.cons&&S.fert?' ('+S.fert+' da)':''}</b><span>${m.desc}</span>${m.id==='regal'&&!own?`<span style="font-weight:800;margin-top:4px">Gespart: ${eur(Math.min(S.coins,m.price))} von ${eur(m.price)}</span><div class="pbar" style="margin-top:3px"><i style="width:${Math.min(100,S.coins/m.price*100)}%;background:#E05A6A"></i></div>`:''}</div><button type="button" data-buy="${m.id}" ${own||S.coins<m.price?'disabled':''}>${own?'gekauft':eur(m.price)}</button></div>`}).join(''))}
-function buy(id){const m=MARKT.find(x=>x.id===id);if(!m||S.coins<m.price)return;{const need=reserveNeed();if(S.coins-m.price+1e-9<need.cost){openMarkt(reserveMsg(need));return}}S.coins=r2(S.coins-m.price);if(m.cons)S.fert++;else{S.deco[id]=true;toast(id==='regal'?'Das Erdbeer-Regal steht im Laden! Erdbeeren gibt es bei Herrn Dachs.':'Schau es dir draußen vor dem Laden an!')}save();celebrate(false);render();openMarkt()}
+/* ---------------- Hof: Gießen, Füttern, Melken ---------------- */
+function feed(k){if(!S.test){if(S.futter<=0){toast('Kein Futter mehr. Kaufe Futter im Markt (Korb oben).');return}S.futter--}S.prod[k].f=today();save();render();hearts(document.querySelector(`#lay [data-prod="${k}"]`),5);sfx('ok');toast(`Mmh! ${PR[k].art} frisst. Tippe nochmal zum ${PR[k].act}.`)}
+function startCare(k){const p=PR[k],tasks=[],seen=new Set();let g=0;while(tasks.length<4&&g<80){g++;const t=safeTask(p.topic);if(seen.has(t.t))continue;seen.add(t.t);t.first=true;tasks.push(t)}
+ ui.dlg={type:'care',k,queue:tasks,done:0,firstOk:0,fb:'',fbc:'',fert:p.kind==='tree'&&S.fert>0};ui.input='';ui.unit='';renderCare()}
+function renderCare(){const d=ui.dlg,t=d.queue[0],p=PR[d.k];const dots=Array.from({length:4},(_,i)=>`<i class="${i<d.done?'d':i===d.done?'c':''}"></i>`).join('');
+ const bx=`<span class="val active" id="inp">${ui.input||'&nbsp;'}</span>`;const txt=t.t.includes('□')?t.t.replace('□',bx):t.t+' '+bx;
+ openSheet(`<div class="sbody"><div class="shead"><h2>${p.name} ${p.kind==='tree'?'gießen':p.verb} · ${TOPIC[p.topic]}</h2><button type="button" class="x" data-act="close" aria-label="Schließen">✕</button></div><div class="dots">${dots}</div>${t.clock?`<div style="display:flex;justify-content:center;margin-top:8px">${clockSVG(t.clock[0],t.clock[1])}</div>`:''}<div class="task ${t.t.length>16?'long':''}">${txt}${/[½¼¾]/.test(t.t)?'<button type="button" class="finfo" data-act="frac" aria-label="Was bedeutet der Bruch?">i</button>':''}</div>${p.kind==='tree'&&S.fert>0?`<button type="button" class="fert ${d.fert?'on':''}" data-act="fert">${ic('sack',3)}<span>${d.fert?'Dünger wird eingesetzt: +2 extra ✓':`Dünger einsetzen? (+2 Früchte, noch ${S.fert})`}</span></button>`:''}</div><div class="sfoot"><p class="fb ${d.fbc}" id="fb">${d.fb||'&nbsp;'}</p>${KP}</div>`,true)}
+function fracInfo(t){const o=[];
+ if(/½/.test(t))o.push('½ heißt „ein Halb“: Man teilt etwas in 2 gleich große Teile und nimmt 1 davon. Das ist dasselbe wie geteilt durch 2.');
+ if(/¼/.test(t))o.push('¼ heißt „ein Viertel“: Man teilt etwas in 4 gleich große Teile und nimmt 1 davon. Das ist dasselbe wie geteilt durch 4.');
+ if(/¾/.test(t))o.push('¾ heißt „drei Viertel“: Man teilt etwas in 4 gleich große Teile und nimmt 3 davon. Das heißt: Man teilt erst durch 4 und nimmt das Ergebnis dann mal 3.');return o.join(' ')}
+function answerCare(){const d=ui.dlg,t=d.queue[0],v=Number(ui.input);if(!ui.input)return;const ok=v===t.a;
+ if(t.first&&!t.rec){t.rec=1;rec(PR[d.k].topic,ok,t.t.includes('□')?t.t:t.t+' □',t.a,ui.input)}
+ if(ok){d.queue.shift();d.done++;if(t.first)d.firstOk++;d.fb=pick(['Richtig!','Super!','Genau!','Klasse!','Spitze!']);d.fbc='ok';reward(false)}
+ else{const shown=t.t.includes('□')?t.t.replace('□',t.a):t.t+' '+t.a;d.fb=`Nicht ganz: ${shown}. Die Aufgabe kommt gleich nochmal.`;d.fbc='no';t.first=false;d.queue.push(d.queue.shift());sfx('no')}
+ ui.input='';if(d.done>=4)finishCare();else{renderCare();if(!ok){const el=$('inp');if(el)el.classList.add('shake')}}}
+function finishCare(){const d=ui.dlg,k=d.k,p=PR[k];const perfect=d.firstOk===4;let y=perfect?12:10,fU=false;if(d.fert&&S.fert>0&&p.kind==='tree'){y+=2;S.fert--;fU=true}
+ const wasOpen=shopOpen();S.prod[k].d=today();S.prod[k].y=(S.prod[k].y||0)+y;save();reward(true);const nowOpen=!wasOpen&&shopOpen(),nLeft=careLeft().length;
+ openSheet(`<div class="done-msg"><h2 style="font-family:var(--px);margin:0 0 6px">${p.done}</h2><div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:6px 0">${Array(y).fill(ic(p.item,3)).join('')}</div><p style="font-weight:800">${perfect?'Alles sofort richtig – 2 extra als Bonus!':'Geschafft!'} Du bekommst ${y} ${IT[p.item].pl}.</p>${fU?`<p style="font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px">${ic('sack',3)}Dünger hat gewirkt: +2 extra!</p>`:''}${nowOpen?'<p style="font-weight:800;color:#2E6B2C">Alle Tiere und Pflanzen sind versorgt: Der Laden hat jetzt geöffnet!</p>':wasOpen?'':`<p class="small">Noch ${nLeft} versorgen, dann öffnet der Laden.</p>`}</div><p class="small">Die Ernte liegt jetzt als Haufen bereit. Tippe darauf, um sie einzusammeln.</p><button type="button" class="big g" data-act="close">Weiter</button>`);ui.dlg={type:'info'}}
+function collect(k){const y=S.prod[k].y||0;if(!y)return;const p=PR[k];ui.pendStock[p.item]=(ui.pendStock[p.item]||0)+y;S.stock[p.item]+=y;S.prod[k].y=0;save();render();collectFx({k,y});toast(`${y} ${IT[p.item].pl} eingesammelt!`)}
+function updSlot(k,pop){const el=document.querySelector(`#sbar [data-stock="${k}"]`);if(!el)return;el.querySelector('span').textContent=S.stock[k]-(ui.pendStock[k]||0);if(pop){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');tone(1500+Math.random()*300,0,.05,'square',.03)}}
+function flyTo(k,n,fromEl){const slot=document.querySelector(`#sbar [data-stock="${k}"]`);if(!slot||RM||!n){ui.pendStock[k]=0;updSlot(k);return}
+ const r=fromEl?fromEl.getBoundingClientRect():$('scene').getBoundingClientRect(),t=slot.getBoundingClientRect(),shown=Math.min(n,12);let left=n;
+ const fin=add=>{add=Math.min(add,left);left-=add;ui.pendStock[k]=Math.max(0,(ui.pendStock[k]||0)-add);updSlot(k,true)};
+ for(let i=0;i<shown;i++){const add=Math.round(n*(i+1)/shown)-Math.round(n*i/shown),d=document.createElement('div');d.className='fly2';d.innerHTML=ic(k,3);const x=r.left+r.width/2+rnd(-22,22),y=r.top+r.height*.4+rnd(-14,14);
+  d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--dx',(t.left+8-x)+'px');d.style.setProperty('--dy',(t.top+t.height/2-10-y)+'px');d.style.animationDelay=(i*.08)+'s';let done=false;
+  const end=()=>{if(done)return;done=true;d.remove();fin(add)};d.addEventListener('animationend',end);d.addEventListener('animationcancel',end);$('fx').appendChild(d)}}
+function collectFx(cl){const el=document.querySelector(`#lay [data-prod="${cl.k}"]`);flyTo(PR[cl.k].item,cl.y,el);if(PR[cl.k].kind==='animal')hearts(el,6);sfx('coin')}
+/* ---------------- Laden: Kassenzettel ---------------- */
+const showPrices=()=>S.pricesAlways||level()===1;
+const TAFEL=()=>`<div class="tafel t9" aria-label="Preistafel">${ITK.map(k=>`<span>${ic(k,2)}${IT[k].price} G</span>`).join('')}</div>`;
+function startSale(who){const c=S.customers.find(x=>x.who===who);if(!c)return;const steps=c.items.map(it=>({kind:'item',it,a:it.q*IT[it.f].price}));
+ if(steps.length>1){if(level()>=2&&Math.random()<.4){const T=c.total,R=steps.map(s=>Math.round(s.a/10)*10),RS=R.reduce((a,b)=>a+b,0),xs=[];for(let x=Math.max(10,Math.floor((T-40)/10)*10);x<=T+40;x+=10)if(Math.abs(x-T)>=6&&RS!==x&&(T>x)===(RS>x))xs.push(x);if(xs.length){const x=pick(xs);steps.push({kind:'est',x,more:T>x,rnd:R})}}steps.push({kind:'sum',a:c.total})}
+ if(c.pay>c.total)steps.push({kind:'change',a:c.pay-c.total});
+ steps.forEach(s=>{s.tries=0;s.val=null;s.state='idle'});ui.dlg={type:'sale',c,steps,idx:0,fb:'',fbc:''};ui.input='';ui.unit='G';renderSale()}
+function rowHTML(s,i,d){const act=i===d.idx;
+ if(s.kind==='est')return `<div class="row" style="flex-wrap:wrap;row-gap:6px"><span class="lab" style="font-size:15px">Überschlage: mehr oder weniger als ${geld(s.x)}?</span>${act?'<span class="estb"><button type="button" data-est="1">mehr</button><button type="button" data-est="0">weniger</button></span>':s.val?`<span class="estv ${s.state==='shown'?'sh':''}">${s.val}${s.state==='done'?' ✓':''}</span>`:''}</div>`;
+ const cls=s.state==='done'?'done':s.state==='shown'?'shown':act?'active':'';
+ const v=s.val!=null?geld(s.val)+(s.state==='done'?' ✓':''):act?dispInp():'&nbsp;';const val=`<span class="val ${cls}" ${act?'id="inp"':''}>${v}</span>`;
+ if(s.kind==='item')return `<div class="row">${ic(s.it.f,3)}<span class="lab">${s.it.q} ×</span>${showPrices()?`<span class="chip">${geld(IT[s.it.f].price)}</span>`:'<span class="chip q">? G</span>'}<span class="lab">=</span>${val}</div>`;
+ if(s.kind==='sum')return `<div class="row sum"><span class="lab">Zusammen =</span>${val}</div>`;
+ return `<div class="row"><span class="lab">Rückgeld ${d.c.pay} − ${i<=d.idx?d.c.total:'?'} =</span>${val}</div>`}
+function renderSale(){const d=ui.dlg,c=d.c,p=PEOPLE[c.who];
+ openSheet(`<div class="sbody"><div class="shead"><h2 style="color:#2E6B2C">${p.name}</h2><button type="button" class="x" data-act="close" aria-label="Schließen">✕</button></div><div class="speech">${ic(p.spr,3)}<p>${orderText(c)}</p></div>${showPrices()?'':TAFEL()}<div class="zettel">${d.steps.map((s,i)=>rowHTML(s,i,d)).join('')}</div></div><div class="sfoot"><p class="fb ${d.fbc}" id="fb">${d.fb||'&nbsp;'}</p>${KP}</div>`,true)}
+function hintFor(s,d){if(s.kind==='item'){const p=IT[s.it.f].price;if(!showPrices()&&s.tries===1)return `Schau auf die Preistafel: 1 ${IT[s.it.f].n} kostet ${geld(p)}.`;return s.tries===1?`Tipp: Denk an die ${p}er-Reihe: ${s.it.q} · ${p}`:`Tipp: ${Array(s.it.q).fill(p).join(' + ')}`}
+ if(s.kind==='sum'){const xs=d.steps.filter(x=>x.kind==='item').map(x=>x.a);return s.tries===1?'Tipp: Rechne erst die Zehner zusammen, dann die Einer.':`Tipp: ${xs.join(' + ')}`}
+ return s.tries===1?`Tipp: Rechne von ${d.c.total} hoch bis ${d.c.pay}.`:`Tipp: Erst von ${d.c.total} bis ${Math.ceil((d.c.total+1)/10)*10}, dann weiter bis ${d.c.pay}.`}
+function stepQ(s,d){if(s.kind==='item')return `${s.it.q} × ${IT[s.it.f].price} =`;if(s.kind==='sum')return 'Zusammen: '+d.steps.filter(x=>x.kind==='item').map(x=>x.a).join(' + ');return `${d.c.pay} − ${d.c.total} =`}
+function answerSale(){const d=ui.dlg,s=d.steps[d.idx];if(!ui.input||s.kind==='est')return;const v=Number(ui.input),ok=v===s.a;
+ if(s.tries===0)rec(s.kind,ok,stepQ(s,d),geld(s.a),geld(v));
+ if(ok){s.val=s.a;s.state='done';d.fb=pick(['Richtig!','Super!','Stimmt genau!','Toll gerechnet!']);d.fbc='ok';reward(false);nextStep()}
+ else{s.tries++;sfx('no');if(s.tries>=3){s.val=s.a;s.state='shown';d.fb=`Das wären ${geld(s.a)}. Weiter geht's!`;d.fbc='no';nextStep()}else{d.fb=hintFor(s,d);d.fbc='no';ui.input='';renderSale();const el=$('inp');if(el)el.classList.add('shake')}}}
+function answerEst(more){const d=ui.dlg,s=d.steps[d.idx];if(!s||s.kind!=='est')return;const ok=more===s.more;rec('est',ok,`Mehr oder weniger als ${geld(s.x)}?`,s.more?'mehr':'weniger',more?'mehr':'weniger');
+ s.val=s.more?'mehr':'weniger';if(ok){s.state='done';d.fb=pick(['Gut überschlagen!','Richtig geschätzt!','Genau!'])+' Jetzt rechne genau.';d.fbc='ok';reward(false)}else{s.state='shown';d.fb=`Gerundet: ${s.rnd.join(' + ')} = ${s.rnd.reduce((a,b)=>a+b,0)}, also ${s.more?'mehr':'weniger'} als ${geld(s.x)}.`;d.fbc='no';sfx('no')}nextStep()}
+function nextStep(){const d=ui.dlg;ui.input='';d.idx++;if(d.idx>=d.steps.length)finishSale();else renderSale()}
+function finishSale(){const d=ui.dlg,c=d.c;for(const it of c.items)S.stock[it.f]=Math.max(0,S.stock[it.f]-it.q);
+ const L0=level();S.coins+=c.total;ui.pendCoins=(ui.pendCoins||0)+c.total;$('coins').textContent=S.coins-ui.pendCoins;S.served++;S.customers=S.customers.filter(x=>x!==c);custLeave(c);S.recent=[c.who].concat((S.recent||[]).filter(w=>w!==c.who)).slice(0,4);save();reward(true);sfx('coin');
+ openSheet(`<div class="done-msg"><div style="display:flex;justify-content:center">${ic(PEOPLE[c.who].spr,5)}</div><h2 style="font-family:var(--px);font-size:24px;margin:8px 0">${pick(PEOPLE[c.who].joy.concat(JOY))}</h2>${c.pay>c.total?`<p style="font-weight:800;margin:0 0 6px">Und das Rückgeld stimmt auch!</p>`:''}<div class="plus">+ ${geld(c.total)}</div><p class="small">${PEOPLE[c.who].name} geht glücklich nach Hause.</p>${L0===1&&level()===2&&!S.pricesAlways?'<p style="font-weight:800">Neu: Ab jetzt liest du die Preise selbst von der Preistafel ab!</p>':''}</div><button type="button" class="big g" data-act="close">Weiter</button>`);ui.dlg={type:'info',coins:{who:c.who,total:c.total}}}
+function flyCoins(total,fromEl){const tgt=$('coins'),kasse=document.querySelector('#lay #kasse');if(!tgt||RM||!total){ui.pendCoins=0;$('coins').textContent=S.coins;return}
+ const r=fromEl?fromEl.getBoundingClientRect():$('scene').getBoundingClientRect(),t=tgt.getBoundingClientRect(),shown=Math.min(12,Math.max(4,Math.round(total/8)));let left=total;
+ const launch=(i,to,add)=>{const d=document.createElement('div');d.className='fly2';d.innerHTML=ic('coin',3);const x=r.left+r.width/2+rnd(-20,20),y=r.top+r.height*.35+rnd(-12,12);d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--dx',(to.left+to.width/2-10-x)+'px');d.style.setProperty('--dy',(to.top+to.height/2-10-y)+'px');d.style.animationDelay=(i*.08)+'s';let done=false;
+  const end=()=>{if(done)return;done=true;d.remove();if(add){add=Math.min(add,left);left-=add;ui.pendCoins=Math.max(0,(ui.pendCoins||0)-add);$('coins').textContent=S.coins-ui.pendCoins;const cb=tgt.parentElement;cb.classList.remove('pop');void cb.offsetWidth;cb.classList.add('pop');tone(1800+Math.random()*400,0,.05,'square',.035)}else tone(2400,0,.06,'triangle',.05)};d.addEventListener('animationend',end);d.addEventListener('animationcancel',end);$('fx').appendChild(d)};
+ for(let i=0;i<shown;i++)launch(i,t,Math.round(total*(i+1)/shown)-Math.round(total*i/shown));
+ if(kasse){const k=kasse.getBoundingClientRect();for(let i=0;i<4;i++)launch(i+.5,k,0)}}
+/* ---------------- Dachs: Tagesauftrag ---------------- */
+const PLACES=['beim Bäcker','am Bahnhof','auf dem Markt','bei Oma Gerda','an der Mühle','beim Förster'];
+function dachsTasks(){const r=srand('auftrag'+today()+'L'+(S.dachs.L||1)),R=(a,b)=>a+Math.floor(r()*(b-a+1)),Pk=a=>a[Math.floor(r()*a.length)],L=S.dachs.L||1,out=[];
+ {const st=L===1?15:5,h=R(8,16),m=st*R(0,60/st-1),dur=Pk(L===1?[15,30,45,60]:[15,20,25,35,40,45,50,55,65,70,75,85]),tot=h*60+m+dur,H=Math.floor(tot/60),M=tot%60;
+  out.push({cat:'time',t:`Ich muss um ${H}:${pad(M)} Uhr ${Pk(PLACES)} sein. Die Uhr zeigt, wie spät es jetzt ist. Wie viele Minuten habe ich noch?`,clock:[h,m],a:dur,u:'Minuten',lab:'Noch',hint:[`Auf der Uhr ist es jetzt ${h}:${pad(m)} Uhr.`,m?`Tipp: Rechne erst bis ${h+1}:00 Uhr, dann weiter bis ${H}:${pad(M)} Uhr.`:`Tipp: Von ${h}:00 bis ${H}:${pad(M)} Uhr.`]})}
+ {const nm=['Käse','Kirschen','Äpfel','Trüffel','Brombeeren','Wolle'].sort(()=>r()-.5),stp=L===1?100:50,a=R(100/stp,400/stp)*stp,b=R(2,450/stp)*stp,kg=r()<.4,c=kg?1000:R(2,300/stp)*stp;
+  out.push({cat:'weight',t:`Ich soll ${a} g ${nm[0]}, ${b} g ${nm[1]} und ${kg?'1 kg':c+' g'} ${nm[2]} in eine Kiste packen. Wie viel wiegt alles zusammen?`,a:a+b+c,u:'g',lab:'Kiste',hint:[kg?'Denk dran: 1 kg = 1000 g.':'Rechne erst die ersten beiden zusammen.',`Tipp: ${a} + ${b} = ${a+b}, dann noch ${c} dazu.`]})}
+ {const a=L===1?R(12,56)*10:R(120,560),b=L===1?R(11,(990-a)/10)*10:R(110,990-a),w=Pk(['Äpfel','Kirschen','Brombeeren','Orangen']);
+  out.push({cat:'k1000',t:`Heute Morgen habe ich ${a} ${w} gepflückt, am Nachmittag noch ${b}. Wie viele sind es zusammen?`,a:a+b,u:w,lab:'Zusammen',hint:['Rechne erst die Hunderter, dann Zehner und Einer.',`Tipp: ${a} + ${Math.floor(b/100)*100} = ${a+Math.floor(b/100)*100}, dann noch ${b%100} dazu.`]})}
+ {const k=R(3,9),per=R(2,9),w=Pk(['Äpfel','Kirschen','Brombeeren','Kokosnüsse','Orangen']);
+  out.push({cat:'div',t:`Ich soll ${k*per} ${w} an ${k} Kinder verteilen. Jedes Kind bekommt gleich viele. Wie viele bekommt jedes Kind?`,a:per,u:w,lab:'Jedes Kind',hint:[`Wie oft passt ${k} in ${k*per}?`,`Tipp: ${k} · □ = ${k*per}`]})}
+ {const a=L===1?R(40,99)*10:R(400,999),b=L===1?R(12,a/10-5)*10:R(120,a-40),w=Pk(['neues Holz','einen Schubkarren','Saatgut','eine Leiter','einen Korb']);
+  out.push({cat:'k1000',t:`In meiner Kasse waren ${a} Gold. Für ${w} bezahle ich ${b} Gold. Wie viel Gold bleibt übrig?`,a:a-b,u:'G',lab:'Übrig',hint:['Rechne zuerst die Hunderter weg.',`Tipp: ${a} − ${Math.floor(b/100)*100} = ${a-Math.floor(b/100)*100}, dann noch ${b%100} weg.`]})}
+ {const v=R(0,3);
+  if(v===0){const m=R(1,4),c=R(1,9)*10;out.push({cat:'len',t:`Für einen Zaun brauche ich ${m} m und ${c} cm Draht. Wie viele Zentimeter sind das?`,a:m*100+c,u:'cm',lab:'Draht',hint:['1 m = 100 cm.',`Tipp: ${m} m = ${m*100} cm, dann noch ${c} cm dazu.`]})}
+  else if(v===1){const k=R(3,9),n=R(3,9);out.push({cat:'mul',t:`In jede Kiste passen ${k} Orangen. Ich habe ${n} Kisten. Wie viele Orangen sind das?`,a:k*n,u:'Orangen',lab:'Orangen',hint:[`Rechne ${n} · ${k}.`,`Tipp: ${Array(n).fill(k).join(' + ')}`]})}
+  else if(v===2){const M=Pk([10,15,20,25,30,40,45,50]);out.push({cat:'time',t:`Die Fahrt zur Stadt dauert 1 Stunde und ${M} Minuten. Wie viele Minuten sind das?`,a:60+M,u:'Minuten',lab:'Fahrt',hint:['1 Stunde hat 60 Minuten.',`Tipp: 60 + ${M}`]})}
+  else{const k=R(2,5),g=Pk([0,250,500]);out.push({cat:'weight',t:`Ein Sack Futter wiegt ${k} kg${g?' und '+g+' g':''}. Wie viele Gramm sind das?`,a:k*1000+g,u:'g',lab:'Sack',hint:['1 kg = 1000 g.',`Tipp: ${k} kg = ${k*1000} g${g?', dann noch '+g+' g dazu':''}.`]})}}
+ return out}
+function dachsBasket(){const r=srand('korb'+today()),ks=ITK.slice().sort(()=>r()-.5).slice(0,3+(r()<.5?1:0)),o={};for(const k of ks)o[k]=2+Math.floor(r()*4);return o}
+function openDachs(){if(S.dachs.day!==today()){S.dachs={day:today(),i:0,firstOk:0,done:false,L:level()};save()}
+ const d=S.dachs;ui.unit='';
+ if(d.done){ui.dlg={type:'info'};openSheet(`<div class="shead"><h2>Der Dachs</h2><button type="button" class="x" data-act="close" aria-label="Schließen">✕</button></div><div class="speech">${ic('dachs',3)}<p>Danke nochmal für deine Hilfe heute! Morgen habe ich neue Aufgaben für dich.</p></div><button type="button" class="big g" data-act="close">Bis morgen!</button>`);return}
+ ui.dlg={type:'info'};openSheet(`<div class="shead"><h2>Der Dachs</h2><button type="button" class="x" data-act="close" aria-label="Schließen">✕</button></div><div class="speech">${ic('dachs',3)}<p>${d.i?`Schön, dass du wieder da bist! Wir haben schon ${d.i} von 6 Aufgaben geschafft.`:'Hallo! Heute habe ich viel zu tun. Hilfst du mir bei 6 Aufgaben? Als Dank bekommst du einen Korb mit Waren für deinen Laden.'}</p></div><div style="display:flex;justify-content:center;margin:6px 0">${ic('sack',6)}</div><button type="button" class="big g" data-act="dstart">${d.i?'Weiter helfen':'Ich helfe dir!'}</button>`)}
+function startDachsTasks(){ui.dlg={type:'dachs',tasks:dachsTasks(),tries:0,fb:'',fbc:''};ui.input='';renderDachs()}
+function renderDachs(){const d=ui.dlg,i=S.dachs.i,t=d.tasks[i];ui.unit=t.u;const dots=Array.from({length:6},(_,j)=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('');
+ openSheet(`<div class="sbody"><div class="shead"><h2>Dem Dachs helfen</h2><button type="button" class="x" data-act="close" aria-label="Schließen">✕</button></div><div class="dots">${dots}</div><div class="speech" style="margin-top:8px">${ic('dachs',3)}<p>${t.t}</p></div>${t.clock?`<div style="display:flex;justify-content:center;margin:2px 0 8px">${clockSVG(t.clock[0],t.clock[1])}</div>`:''}<div class="zettel"><div class="row sum" style="border-top:0;margin-top:0;padding-top:0"><span class="lab">${t.lab} =</span><span class="val active" id="inp">${dispInp()}</span></div></div></div><div class="sfoot"><p class="fb ${d.fbc}" id="fb">${d.fb||'&nbsp;'}</p>${KP}</div>`,true)}
+function answerDachs(){const d=ui.dlg,t=d.tasks[S.dachs.i];if(!ui.input)return;const v=Number(ui.input),ok=v===t.a;
+ if(d.tries===0){rec(t.cat,ok,t.t,t.a+' '+t.u,v+' '+t.u);if(ok)S.dachs.firstOk++}
+ if(ok||d.tries>=2){if(ok){d.fb=pick(['Richtig, danke!','Super, das stimmt!','Genau so!']);d.fbc='ok';reward(false)}else{d.fb=`Es sind ${t.a} ${t.u}. Danke trotzdem!`;d.fbc='no';sfx('no')}
+  S.dachs.i++;d.tries=0;ui.input='';save();if(S.dachs.i>=6)finishDachs();else renderDachs();return}
+ d.fb=t.hint[d.tries];d.fbc='no';d.tries++;ui.input='';sfx('no');renderDachs();const el=$('inp');if(el)el.classList.add('shake')}
+function finishDachs(){const b=dachsBasket();for(const k in b)S.stock[k]+=b[k];S.dachs.done=true;S.dachs.basket=b;save();reward(true);
+ openSheet(`<div class="done-msg">${ic('dachs',5)}<h2 style="font-family:var(--px);margin:8px 0">Vielen Dank für deine Hilfe!</h2><p style="font-weight:800">${S.dachs.firstOk} von 6 sofort richtig. Hier ist dein Dankeskorb:</p><div class="korb">${Object.keys(b).map(k=>`<span>${ic(k,3)}${b[k]} ${b[k]===1?IT[k].n:IT[k].pl}</span>`).join('')}</div><p class="small">Die Waren liegen schon in deinem Laden.</p></div><button type="button" class="big g" data-act="dcollect">Danke, lieber Dachs!</button>`);ui.dlg={type:'info'}}
+function openShopInfo(){const op=shopOpen(),left=careLeft();ui.dlg={type:'info'};
+ openSheet(`<div class="shead"><h2>${op?'Der Laden ist offen':'Der Laden ist geschlossen'}</h2><button type="button" class="x" data-act="close" aria-label="Schließen">✕</button></div><div class="speech">${ic('fox',2)}<p>${op?'Alle Tiere und Pflanzen sind heute versorgt. Jetzt kommen die Kunden!':'Der Laden öffnet erst, wenn heute alle Tiere und Pflanzen versorgt sind: alle Bäume und den Busch gießen, alle Tiere füttern und dann melken, scheren oder streicheln – also überall die Aufgaben lösen.'}</p></div>
+ <div class="cards" style="margin:8px 0">${Object.keys(PR).map(k=>{const dn=S.prod[k].d===today();return `<div class="card" style="border-color:${dn?'#7FAE52':'#D9BF9A'}">${ic(PR[k].item,3)}<div><b>${PR[k].name}</b><span class="${dn?'st-reif':'st-durstig'}">${dn?'versorgt ✓':'noch offen'}</span></div></div>`}).join('')}</div>
+ ${op?'<button type="button" class="big g" data-act="close">Weiter</button>':`<p style="font-weight:800;margin:4px 0">Noch ${left.length} von 9 offen.</p><button type="button" class="big g" data-act="gohof">Zum Hof</button>`}`,false)}
+/* ---------------- Markt ---------------- */
+function applySkin(){const id='mio_'+(S.skin||'1'),src=document.getElementById(id),dst=document.getElementById('fox');if(!src||!dst)return;dst.setAttribute('viewBox',src.getAttribute('viewBox'));let hh=src.innerHTML;const sk=S.skin||'1';if(HAIRDEF[sk]&&S.hair!=null&&HAIRS[S.hair]){hh=hh.split(HAIRDEF[sk][0]).join(HAIRS[S.hair][1]).split(HAIRDEF[sk][1]).join(HAIRS[S.hair][2])}dst.innerHTML=hh;DIMS.fox=DIMS[id];
+ const [w,h]=DIMS[id],k=2.6,u=$('mioUse');if(u){u.setAttribute('width',w*k);u.setAttribute('height',h*k);u.setAttribute('x',-w*k/2);u.setAttribute('y',-h*k+3)}}
+function skinsHTML(){return `<h3 class="sec">Mios Kleiderschrank</h3><p class="small" style="margin:0 0 4px">Jede Kleidung gibt es als Junge und als Mädchen. Such dir aus, was dir gefällt.</p>${HAIRDEF[S.skin]?`<div class="hairs"><b>Haarfarbe:</b><button type="button" class="hs std ${S.hair==null?'on':''}" data-hair="-1">Original</button>${HAIRS.map((h,i)=>`<button type="button" class="hs ${S.hair===i?'on':''}" data-hair="${i}" style="background:${h[1]}" aria-label="${h[0]}"></button>`).join('')}</div>`:''}<div class="skins">${SKINS.map(k=>{const own=S.skins.includes(k.id),on=S.skin===k.id;return `<div class="skin ${on?'on':''}">${ic(on?'fox':'mio_'+k.id,3)}<b>${k.name}</b>${on?'<span class="worn">trägt Mio</span>':own?`<button type="button" data-wear="${k.id}">Anziehen</button>`:`<button type="button" data-skin="${k.id}" ${S.coins<k.price?'disabled':''}>${geld(k.price)}</button>`}</div>`}).join('')}</div>`}
+function openMarkt(){ui.dlg={type:'markt'};openSheet(`<div class="shead"><h2>Mios Markt</h2><button type="button" class="x" data-act="close" aria-label="Schließen">✕</button></div><p class="small" style="margin-top:0">Du hast ${gold(S.coins)}.</p>`+MARKT.map(m=>{const own=!m.cons&&S.deco[m.id];
+ return `<div class="mk">${m.cons?ic(m.id==='futter'?'feed':'sack',3):''}<div style="flex:1"><b>${m.name}${m.cons?` (${S[m.cons]} da)`:''}</b><span>${m.desc}</span></div><button type="button" data-buy="${m.id}" ${own||S.coins<m.price?'disabled':''}>${own?'gekauft':geld(m.price)}</button></div>`}).join('')+skinsHTML(),false,true)}
+function buy(id){const m=MARKT.find(x=>x.id===id);if(!m||S.coins<m.price)return;S.coins-=m.price;if(m.cons){S[m.cons]++;toast(m.id==='futter'?'Futter gekauft. Ab zu den Tieren!':'Dünger gekauft.')}else{if(S.deco[id])return;S.deco[id]=true;toast('Schau es dir draußen vor dem Laden an!')}save();render();sfx('coin');openMarkt()}
+/* ---------------- Einstellungen ---------------- */
 const PWH='kgrcbhdzm0';
 function chk(str){let h1=0xdeadbeef^7,h2=0x41c6ce57^7;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
 function openSettings(conf){ui.dlg={type:'set'};
@@ -583,13 +685,15 @@ function openSettings(conf){ui.dlg={type:'set'};
  const off=S.dayOff||0;
  openSheet(`<div class="shead"><h2>Einstellungen</h2><button type="button" class="x" data-act="close" aria-label="Schließen">✕</button></div>
  <label class="toggle">Preise auf dem Kassenzettel immer vorgeben (leichter)<input type="checkbox" id="priceT" ${S.pricesAlways?'checked':''}></label>
+ <label class="toggle">Töne bei richtigen Antworten<input type="checkbox" id="soundT" ${S.sound!==false?'checked':''}></label>
  <h3 class="sec">Testbereich</h3>
- <label class="toggle">Testmodus: Bäume nach dem Ernten sofort wieder durstig<input type="checkbox" id="testT" ${S.test?'checked':''}></label>
- <div class="mk"><div><b>Geld zuteilen</b><span>Jetzt: ${eur(S.coins)}</span></div><button type="button" data-act="money10">+10 €</button><button type="button" data-act="money50" style="margin-left:6px">+50 €</button></div>
- <div class="mk"><div><b>Nächster Tag</b><span>Neue Preise bei Herrn Dachs, Bäume wieder durstig, Laden wieder zu bis gegossen.${off?` Simuliert: +${off} Tag${off>1?'e':''}.`:''}</span></div><button type="button" data-act="nextday">Weiter</button></div>
+ <label class="toggle">Testmodus: Bäume und Tiere sofort wieder bereit, kein Futter nötig<input type="checkbox" id="testT" ${S.test?'checked':''}></label>
+ <div class="mk"><div><b>Gold zuteilen</b><span>Jetzt: ${geld(S.coins)}</span></div><button type="button" data-act="money50">+50</button></div>
+ <div class="mk"><div><b>Nächster Tag</b><span>Bäume und Tiere wieder bereit, neue Aufgaben beim Dachs.${off?` Simuliert: +${off} Tag(e).`:''}</span></div><button type="button" data-act="nextday">+1 Tag</button></div>
  ${off?`<div class="mk"><div><b>Echtes Datum</b><span>Simulierte Tage zurücksetzen.</span></div><button type="button" data-act="realday">Zurück</button></div>`:''}
- <div class="mk"><div><b>Alle Kübel bepflanzen</b><span>Pflanzt alle vier Bäume sofort.</span></div><button type="button" data-act="plantall">Pflanzen</button></div>
- <div class="mk"><div><b>Obst auffüllen</b><span>+10 Äpfel, Kirschen, Orangen und 1 Melone.</span></div><button type="button" data-act="fillstock">Auffüllen</button></div>
+ <div class="mk"><div><b>Waren auffüllen</b><span>+5 von jeder Ware und +5 Futter.</span></div><button type="button" data-act="fillstock">Auffüllen</button></div>
+ <div class="mk"><div><b>Kunden kommen lassen</b><span>Öffnet den Laden heute zum Testen und schickt neue Kunden herein.</span></div><button type="button" data-act="kunden">Los</button></div>
+ <div class="mk"><div><b>Dachs-Auftrag neu</b><span>Den heutigen Auftrag nochmal von vorn.</span></div><button type="button" data-act="dachsreset">Neu</button></div>
  ${statsHTML()}
  <h3 class="sec">Spielstand sichern</h3><div class="bk"><p class="small" style="margin-top:0">Der Spielstand liegt nur auf diesem Gerät. Mit dem Sicherungscode kannst du ihn aufheben oder auf ein anderes Gerät übertragen.</p>
  <div class="row2"><button type="button" data-act="bkshow">Code anzeigen</button><button type="button" data-act="bkfile">Als Datei speichern</button></div>
@@ -597,7 +701,7 @@ function openSettings(conf){ui.dlg={type:'set'};
  <p class="small" style="margin:6px 0 4px">Spielstand laden (ersetzt den aktuellen Stand):</p><textarea id="bkin" placeholder="Sicherungscode hier einfügen"></textarea>
  <div class="row2"><button type="button" data-act="${ui.bkc?'bkload2':'bkload1'}">${ui.bkc?'Wirklich ersetzen?':'Code laden'}</button><label style="font-weight:800;padding:8px 10px;border:2px solid #8B5A33;border-radius:4px;background:#F1DCC0">Datei laden<input type="file" id="bkf" accept=".txt,text/plain" style="display:none"></label></div><p class="fb" id="bkfb">${ui.bkmsg||'&nbsp;'}</p></div>
  <p class="small">Es gibt kein Konto und es werden keine Daten gesendet.</p>
- <button type="button" class="danger" data-act="${conf?'reset2':'reset1'}">${conf?'Wirklich alles löschen?':'Spielstand zurücksetzen'}</button><p class="small">Version ${VERSION}</p>`)}
+ <button type="button" class="danger" data-act="${conf?'reset2':'reset1'}">${conf?'Wirklich alles löschen?':'Spielstand zurücksetzen'}</button><p class="small">Version ${VERSION}</p>`,false,true)}
 function statsHTML(){const st=S.stats||{},ks=Object.keys(CATS).filter(k=>st[k]&&st[k].t);const a=histAcc();
  const rows=ks.map(k=>{const c=st[k],p=Math.round(c.ok/c.t*100),col=p>=80?'#3E8E3A':p>=60?'#E0A82E':'#C0504A';return `<tr><td>${CATS[k]}</td><td class="n">${c.t}</td><td style="width:70px"><div class="pbar"><i style="width:${p}%;background:${col}"></i></div></td><td class="n">${p} %</td></tr>`}).join('');
  const days=[];for(let i=6;i>=0;i--){const dt=new Date(Date.now()+((S.dayOff||0)-i)*864e5),k=dt.getFullYear()+'-'+(dt.getMonth()+1)+'-'+dt.getDate(),D=(S.days||{})[k];days.push({l:['So','Mo','Di','Mi','Do','Fr','Sa'][dt.getDay()]+' '+dt.getDate()+'.',n:D?D.n:0,ok:D?D.ok:0})}
@@ -610,66 +714,77 @@ function statsHTML(){const st=S.stats||{},ks=Object.keys(CATS).filter(k=>st[k]&&
  ${er?`<p style="font-weight:800;margin:4px 0">Letzte Fehler</p><table class="st">${er}</table>`:''}
  <div class="row2 bk"><button type="button" data-act="${ui.stc?'streset2':'streset1'}">${ui.stc?'Übersicht wirklich löschen?':'Übersicht zurücksetzen'}</button></div>`}
 function bkCode(){return btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
-function bkLoad(code){try{const o=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));if(!o||typeof o.coins!=='number'||!o.plants||!o.stock)throw 0;S=Object.assign(fresh(),o);fixState();save();ui.bkc=false;ui.bkmsg='Spielstand geladen!';render();openSettings(false);toast('Spielstand geladen')}catch(e){ui.bkc=false;ui.bkmsg='Der Code ist ungültig.';openSettings(false)}}
-function testAct(a){if(a==='money10')S.coins=r2(S.coins+10);else if(a==='money50')S.coins=r2(S.coins+50);
+function bkLoad(code){try{const o=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));if(!o||typeof o.coins!=='number'||!o.stock||!o.prod)throw 0;S=Object.assign(fresh(),o);fixState();save();ui.bkc=false;ui.bkmsg='Spielstand geladen!';render();openSettings(false);toast('Spielstand geladen')}catch(e){ui.bkc=false;ui.bkmsg='Der Code ist ungültig (nur Codes ab Version V21).';openSettings(false)}}
+function testAct(a){if(a==='money50')S.coins+=50;
  else if(a==='nextday'){S.dayOff=(S.dayOff||0)+1}else if(a==='realday'){S.dayOff=0}
- else if(a==='plantall'){for(const k in S.plants)if(!S.plants[k].p)S.plants[k]={s:'durstig',y:0,p:true};S.saps={}}
- else if(a==='fillstock'){S.stock.apple+=10;S.stock.cherry+=10;S.stock.orange+=10;S.stock.melonG+=1000;if(S.deco.regal)S.stock.straw+=5}
+ else if(a==='fillstock'){for(const k of ITK)S.stock[k]+=5;S.futter+=5}
+ else if(a==='dachsreset'){S.dachs={}}
  save();render();openSettings(false);if(a==='nextday'||a==='realday')toast('Simulierter Tag: '+today())}
 $('sheet').addEventListener('submit',e=>{if(e.target.id!=='pwf')return;e.preventDefault();const v=$('pw').value;if(chk(v)===PWH){ui.unlocked=true;openSettings(false)}else{$('pwfb').textContent='Falsches Passwort.';$('pw').value=''}});
-/* ---------------- Input ---------------- */
-function key(k){const d=ui.dlg;if(!d||!['water','sale','trade'].includes(d.type))return;if(d.type==='trade'&&d.phase!=='bill'&&d.phase!=='profit'&&d.phase!=='time')return;if(d.type==='sale'&&!d.mel&&d.steps[d.idx]&&d.steps[d.idx].kind==='est')return;
- if(k==='OK'){if(d.type==='water')answerWater();else if(d.type==='trade'){if(d.phase==='profit')answerProfit();else if(d.phase==='time')answerTime();else answerTrade()}else if(d.mel)answerMelon();else answerSale();return}
- if(revActive()){if(k==='⌫')ui.input=ui.input.slice(1);else if(k!==','&&ui.input.length<5)ui.input=k+ui.input;const el=$('inp');if(el)el.textContent=dispInp();return}
- if(k==='⌫')ui.input=ui.input.slice(0,-1);else if(k===','){if((d.type==='sale'||(d.type==='trade'&&d.phase!=='time'))&&!ui.input.includes(','))ui.input=(ui.input||'0')+','}else if(ui.input.length<7){const dec=ui.input.split(',')[1];if(dec&&dec.length>=2)return;ui.input+=k}
- const el=$('inp');if(el){if((d.type==='sale'&&!d.mel)||d.type==='trade')el.textContent=dispInp();else el.textContent=ui.input||'\u00a0'}}
+/* ---------------- Eingabe ---------------- */
+function key(k){const d=ui.dlg;if(!d||!['care','sale','dachs'].includes(d.type))return;
+ if(d.type==='sale'&&d.steps[d.idx]&&d.steps[d.idx].kind==='est')return;
+ if(k==='OK'){if(d.type==='care')answerCare();else if(d.type==='sale')answerSale();else answerDachs();return}
+ const rv=revActive();if(k==='⌫')ui.input=rv?ui.input.slice(1):ui.input.slice(0,-1);else if(/^[0-9]$/.test(k)&&ui.input.length<5)ui.input=rv?k+ui.input:ui.input+k;
+ const el=$('inp');if(el)el.textContent=d.type==='care'?(ui.input||'\u00a0'):dispInp()}
 $('sheet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){key(b.dataset.k);return}
  if(b.dataset.est&&ui.dlg&&ui.dlg.type==='sale'){answerEst(b.dataset.est==='1');return}
  if(b.classList.contains('say')){sayEl(b.parentElement);return}
- if(b.dataset.act==='rev'&&ui.dlg){S.rev=!S.rev;save();ui.input='';if(ui.dlg.type==='sale')renderSale();else if(ui.dlg.type==='trade')renderBill();return}
- if(b.dataset.prof&&ui.dlg&&ui.dlg.type==='trade'){startProfit(b.dataset.prof);return}
- if(b.dataset.q&&ui.dlg&&ui.dlg.type==='trade'&&Number(b.dataset.q.split(':')[1])>0&&!S.whole.prof[b.dataset.q.split(':')[0]]){ui.dlg.warn='Rechne erst aus, was du daran verdienst.';ui.dlg.okmsg='';renderPick();return}
- if(b.dataset.q&&ui.dlg&&ui.dlg.type==='trade'){const[f,dd]=b.dataset.q.split(':'),L=wholeLeft(),d=ui.dlg,nv=r2(Math.max(0,Math.min(L[f],d.cart[f]+Number(dd))));if(Number(dd)>0&&nv>d.cart[f]&&cartCost(Object.assign({},d.cart,{[f]:nv}),d.trees)>S.coins+1e-9){tooMuch();return}if(Number(dd)>0&&nv>d.cart[f]){const nc=Object.assign({},d.cart,{[f]:nv}),need=reserveNeed(nc,d.trees);if(S.coins-cartCost(nc,d.trees)+1e-9<need.cost){d.okmsg='';d.warn=reserveMsg(need);renderPick();const el=$('pickfb');if(el)el.classList.add('shake');return}}if(Number(dd)>0&&nv===d.cart[f]){d.warn=`Mehr ${f==='melon'?'Melonen':FR[f].pl} hat Herr Dachs heute nicht.`;renderPick();return}d.cart[f]=nv;d.warn='';renderPick();return}
- if(b.dataset.tree&&ui.dlg&&ui.dlg.type==='trade'){const k=b.dataset.tree,d=ui.dlg;if(d.trees[k]){delete d.trees[k];d.warn=''}else{if(S.coins-treeSum(d.trees)-SAPS[k].price<RESERVE-1e-9){d.okmsg='';d.warn=`Für das ${SAPS[k].n} brauchst du mindestens ${eur(SAPS[k].price+RESERVE)}, damit dir ${RESERVE} € für Obst bleiben.`;renderPick();return}if(cartCost(d.cart,Object.assign({},d.trees,{[k]:true}))>S.coins+1e-9){tooMuch();return}{const nt=Object.assign({},d.trees,{[k]:true}),need=reserveNeed(d.cart,nt);if(S.coins-cartCost(d.cart,nt)+1e-9<need.cost){d.okmsg='';d.warn=reserveMsg(need);renderPick();return}}d.trees[k]=true;d.warn=''}renderPick();return}
- if(b.dataset.act==='tbill'&&ui.dlg&&ui.dlg.type==='trade'){if(!cartEmpty())startBill();return}
- if(b.dataset.act==='tpick'&&ui.dlg&&ui.dlg.type==='trade'){const d=ui.dlg;ui.input='';if(d.mode==='sell'){d.phase='spick';renderSellPick()}else{d.phase='pick';renderPick()}return}
- if(b.dataset.act==='tsell'&&ui.dlg&&ui.dlg.type==='trade'){openSellBack();return}
- if(b.dataset.act==='tbuy'&&ui.dlg&&ui.dlg.type==='trade'){const d=ui.dlg;d.mode='buy';d.phase='pick';d.warn='';d.okmsg='';ui.input='';renderPick();return}
- if(b.dataset.act==='sbill'&&ui.dlg&&ui.dlg.type==='trade'){if(!sellEmpty())startBill();return}
- if(b.dataset.s&&ui.dlg&&ui.dlg.type==='trade'){const[f,dd]=b.dataset.s.split(':'),d=ui.dlg,nv=r2(Math.max(0,Math.min(sellMax(f),d.sell[f]+Number(dd))));d.warn=Number(dd)>0&&nv===d.sell[f]?(sellMax(f)>0?`Mehr ${f==='melon'?'Melone':FR[f].pl} hast du nicht.`:`Du hast keine ${f==='melon'?'halbe Melone':FR[f].pl}.`):'';d.sell[f]=nv;d.ps=$('sheet').scrollTop;renderSellPick();return}
- const a=b.dataset.act;if(a==='fert'&&ui.dlg&&ui.dlg.type==='water'){ui.dlg.fert=!ui.dlg.fert;renderWater();return}if(a==='close')closeSheet();else if(a==='melon'){const d=ui.dlg;const s=d.steps[d.idx];if(s&&s.kind==='melon')startMelon()}
- else if(a==='back'){ui.dlg.mel=null;ui.dlg.mfb='';ui.input='';renderSale()}else if(['money10','money50','nextday','realday','plantall','fillstock'].includes(a))testAct(a);
- else if(a==='bkshow'){ui.bk=!ui.bk;openSettings(false)}else if(a==='bkcopy'){const t=$('bkout');if(t){t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('Code kopiert'),()=>{document.execCommand('copy');toast('Code kopiert')})}catch(e){document.execCommand('copy');toast('Code kopiert')}}}
- else if(a==='bkfile'){const bl=new Blob([bkCode()],{type:'text/plain'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download='obstladen_spielstand_'+today()+'.txt';document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},500)}
- else if(a==='bkload1'){const t=$('bkin');if(!t||!t.value.trim()){ui.bkmsg='Bitte zuerst einen Code einfügen.';openSettings(false);return}ui.bkpend=t.value;ui.bkc=true;ui.bkmsg='';openSettings(false);const t2=$('bkin');if(t2)t2.value=ui.bkpend}
- else if(a==='bkload2'){const t=$('bkin');bkLoad((t&&t.value)||ui.bkpend||'')}
- else if(a==='streset1'){ui.stc=true;openSettings(false)}else if(a==='streset2'){ui.stc=false;S.stats={};S.days={};S.errs=[];S.hist=[];save();openSettings(false)}else if(a==='reset1')openSettings(true);else if(a==='reset2'){S=fresh();save();closeSheet();ui.mio=null;render();toast('Neuer Laden, neues Glück!')}
- else if(b.dataset.buy)buy(b.dataset.buy)});
-$('sheet').addEventListener('change',e=>{if(e.target.id==='bkf'&&e.target.files&&e.target.files[0]){const fr=new FileReader();fr.onload=()=>{const t=$('bkin');if(t)t.value=String(fr.result);ui.bkpend=String(fr.result);ui.bkc=true;ui.bkmsg='Datei gelesen. Zum Laden bestätigen.';openSettings(false);const t2=$('bkin');if(t2)t2.value=ui.bkpend};fr.readAsText(e.target.files[0]);return}if(e.target.id==='priceT'){S.pricesAlways=e.target.checked;save();return}if(e.target.id==='testT'){S.test=e.target.checked;if(S.test)for(const k in S.plants)if(S.plants[k].s==='waechst')S.plants[k].s='durstig';save();render()}});
-$('bd').addEventListener('click',()=>{if(ui.dlg&&['markt','set','info'].includes(ui.dlg.type))closeSheet()});
+ const a=b.dataset.act;
+ if(a==='frac'&&ui.dlg&&ui.dlg.type==='care'){ui.dlg.fb=fracInfo(ui.dlg.queue[0].t);ui.dlg.fbc='info';renderCare();return}
+ if(a==='fert'&&ui.dlg&&ui.dlg.type==='care'){ui.dlg.fert=!ui.dlg.fert;renderCare();return}
+ if(a==='dstart'){startDachsTasks();return}
+ if(a==='collect'){const cl=ui.dlg&&ui.dlg.collect;closeSheet();if(cl)collectFx(cl);return}
+ if(a==='dcollect'){const b2=S.dachs.basket||{};for(const k in b2)ui.pendStock[k]=(ui.pendStock[k]||0)+b2[k];closeSheet();const el=document.querySelector('#lay [data-dachs]');for(const k in b2)flyTo(k,b2[k],el);sfx('coin');return}
+ if(a==='close'){const co=ui.dlg&&ui.dlg.coins;closeSheet();if(co)coinFx(co);return}
+ if(a==='gohof'){closeSheet();goTo(GARDEN.every(k=>S.prod[k].d===today())?'weide':'garden','shop');return}
+ if(['money50','nextday','realday','fillstock','dachsreset'].includes(a)){testAct(a);return}
+ if(a==='kunden'){S.openDay=today();if(ITK.filter(k=>S.stock[k]>=2).length<2)for(const k of ITK)S.stock[k]+=5;if(S.customers.length>=2){const c=S.customers.shift();custLeave(c)}save();closeSheet();if(ui.screen!=='shop')goTo('shop',ui.screen);else render();return}
+ if(a==='reset1'){openSettings(true);return}
+ if(a==='reset2'){S=fresh();save();closeSheet();ui.mio=null;render();return}
+ if(a==='bkshow'){ui.bk=!ui.bk;openSettings(false);return}
+ if(a==='bkcopy'){const t=$('bkout');if(t){t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('Code kopiert'),()=>{document.execCommand('copy');toast('Code kopiert')})}catch(e){document.execCommand('copy');toast('Code kopiert')}}return}
+ if(a==='bkfile'){const bl=new Blob([bkCode()],{type:'text/plain'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download='hofladen_spielstand_'+today()+'.txt';document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},500);return}
+ if(a==='bkload1'){const t=$('bkin');if(!t||!t.value.trim()){ui.bkmsg='Bitte zuerst einen Code einfügen.';openSettings(false);return}ui.bkpend=t.value;ui.bkc=true;ui.bkmsg='';openSettings(false);const t2=$('bkin');if(t2)t2.value=ui.bkpend;return}
+ if(a==='bkload2'){const t=$('bkin');bkLoad((t&&t.value)||ui.bkpend||'');return}
+ if(a==='streset1'){ui.stc=true;openSettings(false);return}
+ if(a==='streset2'){ui.stc=false;S.stats={};S.days={};S.errs=[];S.hist=[];save();openSettings(false);return}
+ if(b.dataset.hair!=null){const v=+b.dataset.hair;S.hair=v<0?null:v;save();applySkin();sfx('ok');const sc=$('sheet').scrollTop;openMarkt();$('sheet').scrollTop=sc;return}
+ if(b.dataset.wear){S.skin=b.dataset.wear;save();applySkin();sfx('ok');hearts($('mioG'),4);toast('Mio hat sich umgezogen!');const sc=$('sheet').scrollTop;openMarkt();$('sheet').scrollTop=sc;return}
+ if(b.dataset.skin){const k=SKINS.find(x=>x.id===b.dataset.skin);if(!k||S.coins<k.price||S.skins.includes(k.id))return;S.coins-=k.price;S.skins.push(k.id);S.skin=k.id;save();applySkin();render();reward(true);toast(`Neu: Mio als ${k.name}!`);const sc=$('sheet').scrollTop;openMarkt();$('sheet').scrollTop=sc;return}
+ if(b.dataset.buy)buy(b.dataset.buy)});
+$('sheet').addEventListener('change',e=>{if(e.target.id==='bkf'&&e.target.files&&e.target.files[0]){const fr=new FileReader();fr.onload=()=>{ui.bkpend=String(fr.result);ui.bkc=true;ui.bkmsg='Datei gelesen. Zum Laden bestätigen.';openSettings(false);const t2=$('bkin');if(t2)t2.value=ui.bkpend};fr.readAsText(e.target.files[0]);return}
+ if(e.target.id==='priceT'){S.pricesAlways=e.target.checked;save();return}if(e.target.id==='soundT'){S.sound=e.target.checked;save();if(S.sound)sfx('ok');return}if(e.target.id==='testT'){S.test=e.target.checked;save();render()}});
+$('bd').addEventListener('click',()=>{if(ui.dlg&&['markt','set','info'].includes(ui.dlg.type)){const cl=ui.dlg.collect,co=ui.dlg.coins;closeSheet();if(cl)collectFx(cl);if(co)coinFx(co)}});
+function coinFx(co){const el=document.querySelector(`#lay [data-cust="${co.who}"]`)||document.querySelector('#lay #kasse');flyCoins(co.total,el)}
 document.addEventListener('keydown',e=>{if(!ui.dlg||(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key===','||e.key==='.')key(',');else if(e.key==='Backspace'){e.preventDefault();key('⌫')}else if(e.key==='Enter')key('OK');else if(e.key==='Escape')closeSheet()});
-const DOOR={shop:{garden:[5.8,.5],street:[.5,5.35]},garden:{shop:[.4,3.5]},street:{shop:[3.1,1.7]}};
+const DOOR={shop:{garden:[5.8,.5],street:[.5,5.35]},garden:{shop:[.4,3.5],weide:[6.3,.5]},weide:{garden:[.4,5.5]},street:{shop:[3.1,1.7]}};
 function goTo(scr,from){ui.screen=scr;ui.mio=null;render();mioPlace((DOOR[scr]&&DOOR[scr][from])||HOME[scr],false);ui.dlg={type:'walk'};mioPlace(HOME[scr],true).then(()=>{if(ui.dlg&&ui.dlg.type==='walk')ui.dlg=null})}
 function onSceneTap(e){if(ui.dlg)return;const dr=e.target.closest('[data-door]');if(dr){const to=dr.dataset.door,from=ui.screen;ui.dlg={type:'walk'};mioPlace(DOOR[from][to],true).then(()=>{ui.dlg=null;goTo(to,from)});return}
- const dx_=e.target.closest('[data-dachs]');if(dx_&&ui.screen==='street'){ui.dlg={type:'walk'};mioPlace([3.2,4.9],true).then(()=>openWhole());return}
- const c=e.target.closest('[data-cust]');const pl=e.target.closest('[data-plant]');
- if(c&&ui.screen==='shop'){const cu=S.customers.find(x=>x.who===c.dataset.cust);if(!cu)return;const[sx,sy]=SLOTS[cu.slot];ui.dlg={type:'walk'};mioPlace([Math.min(sx+.9,6.6),sy],true).then(()=>startSale(cu.who));return}
- if(pl&&ui.screen==='garden'){const k=pl.dataset.plant,st=S.plants[k].s,[px,py]=PLANTS[k].at;const cx=px+.8,cy=py+.8,dx=3.5-cx,dy=3.5-cy,l=Math.hypot(dx,dy)||1;const el=pl;
-  if(!S.plants[k].p){if(!S.saps[k]){toast(SAPS[k].n+' gibt es bei Herrn Dachs');return}ui.dlg={type:'walk'};mioPlace([cx+dx/l*1.3,cy+dy/l*1.3],true).then(()=>{ui.dlg=null;S.plants[k]={s:'durstig',y:0,p:true};delete S.saps[k];save();celebrate(false);toast(SAPS[k].n+' gepflanzt! Gieß es gleich.');render()});return}
-  if(st==='waechst'){toast((k==='melon'?'Die Melone':'Der '+PLANTS[k].name)+' ruht bis morgen');return}
-  ui.dlg={type:'walk'};mioPlace([cx+dx/l*1.3,cy+dy/l*1.3],true).then(()=>{if(st==='durstig')startWater(k);else{ui.dlg=null;harvest(k,el)}})}}
+ const inf=e.target.closest('[data-info]');if(inf&&ui.screen==='shop'){openShopInfo();return}
+ const dx_=e.target.closest('[data-dachs]');if(dx_&&ui.screen==='street'){ui.dlg={type:'walk'};mioPlace([3.2,4.9],true).then(()=>{ui.dlg=null;openDachs()});return}
+ const c=e.target.closest('[data-cust]');
+ if(c&&ui.screen==='shop'){const cu=S.customers.find(x=>x.who===c.dataset.cust);if(!cu)return;const w=ui.cw[cu.who]||custState(cu);ui.tapWho=cu.who;ui.dlg={type:'walk'};const tx=w.x+.85<=6.7?w.x+.85:w.x-.85;mioPlace([tx,Math.min(6.7,w.y+.1)],true,true).then(()=>{ui.tapWho=null;startSale(cu.who)});return}
+ const go=e.target.closest('[data-go]');if(go){const to=go.dataset.go,from=ui.screen,dd=DOOR[from]&&DOOR[from][to];ui.dlg={type:'walk'};(dd?mioPlace(dd,true):Promise.resolve()).then(()=>{ui.dlg=null;goTo(to,from)});return}
+ const pe=e.target.closest('[data-prod]');
+ if(pe&&(ui.screen==='garden'||ui.screen==='weide')){const k=pe.dataset.prod,p=PR[k],[px,py]=p.at;
+  if((S.prod[k].y||0)>0){ui.dlg={type:'walk'};mioPlace(standAt(k),true).then(()=>{ui.dlg=null;collect(k)});return}
+  if(isDone(k)){toast(`${p.art} ${p.kind==='tree'?'ruht':'ist zufrieden und ruht'} bis morgen.`);return}
+  if(p.kind==='animal'&&!isFed(k)&&S.futter<=0){toast('Kein Futter mehr. Kaufe Futter im Markt (Korb oben).');return}
+  ui.dlg={type:'walk'};mioPlace(standAt(k),true).then(()=>{ui.dlg=null;if(p.kind==='animal'&&!isFed(k))feed(k);else startCare(k)})}}
 $('scene').addEventListener('click',onSceneTap);$('below').addEventListener('click',onSceneTap);
+function standAt(k){const p=PR[k],[px,py]=p.at,an=p.kind==='animal',sz=an?1.8:1.6;return[px+.3,Math.min(6.85,py+sz+.35)]}
 $('navBtn').addEventListener('click',()=>{if(ui.dlg)return;const from=ui.screen;goTo(from==='shop'?'garden':'shop',from)});
-$('mktBtn').addEventListener('click',()=>{if(!ui.dlg||ui.dlg.type==='info')openMarkt()});
-$('setBtn').addEventListener('click',()=>{if(!ui.dlg||ui.dlg.type==='info')openSettings(false)});
-for(const c of S.customers||[]){c.total=r2(c.items.reduce((x,it)=>x+(it.f==='melon'?it.g/1000*MELON_KG:it.q*FR[it.f].price),0));if(!(c.pay>c.total))c.pay=c.total}
-render();if(MIGR){save();toast('Neu: 15 € Startgeld für Herrn Dachs!')}
+$('mktBtn').addEventListener('click',()=>{if(!ui.dlg||ui.dlg.type==='info'||ui.dlg.type==='markt'){if(ui.dlg&&ui.dlg.coins){const co=ui.dlg.coins;ui.dlg.coins=null;coinFx(co)}openMarkt()}});
+$('setBtn').addEventListener('click',()=>{if(!ui.dlg||ui.dlg.type==='info'){if(ui.dlg&&ui.dlg.coins){const co=ui.dlg.coins;ui.dlg.coins=null;coinFx(co)}openSettings(false)}});
+applySkin();render();if(MIGR){save();toast('Neu: Mios Hof! Der Spielstand startet neu mit 20 Gold und 4 Futter.')}
 /* ---------------- Service Worker ---------------- */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').then(reg=>{
  const show=()=>$('upd').classList.add('on');if(reg.waiting&&navigator.serviceWorker.controller)show();
  reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)show()})});
  $('updBtn').addEventListener('click',()=>{const w=reg.waiting;if(w)w.postMessage({type:'SKIP_WAITING'});else location.reload()})}).catch(()=>{});
  let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()})}catch(e){}}
+
 </script>
 </body>
 </html>
