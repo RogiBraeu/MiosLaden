@@ -1,6 +1,6 @@
 // Mios Obstladen – Service Worker
 // Bei jeder Auslieferung CACHE_NAME hochzählen.
-const CACHE_NAME = 'obstladen-v35';
+const CACHE_NAME = 'obstladen-v36';
 const CORE = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mios Hofladen V35</title>
+<title>Mios Hofladen V36</title>
 <meta name="claude:search" content="Ein Mathe-Lernspiel im Pixel-Look für die 3. Klasse: Im Garten gießt man Obstbäume durch Rechenaufgaben, erntet das Obst und verkauft es im Laden in Iso-Ansicht. Kunden bestellen, man rechnet Preise, Summen und Rückgeld auf einem Kassenzettel aus. Ähnlich wie ein Kaufladen-Spiel mit Fuchs Mio als Helfer.">
 <meta name="theme-color" content="#A8345A">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -189,7 +189,7 @@ h3.sec{font-family:var(--px);font-size:16px;margin:12px 0 6px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="sd"></defs></svg>
 <div id="app">
   <header id="hdr">
-    <h1 id="title">Hofladen<small>V35</small></h1>
+    <h1 id="title">Hofladen<small>V36</small></h1>
     <div class="hbtns">
       <div class="coins"><svg width="18" height="18" aria-hidden="true"><use href="#coin"/></svg><span id="coins">0</span></div>
       <button class="hb" id="navBtn" type="button">Hof</button>
@@ -209,7 +209,7 @@ h3.sec{font-family:var(--px);font-size:16px;margin:12px 0 6px}
 <div class="fx" id="fx"></div>
 <script>
 'use strict';
-const VERSION='V35';
+const VERSION='V36';
 const KEY='mios_obstladen_state';
 /* ---------------- Sprites ---------------- */
 const DIMS={};
@@ -346,7 +346,7 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 let MIGR=false;
 if(S&&(!S.v||S.v<3)){const keep={served:S.served||0,deco:S.deco||{},rev:!!S.rev,pricesAlways:!!S.pricesAlways,dayOff:S.dayOff||0};S=Object.assign(fresh(),keep);MIGR=true}
 S=Object.assign(fresh(),S||{});
-function fixState(){const f=fresh();S.stock=Object.assign(f.stock,S.stock||{});S.prod=Object.assign(f.prod,S.prod||{});S.deco=S.deco||{};S.dachs=S.dachs||{};S.customers=(S.customers||[]).filter(c=>c&&c.items&&c.items.every(i=>IT[i.f]));if(typeof S.futter!=='number')S.futter=0;if(typeof S.fert!=='number')S.fert=0;if(!Array.isArray(S.skins))S.skins=[];for(const o of['w','k','p','z'])if(S.skins.includes(o)&&!S.skins.includes(o+'f'))S.skins.push(o+'f');for(const f of['1','1f','2','2f','3','3f'])if(!S.skins.includes(f))S.skins.push(f);if(!SKINS.some(k=>k.id===S.skin&&S.skins.includes(k.id)))S.skin='1'}
+function fixState(){const f=fresh();S.stock=Object.assign(f.stock,S.stock||{});S.prod=Object.assign(f.prod,S.prod||{});S.deco=S.deco||{};S.dachs=S.dachs||{};S.customers=(S.customers||[]).filter(c=>c&&c.items&&c.items.every(i=>IT[i.f]));if(typeof S.futter!=='number')S.futter=0;if(typeof S.fert!=='number')S.fert=0;if(!Array.isArray(S.skins))S.skins=[];for(const o of['w','k','p','z'])if(S.skins.includes(o)&&!S.skins.includes(o+'f'))S.skins.push(o+'f');for(const f of['1','1f','2','2f','3','3f'])if(!S.skins.includes(f))S.skins.push(f);if(!SKINS.some(k=>k.id===S.skin&&S.skins.includes(k.id)))S.skin='1';for(const k in S.prod)if(S.prod[k].f&&S.prod[k].f===S.prod[k].d)S.prod[k].f=''}
 fixState();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const ui={screen:'shop',mio:null,dlg:null,input:'',unit:'',cw:{},leaving:[],newCust:[],pendStock:{},tapWho:null};
@@ -363,7 +363,9 @@ function dispInp(){return ui.input?ui.input+(ui.unit?' '+ui.unit:''):'\u00a0'}
 const careLeft=()=>Object.keys(PR).filter(k=>S.prod[k].d!==today());
 const shopOpen=()=>careLeft().length===0||S.openDay===today();
 const isDone=k=>!S.test&&S.prod[k].d===today();
-const isFed=k=>S.test||S.prod[k].f===today();
+const isFed=k=>S.test||!!S.prod[k].f;
+const soldOut=()=>S.soldOut===today();
+function checkOpen(){if(S.openDay!==today()&&(careLeft().length===0||ITK.every(k=>S.stock[k]>=10))){S.openDay=today();save();return true}return false}
 function checkDay(){const t=today();if(S.day!==t){S.day=t;save()}}
 function srand(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
 /* ---------------- Statistik & Stufe ---------------- */
@@ -379,15 +381,17 @@ function makeCustomer(){
  const used=S.customers.map(c=>c.who),freeSlots=[0,1,2].filter(i=>!S.customers.some(c=>c.slot===i));if(!freeSlots.length)return null;
  const rc=S.recent||[];let whoList=Object.keys(PEOPLE).filter(w=>!used.includes(w)&&!rc.includes(w));if(!whoList.length)whoList=Object.keys(PEOPLE).filter(w=>!used.includes(w));if(!whoList.length)return null;
  const r=reserved(),av={};for(const k of ITK)av[k]=S.stock[k]-r[k];
- const kinds=ITK.filter(k=>av[k]>=1);if(kinds.length<2)return null;
- const L=level(),nK=Math.min(kinds.length,L===1?2:L===2?rnd(2,3):rnd(2,4));
- const ch=kinds.sort(()=>Math.random()-.5).slice(0,nK).sort((a,b)=>ITK.indexOf(a)-ITK.indexOf(b));
- const items=ch.map(f=>({f,q:av[f]===1?1:rnd(2,Math.min(9,av[f]))}));
+ const kinds=ITK.filter(k=>av[k]>=1);if(!kinds.length)return null;
+ const L=level(),maxK=L===1?2:L===2?3:4;let items;
+ if(kinds.length<=maxK&&kinds.every(k=>av[k]<=9))items=kinds.map(f=>({f,q:av[f]}));
+ else{const nK=Math.min(kinds.length,L===1?2:L===2?rnd(2,3):rnd(2,4));
+  const ch=kinds.sort(()=>Math.random()-.5).sort((a,b)=>(av[a]<=3?0:1)-(av[b]<=3?0:1)).slice(0,nK).sort((a,b)=>ITK.indexOf(a)-ITK.indexOf(b));
+  items=ch.map(f=>{const a=av[f];let q;if(a<=3)q=a;else if(a<=9)q=Math.random()<.4?a:rnd(2,a-2);else{q=rnd(2,9);if(a-q===1)q--}return{f,q}})}
  const who=pick(whoList),total=items.reduce((s,it)=>s+it.q*IT[it.f].price,0);
  let pay=total;
  if(!PEOPLE[who].passend&&L>=2&&Math.random()<(L===2?.6:.85)){const o=[Math.ceil((total+1)/10)*10,Math.ceil((total+1)/50)*50,Math.ceil((total+1)/100)*100];pay=pick([...new Set(o)]);if(pay-total>100)pay=o[0]}
  return{who,slot:freeSlots[0],items,total,pay}}
-function fillCustomers(){let ch=false;while(S.customers.length<2){const c=makeCustomer();if(!c)break;S.customers.push(c);ui.newCust.push(c.who);ch=true}if(ch)save()}
+function fillCustomers(){if(soldOut())return;let ch=false;while(S.customers.length<2){const c=makeCustomer();if(!c)break;S.customers.push(c);ui.newCust.push(c.who);ch=true}if(ch)save()}
 function orderText(c){const parts=c.items.map(it=>`${it.q} ${it.q===1?IT[it.f].n:IT[it.f].pl}`);
  const list=parts.length>1?parts.slice(0,-1).join(', ')+' und '+parts[parts.length-1]:parts[0];
  return `Ich hätte gern ${list}, bitte!${c.pay>c.total?` Hier sind ${gold(c.pay)}.`:' Ich habe es passend.'}`}
@@ -429,7 +433,7 @@ function shopScene(){const OY=118,o=[];
  [['milk',5.75,1.6],['cheese',6.65,1.6],['wool',5.75,2.8],['truffle',6.65,2.8]].forEach(([f,x,y])=>{const t=iso(x,y,OY,22),has=S.stock[f]>0;if(has)o.push(useAt(f,t[0]-6,t[1]+3,2),useAt(f,t[0]+6,t[1]+3,2));else o.push(leer(t[0],t[1]+2));o.push(priceTag(t[0],t[1]+11,IT[f].price+' G',30))});o.push('</g>');
  o.push('<g data-d="5.3">',box(.6,2.9,2.6,.9,34,OY,'#D39A5E','#B57A45','#9A6236'),box(.8,3,.7,.55,18,OY,'#6E7C8C','#4C5866','#3C4652',34),box(2.2,3.05,.7,.6,8,OY,'#F2C84B','#C9962A','#B8872A',34),(()=>{const k=iso(1.15,3.27,OY,52);return `<circle id="kasse" cx="${k[0]}" cy="${k[1]}" r="6" fill="none"/>`})(),'</g>');
  if(shopOpen()||ui.leaving.length){for(const c of(shopOpen()?S.customers:[]).concat(ui.leaving))o.push(custEl(c,!S.customers.includes(c)))}
- {const op=shopOpen(),m=iso(0,3.2,OY,40),t1=iso(0,2.6,OY,84),t2=iso(0,3.8,OY,84),cx=m[0],cy=m[1];o.push(`<g data-info="shop"><rect x="${cx-46}" y="${cy-30}" width="104" height="60" fill="transparent"/><line x1="${t1[0]}" y1="${t1[1]}" x2="${cx-22}" y2="${cy-8}" stroke="#5E3A1E" stroke-width="1.5"/><line x1="${t2[0]}" y1="${t2[1]}" x2="${cx+22}" y2="${cy-8}" stroke="#5E3A1E" stroke-width="1.5"/><rect x="${cx-42}" y="${cy-8}" width="84" height="22" rx="4" fill="${op?'#3E8E3A':'#B33A2A'}" stroke="${op?'#24501F':'#5E1A12'}" stroke-width="2"/><text x="${cx}" y="${cy+7}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#fff">${op?'Offen':'Geschlossen'}</text><circle cx="${cx+44}" cy="${cy+15}" r="10" fill="#fff" stroke="#2B5A8A" stroke-width="2.5"/><text x="${cx+44}" y="${cy+20}" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#2B5A8A">i</text></g>`)}
+ {const op=shopOpen(),so=op&&soldOut(),m=iso(0,3.2,OY,40),t1=iso(0,2.6,OY,84),t2=iso(0,3.8,OY,84),cx=m[0],cy=m[1];o.push(`<g data-info="shop"><rect x="${cx-46}" y="${cy-30}" width="104" height="60" fill="transparent"/><line x1="${t1[0]}" y1="${t1[1]}" x2="${cx-22}" y2="${cy-8}" stroke="#5E3A1E" stroke-width="1.5"/><line x1="${t2[0]}" y1="${t2[1]}" x2="${cx+22}" y2="${cy-8}" stroke="#5E3A1E" stroke-width="1.5"/><rect x="${cx-42}" y="${cy-8}" width="84" height="22" rx="4" fill="${so?'#C9741E':op?'#3E8E3A':'#B33A2A'}" stroke="${so?'#6B3A0E':op?'#24501F':'#5E1A12'}" stroke-width="2"/><text x="${cx}" y="${cy+7}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#fff">${so?'Ausverkauft':op?'Offen':'Geschlossen'}</text><circle cx="${cx+44}" cy="${cy+15}" r="10" fill="#fff" stroke="#2B5A8A" stroke-width="2.5"/><text x="${cx+44}" y="${cy+20}" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#2B5A8A">i</text></g>`)}
  return o.join('')}
 function streetScene(){const OY=104,o=[];
  for(let x=0;x<7;x++)for(let y=0;y<7;y++)o.push(P([iso(x,y,OY),iso(x+1,y,OY),iso(x+1,y+1,OY),iso(x,y+1,OY)],(x+y)%2?'#C4BCAE':'#D2CBBF'));
@@ -489,14 +493,14 @@ function mioPlace(t,anim,fast){const prev=ui.mio;ui.mio=t;const id=++mioAnim;
  return new Promise(res=>{const step=now=>{if(id!==mioAnim){res();return}const k=Math.min(1,(now-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;mioSet(prev[0]+(t[0]-prev[0])*e,prev[1]+(t[1]-prev[1])*e);if(k<1)requestAnimationFrame(step);else res()};requestAnimationFrame(step)})}
 /* ---------------- Anzeige ---------------- */
 const stockBar=()=>`<div class="bar b9" id="sbar">${ITK.map(k=>`<div class="it" data-stock="${k}">${ic(k,2)}<span>${S.stock[k]-(ui.pendStock[k]||0)}</span></div>`).join('')}</div>`;
-function render(){checkDay();$('coins').textContent=S.coins-(ui.pendCoins||0);const shop=ui.screen==='shop',street=ui.screen==='street',weide=ui.screen==='weide';
+function render(){checkDay();if(checkOpen()&&careLeft().length)toast('Von jeder Ware sind mindestens 10 da – der Laden ist offen!');$('coins').textContent=S.coins-(ui.pendCoins||0);const shop=ui.screen==='shop',street=ui.screen==='street',weide=ui.screen==='weide';
  $('hdr').className=shop?'':street?'s':'g';$('title').innerHTML=(shop?'Hofladen':street?'Draußen':weide?'Weide':'Garten')+'<small>'+VERSION+'</small>'+(S.test?'<small style="display:inline-block;margin-left:6px;background:#F7D54A;color:#3A2416;padding:1px 5px;border-radius:3px;opacity:1">TEST</small>':'');$('navBtn').textContent=shop?'Hof':'Laden';
  if(shop&&shopOpen())fillCustomers();
  $('scene').setAttribute('viewBox',shop?'0 0 390 360':street?'0 0 390 340':'0 0 390 330');$('scene').insertBefore($('mioG'),$('top'));$('lay').innerHTML=shop?shopScene():street?streetScene():weide?weideScene():gardenScene();sortLay();
  const st=stockBar(),dToday=S.dachs.day===today(),dDone=dToday&&S.dachs.done;
  if(street){$('below').innerHTML=st+`<p class="hint">${dDone?'Heute hast du dem Dachs schon geholfen. Morgen hat er neue Aufgaben.':`Tippe auf den Dachs. Er braucht Hilfe bei 6 Aufgaben${dToday&&S.dachs.i?` (schon ${S.dachs.i} geschafft)`:''}. Als Dank schenkt er dir einen Korb mit Waren.`}</p><p class="hint small">Die Tür führt zurück in den Laden.</p>`}
- else if(shop){const nk=ITK.filter(k=>S.stock[k]>=2).length,todo=Object.keys(PR).filter(k=>!isDone(k)).length;
-  $('below').innerHTML=st+`<p class="hint todo"><b>Heute zu tun:</b> ${!shopOpen()?`Versorge zuerst alle Tiere und Pflanzen auf dem Hof (noch ${careLeft().length} von 9, Tür hinten). Dann öffnet der Laden.${dDone?'':' Der Dachs (Tür links) freut sich auch über Hilfe.'}`:S.customers.length?'Bediene die Kunden: Tippe auf einen Kunden.':nk<2?`Im Regal ist zu wenig Ware. Hole Waren vom Hof (Tür hinten)${dDone?'':' oder hilf dem Dachs (Tür links)'}.`:'Gleich kommt der nächste Kunde.'}${!dDone&&S.customers.length?' Der Dachs braucht heute Hilfe.':''}</p><p class="hint small">Tür hinten: Hof · Tür links: Dachs · Bedient: ${S.served} Kunden</p>`}
+ else if(shop){const nk=ITK.filter(k=>S.stock[k]>0).length,n10=ITK.filter(k=>S.stock[k]>=10).length,todo=Object.keys(PR).filter(k=>!isDone(k)).length;
+  $('below').innerHTML=st+`<p class="hint todo"><b>Heute zu tun:</b> ${!shopOpen()?`Versorge alle Tiere und Pflanzen auf dem Hof (noch ${careLeft().length} von 9, Tür hinten) – oder sammle von jeder Ware mindestens 10 (schon ${n10} von 9). Dann öffnet der Laden.${dDone?'':' Der Dachs (Tür links) freut sich auch über Hilfe.'}`:soldOut()?'Alles ausverkauft! Für heute ist der Laden zu. Morgen kommen neue Kunden.':S.customers.length?'Bediene die Kunden: Tippe auf einen Kunden.':nk<1?`Im Regal ist zu wenig Ware. Hole Waren vom Hof (Tür hinten)${dDone?'':' oder hilf dem Dachs (Tür links)'}.`:'Gleich kommt der nächste Kunde.'}${!dDone&&S.customers.length?' Der Dachs braucht heute Hilfe.':''}</p><p class="hint small">Tür hinten: Hof · Tür links: Dachs · Bedient: ${S.served} Kunden</p>`}
  else{$('below').innerHTML=st+`<p class="hint" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${ic('feed',2)}Futter: ${S.futter} &nbsp; ${ic('sack',2)}Dünger: ${S.fert}${S.futter<=0?' · Futter gibt es im Markt (Korb oben).':''}</p>${S.test?'<p class="hint" style="color:#8A5A00">Testmodus ist an: Alles geht sofort wieder, Futter ist nicht nötig.</p>':''}<button type="button" class="big ${weide?'':'b'}" data-go="${weide?'garden':'weide'}" style="width:auto;margin:10px 12px 0">${weide?'← Zurück zum Garten':'Zur Weide mit den Tieren →'}</button><div class="cards">`+(weide?WEIDE:GARDEN).map(k=>{const p=PR[k],dn=isDone(k),pend=(S.prod[k].y||0)>0,s=pend?`einsammeln (${S.prod[k].y})`:dn?'erledigt ✓':p.kind==='tree'?'gießen':isFed(k)?p.verb:'füttern';
   return `<button type="button" class="card" data-prod="${k}">${ic(p.item,3)}<div><b>${p.name}</b><span>${TOPIC[p.topic]}</span><span class="${pend?'st-reif':dn?'st-reif':'st-durstig'}" style="${pend?'color:#B8651A':''}">${s}</span></div></button>`}).join('')+'</div>'}
  if(!ui.mio)mioPlace(HOME[ui.screen],false);else mioSet(ui.mio[0],ui.mio[1]);if(shop&&(S.customers.length||ui.leaving.length))custStart()}
@@ -581,9 +585,9 @@ function answerCare(){const d=ui.dlg,t=d.queue[0],v=Number(ui.input);if(!ui.inpu
  if(ok){d.queue.shift();d.done++;if(t.first)d.firstOk++;d.fb=pick(['Richtig!','Super!','Genau!','Klasse!','Spitze!']);d.fbc='ok';reward(false)}
  else{const shown=t.t.includes('□')?t.t.replace('□',t.a):t.t+' '+t.a;d.fb=`Nicht ganz: ${shown}. Die Aufgabe kommt gleich nochmal.`;d.fbc='no';t.first=false;d.queue.push(d.queue.shift());sfx('no')}
  ui.input='';if(d.done>=4)finishCare();else{renderCare();if(!ok){const el=$('inp');if(el)el.classList.add('shake')}}}
-function finishCare(){const d=ui.dlg,k=d.k,p=PR[k];const perfect=d.firstOk===4;let y=perfect?12:10,fU=false;if(d.fert&&S.fert>0&&p.kind==='tree'){y+=2;S.fert--;fU=true}
+function finishCare(){const d=ui.dlg,k=d.k,p=PR[k];const perfect=d.firstOk===4;let y=(S.strict&&!perfect)?10:12,fU=false;if(p.kind==='animal')S.prod[k].f='';if(d.fert&&S.fert>0&&p.kind==='tree'){y+=2;S.fert--;fU=true}
  const wasOpen=shopOpen();S.prod[k].d=today();S.prod[k].y=(S.prod[k].y||0)+y;save();reward(true);const nowOpen=!wasOpen&&shopOpen(),nLeft=careLeft().length;
- openSheet(`<div class="done-msg"><h2 style="font-family:var(--px);margin:0 0 6px">${p.done}</h2><div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:6px 0">${Array(y).fill(ic(p.item,3)).join('')}</div><p style="font-weight:800">${perfect?'Alles sofort richtig – 2 extra als Bonus!':'Geschafft!'} Du bekommst ${y} ${IT[p.item].pl}.</p>${fU?`<p style="font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px">${ic('sack',3)}Dünger hat gewirkt: +2 extra!</p>`:''}${nowOpen?'<p style="font-weight:800;color:#2E6B2C">Alle Tiere und Pflanzen sind versorgt: Der Laden hat jetzt geöffnet!</p>':wasOpen?'':`<p class="small">Noch ${nLeft} versorgen, dann öffnet der Laden.</p>`}</div><p class="small">Die Ernte liegt jetzt als Haufen bereit. Tippe darauf, um sie einzusammeln.</p><button type="button" class="big g" data-act="close">Weiter</button>`);ui.dlg={type:'info'}}
+ openSheet(`<div class="done-msg"><h2 style="font-family:var(--px);margin:0 0 6px">${p.done}</h2><div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:6px 0">${Array(y).fill(ic(p.item,3)).join('')}</div><p style="font-weight:800">${perfect?(S.strict?'Alles sofort richtig – 2 extra als Bonus!':'Alles sofort richtig – super!'):'Geschafft!'} Du bekommst ${y} ${IT[p.item].pl}.</p>${fU?`<p style="font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px">${ic('sack',3)}Dünger hat gewirkt: +2 extra!</p>`:''}${nowOpen?'<p style="font-weight:800;color:#2E6B2C">Alle Tiere und Pflanzen sind versorgt: Der Laden hat jetzt geöffnet!</p>':wasOpen?'':`<p class="small">Noch ${nLeft} versorgen, dann öffnet der Laden.</p>`}</div><p class="small">Die Ernte liegt jetzt als Haufen bereit. Tippe darauf, um sie einzusammeln.</p><button type="button" class="big g" data-act="close">Weiter</button>`);ui.dlg={type:'info'}}
 function collect(k){const y=S.prod[k].y||0;if(!y)return;const p=PR[k];ui.pendStock[p.item]=(ui.pendStock[p.item]||0)+y;S.stock[p.item]+=y;S.prod[k].y=0;save();render();collectFx({k,y});toast(`${y} ${IT[p.item].pl} eingesammelt!`)}
 function updSlot(k,pop){const el=document.querySelector(`#sbar [data-stock="${k}"]`);if(!el)return;el.querySelector('span').textContent=S.stock[k]-(ui.pendStock[k]||0);if(pop){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');tone(1500+Math.random()*300,0,.05,'square',.03)}}
 function flyTo(k,n,fromEl){const slot=document.querySelector(`#sbar [data-stock="${k}"]`);if(!slot||RM||!n){ui.pendStock[k]=0;updSlot(k);return}
@@ -620,9 +624,9 @@ function answerSale(){const d=ui.dlg,s=d.steps[d.idx];if(!ui.input||s.kind==='es
 function answerEst(more){const d=ui.dlg,s=d.steps[d.idx];if(!s||s.kind!=='est')return;const ok=more===s.more;rec('est',ok,`Mehr oder weniger als ${geld(s.x)}?`,s.more?'mehr':'weniger',more?'mehr':'weniger');
  s.val=s.more?'mehr':'weniger';if(ok){s.state='done';d.fb=pick(['Gut überschlagen!','Richtig geschätzt!','Genau!'])+' Jetzt rechne genau.';d.fbc='ok';reward(false)}else{s.state='shown';d.fb=`Gerundet: ${s.rnd.join(' + ')} = ${s.rnd.reduce((a,b)=>a+b,0)}, also ${s.more?'mehr':'weniger'} als ${geld(s.x)}.`;d.fbc='no';sfx('no')}nextStep()}
 function nextStep(){const d=ui.dlg;ui.input='';d.idx++;if(d.idx>=d.steps.length)finishSale();else renderSale()}
-function finishSale(){const d=ui.dlg,c=d.c;for(const it of c.items)S.stock[it.f]=Math.max(0,S.stock[it.f]-it.q);
+function finishSale(){const d=ui.dlg,c=d.c;for(const it of c.items)S.stock[it.f]=Math.max(0,S.stock[it.f]-it.q);const allSold=ITK.every(k=>S.stock[k]===0);if(allSold)S.soldOut=today();
  const L0=level();S.coins+=c.total;ui.pendCoins=(ui.pendCoins||0)+c.total;$('coins').textContent=S.coins-ui.pendCoins;S.served++;S.customers=S.customers.filter(x=>x!==c);custLeave(c);S.recent=[c.who].concat((S.recent||[]).filter(w=>w!==c.who)).slice(0,4);save();reward(true);sfx('coin');
- openSheet(`<div class="done-msg"><div style="display:flex;justify-content:center">${ic(PEOPLE[c.who].spr,5)}</div><h2 style="font-family:var(--px);font-size:24px;margin:8px 0">${pick(PEOPLE[c.who].joy.concat(JOY))}</h2>${c.pay>c.total?`<p style="font-weight:800;margin:0 0 6px">Und das Rückgeld stimmt auch!</p>`:''}<div class="plus">+ ${geld(c.total)}</div><p class="small">${PEOPLE[c.who].name} geht glücklich nach Hause.</p>${L0===1&&level()===2&&!S.pricesAlways?'<p style="font-weight:800">Neu: Ab jetzt liest du die Preise selbst von der Preistafel ab!</p>':''}</div><button type="button" class="big g" data-act="close">Weiter</button>`);ui.dlg={type:'info',coins:{who:c.who,total:c.total}}}
+ openSheet(`<div class="done-msg"><div style="display:flex;justify-content:center">${ic(PEOPLE[c.who].spr,5)}</div><h2 style="font-family:var(--px);font-size:24px;margin:8px 0">${pick(PEOPLE[c.who].joy.concat(JOY))}</h2>${c.pay>c.total?`<p style="font-weight:800;margin:0 0 6px">Und das Rückgeld stimmt auch!</p>`:''}<div class="plus">+ ${geld(c.total)}</div><p class="small">${PEOPLE[c.who].name} geht glücklich nach Hause.</p>${allSold?'<p style="font-weight:800;color:#B8651A">Alles ausverkauft! Für heute ist Feierabend. Morgen kommen neue Kunden.</p>':''}${L0===1&&level()===2&&!S.pricesAlways?'<p style="font-weight:800">Neu: Ab jetzt liest du die Preise selbst von der Preistafel ab!</p>':''}</div><button type="button" class="big g" data-act="close">Weiter</button>`);ui.dlg={type:'info',coins:{who:c.who,total:c.total}}}
 function flyCoins(total,fromEl){const tgt=$('coins'),kasse=document.querySelector('#lay #kasse');if(!tgt||RM||!total){ui.pendCoins=0;$('coins').textContent=S.coins;return}
  const r=fromEl?fromEl.getBoundingClientRect():$('scene').getBoundingClientRect(),t=tgt.getBoundingClientRect(),shown=Math.min(12,Math.max(4,Math.round(total/8)));let left=total;
  const launch=(i,to,add)=>{const d=document.createElement('div');d.className='fly2';d.innerHTML=ic('coin',3);const x=r.left+r.width/2+rnd(-20,20),y=r.top+r.height*.35+rnd(-12,12);d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--dx',(to.left+to.width/2-10-x)+'px');d.style.setProperty('--dy',(to.top+to.height/2-10-y)+'px');d.style.animationDelay=(i*.08)+'s';let done=false;
@@ -663,10 +667,10 @@ function answerDachs(){const d=ui.dlg,t=d.tasks[S.dachs.i];if(!ui.input)return;c
  d.fb=t.hint[d.tries];d.fbc='no';d.tries++;ui.input='';sfx('no');renderDachs();const el=$('inp');if(el)el.classList.add('shake')}
 function finishDachs(){const b=dachsBasket();for(const k in b)S.stock[k]+=b[k];S.dachs.done=true;S.dachs.basket=b;save();reward(true);
  openSheet(`<div class="done-msg">${ic('dachs',5)}<h2 style="font-family:var(--px);margin:8px 0">Vielen Dank für deine Hilfe!</h2><p style="font-weight:800">${S.dachs.firstOk} von 6 sofort richtig. Hier ist dein Dankeskorb:</p><div class="korb">${Object.keys(b).map(k=>`<span>${ic(k,3)}${b[k]} ${b[k]===1?IT[k].n:IT[k].pl}</span>`).join('')}</div><p class="small">Die Waren liegen schon in deinem Laden.</p></div><button type="button" class="big g" data-act="dcollect">Danke, lieber Dachs!</button>`);ui.dlg={type:'info'}}
-function openShopInfo(){const op=shopOpen(),left=careLeft();ui.dlg={type:'info'};
- openSheet(`<div class="shead"><h2>${op?'Der Laden ist offen':'Der Laden ist geschlossen'}</h2><button type="button" class="x" data-act="close" aria-label="Schließen">✕</button></div><div class="speech">${ic('fox',2)}<p>${op?'Alle Tiere und Pflanzen sind heute versorgt. Jetzt kommen die Kunden!':'Der Laden öffnet erst, wenn heute alle Tiere und Pflanzen versorgt sind: alle Bäume und den Busch gießen, alle Tiere füttern und dann melken, scheren oder streicheln – also überall die Aufgaben lösen.'}</p></div>
+function openShopInfo(){const op=shopOpen(),left=careLeft(),so=op&&soldOut(),n10=ITK.filter(k=>S.stock[k]>=10).length;ui.dlg={type:'info'};
+ openSheet(`<div class="shead"><h2>${so?'Heute ist alles verkauft':op?'Der Laden ist offen':'Der Laden ist geschlossen'}</h2><button type="button" class="x" data-act="close" aria-label="Schließen">✕</button></div><div class="speech">${ic('fox',2)}<p>${so?'Du hast alle Waren verkauft. Heute kommt kein Kunde mehr. Morgen geht es weiter!':op?(left.length?'Von jeder Ware waren mindestens 10 da. Jetzt kommen die Kunden! Wenn alles verkauft ist, kommt heute niemand mehr.':'Alle Tiere und Pflanzen sind heute versorgt. Jetzt kommen die Kunden! Wenn alles verkauft ist, kommt heute niemand mehr.'):'Der Laden öffnet, wenn heute alle Tiere und Pflanzen versorgt sind: alle Bäume und den Busch gießen, alle Tiere füttern und dann melken, scheren oder streicheln. Oder: Wenn von jeder Ware mindestens 10 im Lager sind, öffnet der Laden auch.'}</p></div>
  <div class="cards" style="margin:8px 0">${Object.keys(PR).map(k=>{const dn=S.prod[k].d===today();return `<div class="card" style="border-color:${dn?'#7FAE52':'#D9BF9A'}">${ic(PR[k].item,3)}<div><b>${PR[k].name}</b><span class="${dn?'st-reif':'st-durstig'}">${dn?'versorgt ✓':'noch offen'}</span></div></div>`}).join('')}</div>
- ${op?'<button type="button" class="big g" data-act="close">Weiter</button>':`<p style="font-weight:800;margin:4px 0">Noch ${left.length} von 9 offen.</p><button type="button" class="big g" data-act="gohof">Zum Hof</button>`}`,false)}
+ ${op?'<button type="button" class="big g" data-act="close">Weiter</button>':`<p style="font-weight:800;margin:4px 0">Noch ${left.length} von 9 offen. Waren mit mindestens 10 Stück: ${n10} von 9.</p><button type="button" class="big g" data-act="gohof">Zum Hof</button>`}`,false)}
 /* ---------------- Markt ---------------- */
 function applySkin(){const id='mio_'+(S.skin||'1'),src=document.getElementById(id),dst=document.getElementById('fox');if(!src||!dst)return;dst.setAttribute('viewBox',src.getAttribute('viewBox'));let hh=src.innerHTML;const sk=S.skin||'1';if(HAIRDEF[sk]&&S.hair!=null&&HAIRS[S.hair]){hh=hh.split(HAIRDEF[sk][0]).join(HAIRS[S.hair][1]).split(HAIRDEF[sk][1]).join(HAIRS[S.hair][2])}dst.innerHTML=hh;DIMS.fox=DIMS[id];
  const [w,h]=DIMS[id],k=2.6,u=$('mioUse');if(u){u.setAttribute('width',w*k);u.setAttribute('height',h*k);u.setAttribute('x',-w*k/2);u.setAttribute('y',-h*k+3)}}
@@ -684,7 +688,7 @@ function openSettings(conf){ui.dlg={type:'set'};
  <p class="fb no" id="pwfb">&nbsp;</p><p class="small">Version ${VERSION}</p>`);return}
  const off=S.dayOff||0;
  openSheet(`<div class="shead"><h2>Einstellungen</h2><button type="button" class="x" data-act="close" aria-label="Schließen">✕</button></div>
- <label class="toggle">Preise auf dem Kassenzettel immer vorgeben (leichter)<input type="checkbox" id="priceT" ${S.pricesAlways?'checked':''}></label>
+ <label class="toggle">Preise auf dem Kassenzettel immer vorgeben (leichter)<input type="checkbox" id="priceT" ${S.pricesAlways?'checked':''}></label><label class="toggle">Strenge Ernte (schwerer): nur 10 statt 12 Stück, wenn nicht alles sofort richtig war<input type="checkbox" id="strictT" ${S.strict?'checked':''}></label>
  <label class="toggle">Töne bei richtigen Antworten<input type="checkbox" id="soundT" ${S.sound!==false?'checked':''}></label>
  <h3 class="sec">Testbereich</h3>
  <label class="toggle">Testmodus: Bäume und Tiere sofort wieder bereit, kein Futter nötig<input type="checkbox" id="testT" ${S.test?'checked':''}></label>
@@ -739,7 +743,7 @@ $('sheet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(a==='close'){const co=ui.dlg&&ui.dlg.coins;closeSheet();if(co)coinFx(co);return}
  if(a==='gohof'){closeSheet();goTo(GARDEN.every(k=>S.prod[k].d===today())?'weide':'garden','shop');return}
  if(['money50','nextday','realday','fillstock','dachsreset'].includes(a)){testAct(a);return}
- if(a==='kunden'){S.openDay=today();if(ITK.filter(k=>S.stock[k]>=2).length<2)for(const k of ITK)S.stock[k]+=5;if(S.customers.length>=2){const c=S.customers.shift();custLeave(c)}save();closeSheet();if(ui.screen!=='shop')goTo('shop',ui.screen);else render();return}
+ if(a==='kunden'){S.openDay=today();S.soldOut='';if(ITK.filter(k=>S.stock[k]>=2).length<2)for(const k of ITK)S.stock[k]+=5;if(S.customers.length>=2){const c=S.customers.shift();custLeave(c)}save();closeSheet();if(ui.screen!=='shop')goTo('shop',ui.screen);else render();return}
  if(a==='reset1'){openSettings(true);return}
  if(a==='reset2'){S=fresh();save();closeSheet();ui.mio=null;render();return}
  if(a==='bkshow'){ui.bk=!ui.bk;openSettings(false);return}
@@ -754,7 +758,7 @@ $('sheet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(b.dataset.skin){const k=SKINS.find(x=>x.id===b.dataset.skin);if(!k||S.coins<k.price||S.skins.includes(k.id))return;S.coins-=k.price;S.skins.push(k.id);S.skin=k.id;save();applySkin();render();reward(true);toast(`Neu: Mio als ${k.name}!`);const sc=$('sheet').scrollTop;openMarkt();$('sheet').scrollTop=sc;return}
  if(b.dataset.buy)buy(b.dataset.buy)});
 $('sheet').addEventListener('change',e=>{if(e.target.id==='bkf'&&e.target.files&&e.target.files[0]){const fr=new FileReader();fr.onload=()=>{ui.bkpend=String(fr.result);ui.bkc=true;ui.bkmsg='Datei gelesen. Zum Laden bestätigen.';openSettings(false);const t2=$('bkin');if(t2)t2.value=ui.bkpend};fr.readAsText(e.target.files[0]);return}
- if(e.target.id==='priceT'){S.pricesAlways=e.target.checked;save();return}if(e.target.id==='soundT'){S.sound=e.target.checked;save();if(S.sound)sfx('ok');return}if(e.target.id==='testT'){S.test=e.target.checked;save();render()}});
+ if(e.target.id==='priceT'){S.pricesAlways=e.target.checked;save();return}if(e.target.id==='strictT'){S.strict=e.target.checked;save();return}if(e.target.id==='soundT'){S.sound=e.target.checked;save();if(S.sound)sfx('ok');return}if(e.target.id==='testT'){S.test=e.target.checked;save();render()}});
 $('bd').addEventListener('click',()=>{if(ui.dlg&&['markt','set','info'].includes(ui.dlg.type)){const cl=ui.dlg.collect,co=ui.dlg.coins;closeSheet();if(cl)collectFx(cl);if(co)coinFx(co)}});
 function coinFx(co){const el=document.querySelector(`#lay [data-cust="${co.who}"]`)||document.querySelector('#lay #kasse');flyCoins(co.total,el)}
 document.addEventListener('keydown',e=>{if(!ui.dlg||(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key===','||e.key==='.')key(',');else if(e.key==='Backspace'){e.preventDefault();key('⌫')}else if(e.key==='Enter')key('OK');else if(e.key==='Escape')closeSheet()});
