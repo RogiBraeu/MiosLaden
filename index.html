@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mios Hofladen V37</title>
+<title>Mios Hofladen V39</title>
 <meta name="claude:search" content="Ein Mathe-Lernspiel im Pixel-Look für die 3. Klasse: Im Garten gießt man Obstbäume durch Rechenaufgaben, erntet das Obst und verkauft es im Laden in Iso-Ansicht. Kunden bestellen, man rechnet Preise, Summen und Rückgeld auf einem Kassenzettel aus. Ähnlich wie ein Kaufladen-Spiel mit Fuchs Mio als Helfer.">
 <meta name="theme-color" content="#A8345A">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -189,7 +189,7 @@ h3.sec{font-family:var(--px);font-size:16px;margin:12px 0 6px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="sd"></defs></svg>
 <div id="app">
   <header id="hdr">
-    <h1 id="title">Hofladen<small>V37</small></h1>
+    <h1 id="title">Hofladen<small>V39</small></h1>
     <div class="hbtns">
       <div class="coins"><svg width="18" height="18" aria-hidden="true"><use href="#coin"/></svg><span id="coins">0</span></div>
       <button class="hb" id="navBtn" type="button">Hof</button>
@@ -209,7 +209,7 @@ h3.sec{font-family:var(--px);font-size:16px;margin:12px 0 6px}
 <div class="fx" id="fx"></div>
 <script>
 'use strict';
-const VERSION='V37';
+const VERSION='V39';
 const KEY='mios_obstladen_state';
 /* ---------------- Sprites ---------------- */
 const DIMS={};
@@ -329,10 +329,10 @@ const PR={
 const MARKT=[
  {id:'futter',name:'Tierfutter',desc:'Eine Portion für ein Tier. Jedes Tier frisst einmal am Tag, danach kannst du es melken, scheren oder streicheln.',price:5,cons:'futter'},
  {id:'duenger',name:'Dünger',desc:'Beim Gießen eines Baums oder Buschs einsetzen: +2 Früchte extra.',price:8,cons:'fert'},
- {id:'blumen',name:'Blumenkübel',desc:'Bunte Blumen vor dem Laden (draußen).',price:20},
- {id:'markise',name:'Markise',desc:'Gestreifte Markise über dem Schaufenster (draußen).',price:40},
- {id:'lichter',name:'Lichterkette',desc:'Leuchtet an der Hauswand (draußen).',price:60},
- {id:'schild',name:'Ladenschild',desc:'„Mios Laden“ über der Ladentür (draußen).',price:80}];
+ {id:'blumen',name:'Blumenkübel',desc:'Bunte Blumen vor dem Laden (draußen).',price:150},
+ {id:'markise',name:'Markise',desc:'Gestreifte Markise über dem Schaufenster (draußen).',price:250},
+ {id:'lichter',name:'Lichterkette',desc:'Leuchtet an der Hauswand (draußen).',price:350},
+ {id:'schild',name:'Ladenschild',desc:'Holzschild über der Ladentür (draußen). Den Namen darauf kannst du selbst bestimmen.',price:500}];
 const OUTFITS=[['1','Halstuch','Blonde Haare',0],['2','Hofhelfer','Hofhelferin',0],['3','Ladenschürze','Verkäuferin',0],['w','Winter','Winter (Mädchen)',150],['k','Koch','Köchin',250],['p','Pirat','Piratin',400],['z','Zauberer','Hexe',600],['r','Ritter','Ritterin',800]];
 const HAIRDEF={"1f": ["#F2D16B", "#D9A83A"], "2f": ["#8A5A30", "#6B4329"], "3f": ["#5E3A1E", "#3E2410"], "wf": ["#B8452A", "#8A3020"], "kf": ["#E8C07A", "#C99A4A"], "pf": ["#2B2B2B", "#111111"], "zf": ["#6E3FA0", "#4A2878"], "rf": ["#D9A83A", "#B07A20"]};
 const HAIRS=[['Blond','#F2D16B','#D9A83A'],['Hellbraun','#B07A42','#8A5A30'],['Braun','#6B4329','#4A2C18'],['Rot','#C8502E','#9A3A20'],['Schwarz','#2E2A2A','#141212'],['Lila','#8E5BC8','#6A3FA0'],['Rosa','#F28AB2','#D0668E'],['Blau','#4A8ED8','#2F6AB0']];
@@ -365,6 +365,8 @@ const shopOpen=()=>careLeft().length===0||S.openDay===today();
 const isDone=k=>!S.test&&S.prod[k].d===today();
 const isFed=k=>S.test||!!S.prod[k].f;
 const soldOut=()=>S.soldOut===today();
+const shopName=()=>String(S.shopName||'').trim()||'Mios Hofladen';
+const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function checkOpen(){if(S.openDay!==today()&&(careLeft().length===0||ITK.every(k=>S.stock[k]>=10))){S.openDay=today();save();return true}return false}
 function checkDay(){const t=today();if(S.day!==t){S.day=t;save()}}
 function srand(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
@@ -428,9 +430,9 @@ function shopScene(){const OY=118,o=[];
  {const a=iso(5.2,0,OY),b=iso(6.4,0,OY,80);o.push(`<g data-door="garden"><rect x="${a[0]-6}" y="${b[1]-6}" width="${b[0]-a[0]+12}" height="${a[1]-b[1]+40}" fill="transparent"/>`+P([iso(5.2,0,OY),iso(6.4,0,OY),iso(6.4,0,OY,80),iso(5.2,0,OY,80)],'#7A4E2D','stroke="#5E3A1E" stroke-width="3"')+P([iso(5.45,0,OY,46),iso(6.15,0,OY,46),iso(6.15,0,OY,72),iso(5.45,0,OY,72)],'#9ED36A')+'</g>')}
  o.push(P([iso(2.4,4.9,OY),iso(5.6,4.9,OY),iso(5.6,6.6,OY),iso(2.4,6.6,OY)],'#E7A9A0'));
  ['cherry','berry','apple','orange','coco'].forEach((f,i)=>{const x0=.2+i*.97,has=S.stock[f]>0;o.push(box(x0,.15,.85,.8,26,OY,has?'#C98A52':'#8B5A33','#A0663A','#8B5A33'));const t=iso(x0+.42,.55,OY,26);
-  if(has)o.push(useAt(f,t[0]-8,t[1]+4,2),useAt(f,t[0]+8,t[1]+4,2),useAt(f,t[0],t[1]-2,2));else o.push(leer(t[0],t[1]));const fr=iso(x0+.42,.95,OY,12);o.push(priceTag(fr[0],fr[1],IT[f].price+' G',30))});
+  if(has)o.push(useAt(f,t[0]-8,t[1]+4,2),useAt(f,t[0]+8,t[1]+4,2),useAt(f,t[0],t[1]-2,2));else o.push(leer(t[0],t[1]))});
  o.push('<g data-d="8.25">',box(5.35,1.15,1.6,1.9,22,OY,'#BFD9E6','#8FB3C6','#7A9CB0'));
- [['milk',5.75,1.6],['cheese',6.65,1.6],['wool',5.75,2.8],['truffle',6.65,2.8]].forEach(([f,x,y])=>{const t=iso(x,y,OY,22),has=S.stock[f]>0;if(has)o.push(useAt(f,t[0]-6,t[1]+3,2),useAt(f,t[0]+6,t[1]+3,2));else o.push(leer(t[0],t[1]+2));o.push(priceTag(t[0],t[1]+11,IT[f].price+' G',30))});o.push('</g>');
+ [['milk',5.75,1.6],['cheese',6.65,1.6],['wool',5.75,2.8],['truffle',6.65,2.8]].forEach(([f,x,y])=>{const t=iso(x,y,OY,22),has=S.stock[f]>0;if(has)o.push(useAt(f,t[0]-6,t[1]+3,2),useAt(f,t[0]+6,t[1]+3,2));else o.push(leer(t[0],t[1]+2))});o.push('</g>');
  o.push('<g data-d="5.3">',box(.6,2.9,2.6,.9,34,OY,'#D39A5E','#B57A45','#9A6236'),box(.8,3,.7,.55,18,OY,'#6E7C8C','#4C5866','#3C4652',34),box(2.2,3.05,.7,.6,8,OY,'#F2C84B','#C9962A','#B8872A',34),(()=>{const k=iso(1.15,3.27,OY,52);return `<circle id="kasse" cx="${k[0]}" cy="${k[1]}" r="6" fill="none"/>`})(),'</g>');
  if(shopOpen()||ui.leaving.length){for(const c of(shopOpen()?S.customers:[]).concat(ui.leaving))o.push(custEl(c,!S.customers.includes(c)))}
  {const op=shopOpen(),so=op&&soldOut(),m=iso(0,3.2,OY,40),t1=iso(0,2.6,OY,84),t2=iso(0,3.8,OY,84),cx=m[0],cy=m[1];o.push(`<g data-info="shop"><rect x="${cx-46}" y="${cy-30}" width="104" height="60" fill="transparent"/><line x1="${t1[0]}" y1="${t1[1]}" x2="${cx-22}" y2="${cy-8}" stroke="#5E3A1E" stroke-width="1.5"/><line x1="${t2[0]}" y1="${t2[1]}" x2="${cx+22}" y2="${cy-8}" stroke="#5E3A1E" stroke-width="1.5"/><rect x="${cx-42}" y="${cy-8}" width="84" height="22" rx="4" fill="${so?'#C9741E':op?'#3E8E3A':'#B33A2A'}" stroke="${so?'#6B3A0E':op?'#24501F':'#5E1A12'}" stroke-width="2"/><text x="${cx}" y="${cy+7}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#fff">${so?'Ausverkauft':op?'Offen':'Geschlossen'}</text><circle cx="${cx+44}" cy="${cy+15}" r="10" fill="#fff" stroke="#2B5A8A" stroke-width="2.5"/><text x="${cx+44}" y="${cy+20}" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#2B5A8A">i</text></g>`)}
@@ -439,11 +441,17 @@ function streetScene(){const OY=104,o=[];
  for(let x=0;x<7;x++)for(let y=0;y<7;y++)o.push(P([iso(x,y,OY),iso(x+1,y,OY),iso(x+1,y+1,OY),iso(x,y+1,OY)],(x+y)%2?'#C4BCAE':'#D2CBBF'));
  o.push(box(0,0,7,1.3,118,OY,'#A0663A','#F4E4C9','#E0CBA8'));
  const fp=(x,z)=>iso(x,1.3,OY,z);
- o.push(`<g data-door="shop"><rect x="${fp(2.5,0)[0]-4}" y="${fp(3.7,90)[1]-4}" width="${fp(3.7,0)[0]-fp(2.5,0)[0]+8}" height="${fp(2.5,0)[1]-fp(3.7,90)[1]+40}" fill="transparent"/>`+P([fp(2.6,0),fp(3.6,0),fp(3.6,82),fp(2.6,82)],'#7A4E2D','stroke="#5E3A1E" stroke-width="3"')+P([fp(2.85,46),fp(3.35,46),fp(3.35,74),fp(2.85,74)],'#BFE3F2')+'</g>');
+ o.push(`<g data-door="shop"><rect x="${fp(1.9,0)[0]-4}" y="${fp(3.1,90)[1]-4}" width="${fp(3.1,0)[0]-fp(1.9,0)[0]+8}" height="${fp(1.9,0)[1]-fp(3.1,90)[1]+40}" fill="transparent"/>`+P([fp(2.0,0),fp(3.0,0),fp(3.0,82),fp(2.0,82)],'#7A4E2D','stroke="#5E3A1E" stroke-width="3"')+P([fp(2.25,46),fp(2.75,46),fp(2.75,74),fp(2.25,74)],'#BFE3F2')+'</g>');
  o.push(P([fp(4.3,34),fp(6.3,34),fp(6.3,86),fp(4.3,86)],'#BFE3F2','stroke="#8B5A33" stroke-width="4"'));
  {const a=fp(5.3,58);o.push(useAt('apple',a[0]-24,a[1]+10,2),useAt('orange',a[0],a[1]+10,2),useAt('cherry',a[0]+24,a[1]+10,2))}
  if(S.deco.markise)for(let i=0;i<6;i++){const x0=4.2+i*.37,x1=x0+.37;o.push(P([fp(x0,94),fp(x1,94),iso(x1,1.9,OY,80),iso(x0,1.9,OY,80)],i%2?'#FFFFFF':'#D9534F'))}
- if(S.deco.schild){const a=fp(3.1,102);o.push(`<rect x="${a[0]-40}" y="${a[1]-11}" width="80" height="20" rx="3" fill="#FFF7E3" stroke="#5E3A1E" stroke-width="2"/><text x="${a[0]}" y="${a[1]+4}" text-anchor="middle" font-family="Pixelify Sans,monospace" font-size="12" font-weight="700" fill="#3A2416">Mios Laden</text>`)}
+ if(S.deco.schild){const o0=fp(0,0),o1=fp(1,0),ex=[o1[0]-o0[0],o1[1]-o0[1]],Lx=Math.hypot(ex[0],ex[1]),ux=ex[0]/Lx,uy=ex[1]/Lx,x0=1.3,x1=3.52,z0=84,z1=111,zh=(z1-z0)/3;
+ o.push('<g data-sign="1">');
+ for(let i=0;i<3;i++){const za=z0+i*zh,zb=za+zh;o.push(P([fp(x0,za),fp(x1,za),fp(x1,zb),fp(x0,zb)],i%2?'#A86E37':'#BC8248','stroke="#6E4422" stroke-width="1.2"'));const g1=fp(x0+.6+i*.4,za+zh*.5),g2=fp(x0+.9+i*.4,za+zh*.5);o.push(`<line x1="${g1[0].toFixed(1)}" y1="${g1[1].toFixed(1)}" x2="${g2[0].toFixed(1)}" y2="${g2[1].toFixed(1)}" stroke="#94602F" stroke-width="1.2"/>`)}
+ o.push(P([fp(x0,z0),fp(x1,z0),fp(x1,z1),fp(x0,z1)],'none','stroke="#3A2416" stroke-width="2.5"'));
+ for(const[x,z]of[[x0+.08,z0+3.5],[x1-.08,z0+3.5],[x0+.08,z1-3.5],[x1-.08,z1-3.5]]){const n=fp(x,z);o.push(`<rect x="${(n[0]-1.6).toFixed(1)}" y="${(n[1]-1.6).toFixed(1)}" width="3.2" height="3.2" fill="#3A2416"/>`)}
+ const c=fp((x0+x1)/2,(z0+z1)/2),w=(x1-x0-.3)*Lx,nm=shopName(),fs=15.5,fit=nm.length*fs*.6>w;
+ o.push(`<text transform="matrix(${ux.toFixed(4)} ${uy.toFixed(4)} 0 1 ${c[0].toFixed(1)} ${c[1].toFixed(1)})" x="0" y="${(fs*.36).toFixed(1)}" text-anchor="middle" font-family="Pixelify Sans,monospace" font-size="${fs}" font-weight="700" fill="#FFF1D6" stroke="#3A2416" stroke-width="3" stroke-linejoin="round" paint-order="stroke"${fit?` textLength="${w.toFixed(0)}" lengthAdjust="spacingAndGlyphs"`:''}>${escH(nm)}</text></g>`)}
  if(S.deco.lichter){const cols=['#F7D54A','#E2483D','#4AA3DF','#6CBF4A'];for(let i=0;i<16;i++){const a=fp(.25+i*.43,114);o.push(`<circle cx="${a[0].toFixed(0)}" cy="${a[1].toFixed(0)}" r="3.5" fill="${cols[i%4]}"/>`)}}
  if(S.deco.blumen){o.push(box(.6,1.45,.9,.6,16,OY,'#6B4329','#A0663A','#8B5A33'));const b=iso(1.05,1.75,OY,16);for(const[dx,dy,c]of[[-8,-6,'#E2483D'],[6,-10,'#F7D54A'],[0,-16,'#8E5BB5'],[10,-2,'#F28AB2']])o.push(`<rect x="${b[0]+dx-3}" y="${b[1]+dy-3}" width="7" height="7" fill="${c}"/><rect x="${b[0]+dx}" y="${b[1]+dy+4}" width="2" height="8" fill="#4E9A3A"/>`)}
  o.push(box(4.6,3.4,1.5,.9,22,OY,'#C98A52','#A0663A','#8B5A33'));{const t=iso(5.35,3.85,OY,22);o.push(useAt('apple',t[0]-14,t[1]+4,2),useAt('orange',t[0]+2,t[1]+2,2),useAt('cherry',t[0]+16,t[1]+6,2),useAt('melon',t[0]-2,t[1]-6,2))}
@@ -676,7 +684,7 @@ function applySkin(){const id='mio_'+(S.skin||'1'),src=document.getElementById(i
  const [w,h]=DIMS[id],k=2.6,u=$('mioUse');if(u){u.setAttribute('width',w*k);u.setAttribute('height',h*k);u.setAttribute('x',-w*k/2);u.setAttribute('y',-h*k+3)}}
 function skinsHTML(){return `<h3 class="sec">Mios Kleiderschrank</h3><p class="small" style="margin:0 0 4px">Jede Kleidung gibt es als Junge und als Mädchen. Such dir aus, was dir gefällt.</p>${HAIRDEF[S.skin]?`<div class="hairs"><b>Haarfarbe:</b><button type="button" class="hs std ${S.hair==null?'on':''}" data-hair="-1">Original</button>${HAIRS.map((h,i)=>`<button type="button" class="hs ${S.hair===i?'on':''}" data-hair="${i}" style="background:${h[1]}" aria-label="${h[0]}"></button>`).join('')}</div>`:''}<div class="skins">${SKINS.map(k=>{const own=S.skins.includes(k.id),on=S.skin===k.id;return `<div class="skin ${on?'on':''}">${ic(on?'fox':'mio_'+k.id,3)}<b>${k.name}</b>${on?'<span class="worn">trägt Mio</span>':own?`<button type="button" data-wear="${k.id}">Anziehen</button>`:`<button type="button" data-skin="${k.id}" ${S.coins<k.price?'disabled':''}>${geld(k.price)}</button>`}</div>`}).join('')}</div>`}
 function openMarkt(){ui.dlg={type:'markt'};openSheet(`<div class="shead"><h2>Mios Markt</h2><button type="button" class="x" data-act="close" aria-label="Schließen">✕</button></div><p class="small" style="margin-top:0">Du hast ${gold(S.coins)}.</p>`+MARKT.map(m=>{const own=!m.cons&&S.deco[m.id];
- return `<div class="mk">${m.cons?ic(m.id==='futter'?'feed':'sack',3):''}<div style="flex:1"><b>${m.name}${m.cons?` (${S[m.cons]} da)`:''}</b><span>${m.desc}</span></div><button type="button" data-buy="${m.id}" ${own||S.coins<m.price?'disabled':''}>${own?'gekauft':geld(m.price)}</button></div>`}).join('')+skinsHTML(),false,true)}
+ return `<div class="mk" style="flex-wrap:wrap">${m.cons?ic(m.id==='futter'?'feed':'sack',3):''}<div style="flex:1"><b>${m.name}${m.cons?` (${S[m.cons]} da)`:''}</b><span>${m.desc}</span></div><button type="button" data-buy="${m.id}" ${own||S.coins<m.price?'disabled':''}>${own?'gekauft':geld(m.price)}</button>${m.id==='schild'&&own?`<label style="flex-basis:100%;display:block;font-weight:800;margin-top:6px">Name auf dem Schild:<input id="shopNameIn" type="text" maxlength="16" autocomplete="off" value="${escH(shopName())}" style="display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px 10px;font:800 17px Nunito,system-ui,sans-serif;color:#3A2416;background:#FFF7E3;border:2px solid #3A2416;border-radius:6px"></label>`:''}</div>`}).join('')+skinsHTML(),false,true)}
 function buy(id){const m=MARKT.find(x=>x.id===id);if(!m||S.coins<m.price)return;S.coins-=m.price;if(m.cons){S[m.cons]++;toast(m.id==='futter'?'Futter gekauft. Ab zu den Tieren!':'Dünger gekauft.')}else{if(S.deco[id])return;S.deco[id]=true;toast('Schau es dir draußen vor dem Laden an!')}save();render();sfx('coin');openMarkt()}
 /* ---------------- Einstellungen ---------------- */
 const PWH='kgrcbhdzm0';
@@ -757,12 +765,13 @@ $('sheet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(b.dataset.wear){S.skin=b.dataset.wear;save();applySkin();sfx('ok');hearts($('mioG'),4);toast('Mio hat sich umgezogen!');const sc=$('sheet').scrollTop;openMarkt();$('sheet').scrollTop=sc;return}
  if(b.dataset.skin){const k=SKINS.find(x=>x.id===b.dataset.skin);if(!k||S.coins<k.price||S.skins.includes(k.id))return;S.coins-=k.price;S.skins.push(k.id);S.skin=k.id;save();applySkin();render();reward(true);toast(`Neu: Mio als ${k.name}!`);const sc=$('sheet').scrollTop;openMarkt();$('sheet').scrollTop=sc;return}
  if(b.dataset.buy)buy(b.dataset.buy)});
+$('sheet').addEventListener('input',e=>{if(e.target.id==='shopNameIn'){S.shopName=e.target.value.slice(0,16);save();if(ui.screen==='street')render()}});
 $('sheet').addEventListener('change',e=>{if(e.target.id==='bkf'&&e.target.files&&e.target.files[0]){const fr=new FileReader();fr.onload=()=>{ui.bkpend=String(fr.result);ui.bkc=true;ui.bkmsg='Datei gelesen. Zum Laden bestätigen.';openSettings(false);const t2=$('bkin');if(t2)t2.value=ui.bkpend};fr.readAsText(e.target.files[0]);return}
  if(e.target.id==='priceT'){S.pricesAlways=e.target.checked;save();return}if(e.target.id==='strictT'){S.strict=e.target.checked;save();return}if(e.target.id==='soundT'){S.sound=e.target.checked;save();if(S.sound)sfx('ok');return}if(e.target.id==='testT'){S.test=e.target.checked;save();render()}});
 $('bd').addEventListener('click',()=>{if(ui.dlg&&['markt','set','info'].includes(ui.dlg.type)){const cl=ui.dlg.collect,co=ui.dlg.coins;closeSheet();if(cl)collectFx(cl);if(co)coinFx(co)}});
 function coinFx(co){const el=document.querySelector(`#lay [data-cust="${co.who}"]`)||document.querySelector('#lay #kasse');flyCoins(co.total,el)}
 document.addEventListener('keydown',e=>{if(!ui.dlg||(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key===','||e.key==='.')key(',');else if(e.key==='Backspace'){e.preventDefault();key('⌫')}else if(e.key==='Enter')key('OK');else if(e.key==='Escape')closeSheet()});
-const DOOR={shop:{garden:[5.8,.5],street:[.5,5.35]},garden:{shop:[.4,3.5],weide:[6.3,.5]},weide:{garden:[.4,5.5]},street:{shop:[3.1,1.7]}};
+const DOOR={shop:{garden:[5.8,.5],street:[.5,5.35]},garden:{shop:[.4,3.5],weide:[6.3,.5]},weide:{garden:[.4,5.5]},street:{shop:[2.5,1.7]}};
 function goTo(scr,from){ui.screen=scr;ui.mio=null;render();mioPlace((DOOR[scr]&&DOOR[scr][from])||HOME[scr],false);ui.dlg={type:'walk'};mioPlace(HOME[scr],true).then(()=>{if(ui.dlg&&ui.dlg.type==='walk')ui.dlg=null})}
 function onSceneTap(e){if(ui.dlg)return;const dr=e.target.closest('[data-door]');if(dr){const to=dr.dataset.door,from=ui.screen;ui.dlg={type:'walk'};mioPlace(DOOR[from][to],true).then(()=>{ui.dlg=null;goTo(to,from)});return}
  const inf=e.target.closest('[data-info]');if(inf&&ui.screen==='shop'){openShopInfo();return}
